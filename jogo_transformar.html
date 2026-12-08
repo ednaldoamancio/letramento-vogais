@@ -21,12 +21,52 @@
             display: flex; flex-direction: column;
         }
 
-        .header-tools { padding: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
-        .btn-theme { background: none; border: none; font-size: 24px; cursor: pointer; }
+        /* HEADER COMPACTO COM NAVEGAÇÃO */
+        .header-tools { 
+            padding: 8px 10px; display: flex; justify-content: space-between; 
+            align-items: center; gap: 6px; z-index: 100; 
+        }
+        .nav-grupo {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .btn-nav {
+            text-decoration: none; font-family: 'Fredoka One', cursive;
+            font-size: 13px; padding: 6px 12px; border-radius: 50px;
+            display: inline-flex; align-items: center; gap: 4px;
+            white-space: nowrap; transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+        }
+        .btn-nav:active { transform: translateY(2px); box-shadow: none; }
+        .btn-home {
+            background: var(--card-bg); border: 2px solid var(--primary);
+            font-size: 18px; padding: 4px 10px;
+        }
+        .btn-voltar {
+            background: var(--card-bg); color: var(--text);
+            border: 2px solid var(--text);
+        }
+        .btn-inicio {
+            background: var(--primary); color: #ffffff;
+            border: 2px solid var(--primary);
+        }
+        .btn-theme { 
+            background: var(--card-bg); border: 2px solid var(--primary);
+            border-radius: 50%; width: 36px; height: 36px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 19px; cursor: pointer; flex-shrink: 0;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+        }
         
-        .painel-progresso { font-size: 24px; }
+        .painel-progresso { font-size: 22px; white-space: nowrap; }
         .medalha { opacity: 0.2; filter: grayscale(1); transition: 0.5s; display: inline-block; }
         .medalha.ganha { opacity: 1; filter: grayscale(0); transform: scale(1.2); }
+
+        @media (max-width: 420px) {
+            .btn-nav { font-size: 12px; padding: 5px 9px; }
+            .btn-home { font-size: 16px; padding: 4px 8px; }
+            .painel-progresso { font-size: 18px; }
+            .btn-theme { width: 32px; height: 32px; font-size: 17px; }
+        }
 
         .container { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 5px; }
 
@@ -75,11 +115,17 @@
 <body>
 
 <div class="header-tools">
-    <a href="index.html" style="text-decoration:none; font-size: 20px;">🏠</a>
+    <div class="nav-grupo">
+        <a href="index.html" class="btn-nav btn-home" title="Início">🏠</a>
+        <a href="desafio_quanto_tem.html" class="btn-nav btn-voltar">⬅️ Voltar</a>
+    </div>
     <div class="painel-progresso">
         <span class="medalha">⭐</span> <span class="medalha">⭐</span> <span class="medalha">⭐</span>
     </div>
-    <button class="btn-theme" onclick="toggleTheme()" id="themeIcon">🌙</button>
+    <div class="nav-grupo">
+        <a href="numeros.html" class="btn-nav btn-inicio">🏁 Início</a>
+        <button class="btn-theme" onclick="toggleTheme()" id="themeIcon" title="Alternar modo de leitura">🌙</button>
+    </div>
 </div>
 
 <div class="container">
@@ -110,9 +156,17 @@
     let acertosSeguidos = 0;
     const IDs_YOUTUBE = ["DhEpqf2tDJw", "mJYQ1zRzqo0", "YlBdVa8QA00"];
 
+    function aplicarTemaSalvo() {
+        if (localStorage.getItem('temaEscuro') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeIcon').innerText = '☀️';
+        }
+    }
+
     function toggleTheme() {
         const isDark = document.body.classList.toggle('dark-mode');
         document.getElementById('themeIcon').innerText = isDark ? '☀️' : '🌙';
+        localStorage.setItem('temaEscuro', isDark);
     }
 
     function novoDesafio() {
@@ -159,7 +213,7 @@
             acertosSeguidos++;
             atualizarMedalhas();
 
-            if (acertosSeguidos >= 3) {
+            if(acertosSeguidos >= 3) {
                 setTimeout(ganharPresente, 800);
             } else {
                 setTimeout(novoDesafio, 2500);
@@ -216,7 +270,10 @@
         });
     }
 
-    window.onload = novoDesafio;
+    window.onload = function() {
+        aplicarTemaSalvo();
+        novoDesafio();
+    };
 </script>
 </body>
 </html>

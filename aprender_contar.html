@@ -11,13 +11,13 @@
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
         :root {
-            --paper: #fefcf3; --brown: #5d4037; --brown-light: #795548;
+            --paper: #fefcf3; --card-bg: #ffffff; --brown: #5d4037; --brown-light: #795548;
             --coral: #f4845f; --turquoise: #4dd0e1; --lavender: #b39ddb; --lime: #aed581;
             --ruled-line: rgba(173, 200, 230, 0.25);
         }
 
         body.dark-mode {
-            --paper: #1a1a2e; --brown: #e0e0e0; --brown-light: #4dd0e1;
+            --paper: #1a1a2e; --card-bg: #16213e; --brown: #e0e0e0; --brown-light: #4dd0e1;
             --ruled-line: rgba(255, 255, 255, 0.05);
         }
 
@@ -34,8 +34,50 @@
             background-size: 100% 32px; 
         }
 
-        .header { position: relative; z-index: 50; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05); }
-        .titulo-header { font-family: 'Patrick Hand', cursive; font-size: 20px; color: var(--brown); }
+        /* HEADER COM NAVEGAÇÃO PADRONIZADA */
+        .header { 
+            position: relative; z-index: 50; padding: 8px 10px; 
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            border-bottom: 1px solid rgba(0,0,0,0.05); 
+        }
+        .nav-grupo {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .btn-nav {
+            text-decoration: none; font-family: 'Fredoka One', cursive;
+            font-size: 13px; padding: 6px 12px; border-radius: 50px;
+            display: inline-flex; align-items: center; gap: 4px;
+            white-space: nowrap; transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+        }
+        .btn-nav:active { transform: translateY(2px); box-shadow: none; }
+        .btn-home {
+            background: var(--card-bg); border: 2px solid var(--turquoise);
+            font-size: 18px; padding: 4px 10px;
+        }
+        .btn-voltar {
+            background: var(--card-bg); color: var(--brown);
+            border: 2px solid var(--brown-light);
+        }
+        .btn-proximo {
+            background: var(--turquoise); color: #ffffff;
+            border: 2px solid var(--turquoise);
+        }
+        .btn-theme { 
+            background: var(--card-bg); border: 2px solid var(--turquoise);
+            border-radius: 50%; width: 36px; height: 36px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 19px; cursor: pointer; flex-shrink: 0;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+        }
+        .titulo-header { font-family: 'Patrick Hand', cursive; font-size: 20px; color: var(--brown); white-space: nowrap; }
+
+        @media (max-width: 540px) {
+            .titulo-header { display: none; }
+            .btn-nav { font-size: 12px; padding: 5px 9px; }
+            .btn-home { font-size: 16px; padding: 4px 8px; }
+            .btn-theme { width: 32px; height: 32px; font-size: 17px; }
+        }
 
         .stage { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 10px; z-index: 10; }
 
@@ -94,9 +136,15 @@
 <body class="light-mode">
 
 <header class="header">
-    <button class="btn-theme" onclick="toggleTheme()" id="themeIcon" style="background:none; border:none; font-size:24px;">🌙</button>
+    <div class="nav-grupo">
+        <a href="index.html" class="btn-nav btn-home" title="Início">🏠</a>
+        <a href="numeros.html" class="btn-nav btn-voltar">⬅️ Voltar</a>
+    </div>
     <span class="titulo-header">🔢 Números da Giovanna</span>
-    <div style="width: 34px;"></div>
+    <div class="nav-grupo">
+        <a href="desafio_quanto_tem.html" class="btn-nav btn-proximo">Próximo ➡️</a>
+        <button class="btn-theme" onclick="toggleTheme()" id="themeIcon" title="Alternar modo de leitura">🌙</button>
+    </div>
 </header>
 
 <div class="stage">
@@ -137,17 +185,25 @@
     const numDisplay = document.getElementById('numDisplay');
     const qtdBox = document.getElementById('qtdBox');
 
+    function aplicarTemaSalvo() {
+        if (localStorage.getItem('temaEscuro') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeIcon').innerText = '☀️';
+        }
+    }
+
+    function toggleTheme() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        document.getElementById('themeIcon').innerText = isDark ? '☀️' : '🌙';
+        localStorage.setItem('temaEscuro', isDark);
+    }
+
     // Gerar Botões
     for (let i = 0; i <= 10; i++) {
         const btn = document.createElement('button');
         btn.className = 'btn-num'; btn.innerText = i;
         btn.onclick = () => selecionarNumero(i, btn);
         navContainer.appendChild(btn);
-    }
-
-    function toggleTheme() {
-        document.body.classList.toggle('dark-mode');
-        document.getElementById('themeIcon').innerText = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
     }
 
     async function selecionarNumero(numero, btn) {
@@ -253,6 +309,8 @@
         qtdBox.innerHTML = "";
         document.querySelectorAll('.btn-num').forEach(b => b.classList.remove('ativo'));
     }
+
+    window.onload = aplicarTemaSalvo;
 </script>
 </body>
 </html>
