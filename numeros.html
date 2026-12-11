@@ -3,125 +3,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-    <title>🎃 Reino dos Números - Jornada das Letras</title>
+    <title>🎄 Reino dos Números - Natal Encantado 2026</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Nunito:wght@400;600;700;800&family=Creepster&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --ouro-real: #d4a843;
-            --roxo-magia: #6b2d8e;
-            --laranja-halloween: #ff6b35;
-            --marrom-antigo: #5d3a1a;
-            --branco-perola: #fff8f0;
-            --verde-dragao: #2d8e5f;
-            --verde-escuro: #1a5c3a;
+            --ouro-real: #f4c95d;
+            --ouro-brilho: #ffe89e;
+            --vermelho-natal: #d62828;
+            --vermelho-escuro: #7f1218;
+            --verde-pinheiro: #1b6b46;
+            --verde-escuro: #0e3b27;
+            --azul-noite: #071522;
+            --branco-neve: #f8fbff;
+            --gelo-suave: #cbe8ff;
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
+
         body {
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 50%, #0d0d1a 100%);
-            color: var(--branco-perola);
+            background: radial-gradient(circle at 50% 0%, #143642 0%, #0b2229 42%, #07131c 80%, #050c14 100%);
+            color: var(--branco-neve);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
         }
-        
-        /* Fundo com estrelas cintilantes estilo menu principal */
+
+        /* Céu estrelado + aurora boreal natalina suave */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            background: 
-                radial-gradient(2px 2px at 10% 20%, #fff, transparent),
-                radial-gradient(2px 2px at 30% 60%, rgba(255,220,150,0.8), transparent),
-                radial-gradient(1px 1px at 50% 10%, #fff, transparent),
-                radial-gradient(2px 2px at 70% 40%, rgba(255,200,100,0.6), transparent),
-                radial-gradient(1px 1px at 90% 80%, #fff, transparent),
-                radial-gradient(2px 2px at 20% 80%, rgba(255,220,150,0.7), transparent),
-                radial-gradient(1px 1px at 60% 90%, #fff, transparent),
-                radial-gradient(2px 2px at 80% 15%, rgba(255,200,100,0.5), transparent),
-                radial-gradient(1px 1px at 40% 30%, #fff, transparent),
-                radial-gradient(2px 2px at 15% 50%, rgba(255,220,150,0.6), transparent);
+            background:
+                radial-gradient(ellipse at 25% 15%, rgba(46, 196, 134, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at 78% 22%, rgba(214, 40, 40, 0.12) 0%, transparent 50%),
+                radial-gradient(2px 2px at 10% 18%, #fff, transparent),
+                radial-gradient(2px 2px at 28% 55%, rgba(255, 232, 158, 0.9), transparent),
+                radial-gradient(1.5px 1.5px at 48% 12%, #fff, transparent),
+                radial-gradient(2px 2px at 68% 36%, rgba(203, 232, 255, 0.85), transparent),
+                radial-gradient(1.5px 1.5px at 88% 72%, #fff, transparent),
+                radial-gradient(2px 2px at 18% 78%, rgba(255, 232, 158, 0.75), transparent),
+                radial-gradient(1.5px 1.5px at 62% 88%, #fff, transparent),
+                radial-gradient(2px 2px at 82% 16%, rgba(255, 232, 158, 0.8), transparent),
+                radial-gradient(1.5px 1.5px at 42% 28%, #fff, transparent),
+                radial-gradient(2px 2px at 14% 48%, rgba(203, 232, 255, 0.7), transparent);
             background-size: 100% 100%;
-            animation: cintilar 3s ease-in-out infinite alternate;
+            animation: cintilarEstrelas 3.5s ease-in-out infinite alternate;
         }
-        
-        @keyframes cintilar { 0% { opacity: 0.6; } 100% { opacity: 1; } }
-        
-        /* Lua mágica */
-        .lua-magica {
+
+        @keyframes cintilarEstrelas {
+            0% { opacity: 0.65; }
+            100% { opacity: 1; }
+        }
+
+        /* Estrela de Belém & Lua de Inverno */
+        .estrela-natal {
             position: fixed;
-            top: 20px; right: 30px;
-            width: 70px; height: 70px;
-            background: radial-gradient(circle at 35% 35%, #fff8e7, #f0e68c);
+            top: 86px;
+            right: 28px;
+            width: 74px;
+            height: 74px;
+            background: radial-gradient(circle at 38% 38%, #ffffff 0%, #fff2b2 45%, #f4c95d 100%);
             border-radius: 50%;
-            box-shadow: 0 0 30px rgba(240, 230, 140, 0.5), 0 0 60px rgba(240, 230, 140, 0.3), inset -10px -10px 20px rgba(200, 180, 100, 0.3);
-            z-index: 2;
-            animation: luaBrilho 4s ease-in-out infinite;
-        }
-        
-        .lua-magica::before { content: ""; position: absolute; top: 12px; left: 18px; width: 10px; height: 10px; background: rgba(180, 160, 100, 0.25); border-radius: 50%; }
-        .lua-magica::after { content: ""; position: absolute; top: 30px; left: 40px; width: 6px; height: 6px; background: rgba(180, 160, 100, 0.2); border-radius: 50%; }
-        
-        @keyframes luaBrilho { 0%, 100% { box-shadow: 0 0 30px rgba(240, 230, 140, 0.5), 0 0 60px rgba(240, 230, 140, 0.3); } 50% { box-shadow: 0 0 50px rgba(240, 230, 140, 0.7), 0 0 90px rgba(240, 230, 140, 0.4); } }
-        
-        /* Morcegos voando */
-        .morcego {
-            position: fixed;
-            font-size: 28px;
+            box-shadow:
+                0 0 28px rgba(255, 240, 170, 0.85),
+                0 0 65px rgba(244, 201, 93, 0.45),
+                0 0 110px rgba(203, 232, 255, 0.25);
             z-index: 2;
             pointer-events: none;
-            animation: voar 12s linear infinite;
-            filter: drop-shadow(0 0 5px rgba(0,0,0,0.8));
+            animation: brilhoEstrelaNatal 4s ease-in-out infinite;
         }
-        .morcego:nth-child(2) { top: 15%; animation-delay: 0s; animation-duration: 15s; }
-        .morcego:nth-child(3) { top: 30%; animation-delay: -5s; animation-duration: 18s; }
-        .morcego:nth-child(4) { top: 20%; animation-delay: -10s; animation-duration: 14s; }
-        .morcego:nth-child(5) { top: 45%; animation-delay: -3s; animation-duration: 16s; }
-        .morcego:nth-child(6) { top: 60%; animation-delay: -7s; animation-duration: 20s; }
 
-        @keyframes voar {
-            0% { left: -50px; transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-20px) rotate(5deg); }
-            50% { transform: translateY(10px) rotate(-5deg); }
-            75% { transform: translateY(-15px) rotate(3deg); }
-            100% { left: 110%; transform: translateY(0) rotate(0deg); }
+        .estrela-natal::before,
+        .estrela-natal::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 250, 220, 0.95) 0%, transparent 72%);
+            border-radius: 50%;
         }
-        
-        /* Header com barra superior igual ao menu principal */
+
+        .estrela-natal::before { width: 145px; height: 4px; }
+        .estrela-natal::after { width: 4px; height: 145px; }
+
+        @keyframes brilhoEstrelaNatal {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        /* Trenó mágico do Papai Noel cruzando o céu */
+        .treno-magico {
+            position: fixed;
+            top: 108px;
+            left: -260px;
+            z-index: 2;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 26px;
+            filter: drop-shadow(0 0 10px rgba(244, 201, 93, 0.75));
+            animation: voarTreno 26s linear infinite;
+            white-space: nowrap;
+        }
+
+        .treno-rastro {
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: var(--ouro-brilho);
+            opacity: 0.85;
+        }
+
+        @keyframes voarTreno {
+            0% { left: -280px; transform: translateY(0px) rotate(-2deg); }
+            25% { transform: translateY(-16px) rotate(2deg); }
+            50% { transform: translateY(8px) rotate(-1deg); }
+            75% { transform: translateY(-12px) rotate(2deg); }
+            100% { left: 112%; transform: translateY(0px) rotate(-2deg); }
+        }
+
+        /* Header superior preservando os botões originais */
         .header {
             position: relative;
             z-index: 50;
             padding: 12px 16px;
-            background: linear-gradient(180deg, rgba(13,13,26,0.95) 0%, rgba(13,13,26,0.7) 100%);
+            background: linear-gradient(180deg, rgba(7, 21, 34, 0.96) 0%, rgba(12, 34, 46, 0.86) 100%);
             border-bottom: 2px solid var(--ouro-real);
             backdrop-filter: blur(8px);
+            box-shadow: 0 4px 22px rgba(0, 0, 0, 0.45);
         }
-        
+
         .header-inner {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        
+
         .header-botoes {
             display: flex;
             gap: 12px;
             align-items: center;
+            flex-wrap: wrap;
         }
-        
+
+        .header-direita {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
         /* Botão voltar dourado cintilante */
         .btn-voltar-dourado {
             display: flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, var(--ouro-real), #b8860b);
+            background: linear-gradient(135deg, #f4c95d, #c5912c);
             border: 2px solid #fff;
             padding: 8px 20px;
             border-radius: 50px;
@@ -129,30 +176,30 @@
             font-size: 14px;
             font-weight: 800;
             font-family: 'Nunito', sans-serif;
-            color: #1a0a2e;
+            color: #1c1004;
             text-decoration: none;
             transition: all 0.3s;
-            box-shadow: 0 0 15px rgba(212, 168, 67, 0.4);
-            animation: brilhoDourado 1.5s ease-in-out infinite;
-        }
-        
-        .btn-voltar-dourado:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(212, 168, 67, 0.8);
-            background: linear-gradient(135deg, #e8c060, #d4a843);
-        }
-        
-        @keyframes brilhoDourado {
-            0%, 100% { box-shadow: 0 0 15px rgba(212, 168, 67, 0.4); border-color: #fff; }
-            50% { box-shadow: 0 0 30px rgba(212, 168, 67, 0.8); border-color: #ffe6a3; }
+            box-shadow: 0 0 15px rgba(244, 201, 93, 0.45);
+            animation: brilhoDourado 1.8s ease-in-out infinite;
         }
 
-        /* Botão Dragãozinho da Matemática (NOVO) */
+        .btn-voltar-dourado:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 26px rgba(244, 201, 93, 0.85);
+            background: linear-gradient(135deg, #ffe08a, #e2ae3d);
+        }
+
+        @keyframes brilhoDourado {
+            0%, 100% { box-shadow: 0 0 15px rgba(244, 201, 93, 0.45); border-color: #fff; }
+            50% { box-shadow: 0 0 28px rgba(244, 201, 93, 0.85); border-color: #fff3c4; }
+        }
+
+        /* Botão Dragãozinho da Matemática Natalino */
         .btn-dragao {
             display: flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, var(--verde-dragao), var(--verde-escuro));
+            background: linear-gradient(135deg, #1f7a4c, #b81d24);
             border: 2px solid var(--ouro-real);
             padding: 8px 20px;
             border-radius: 50px;
@@ -163,410 +210,724 @@
             color: #fff;
             text-decoration: none;
             transition: all 0.3s;
-            box-shadow: 0 0 15px rgba(45,142,95,0.4);
+            box-shadow: 0 0 16px rgba(214, 40, 40, 0.45);
         }
-        
+
         .btn-dragao:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(45,142,95,0.7);
-            background: linear-gradient(135deg, #3fae74, #2d8e5f);
+            box-shadow: 0 0 25px rgba(244, 201, 93, 0.75);
+            background: linear-gradient(135deg, #27965e, #d62828);
         }
-        
+
+        /* Controle discreto da música natalina */
+        .btn-musica-natal {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(214, 40, 40, 0.25);
+            border: 1.5px solid var(--ouro-real);
+            color: var(--ouro-brilho);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 0 12px rgba(244, 201, 93, 0.25);
+        }
+
+        .btn-musica-natal:hover {
+            background: rgba(214, 40, 40, 0.45);
+            transform: scale(1.04);
+        }
+
+        .btn-musica-natal.tocando {
+            background: linear-gradient(135deg, rgba(27, 107, 70, 0.65), rgba(214, 40, 40, 0.55));
+            box-shadow: 0 0 18px rgba(244, 201, 93, 0.55);
+        }
+
         .saudacao-real {
             font-family: 'Cinzel Decorative', cursive;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             color: var(--ouro-real);
-            text-shadow: 0 0 10px rgba(212, 168, 67, 0.5);
+            text-shadow: 0 0 12px rgba(244, 201, 93, 0.55);
         }
-        
+
+        /* Cordão de luzes pisca-pisca natalinas no topo */
+        .cordao-luzes {
+            position: relative;
+            z-index: 40;
+            width: 100%;
+            height: 36px;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 10px;
+            pointer-events: none;
+            border-top: 2px solid #163a28;
+        }
+
+        .luz-item {
+            position: relative;
+            width: 14px;
+            height: 20px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            margin-top: 4px;
+            animation: piscarLuz 1.6s infinite ease-in-out;
+        }
+
+        .luz-item::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 3px;
+            width: 8px;
+            height: 6px;
+            background: #234d36;
+            border-radius: 2px;
+        }
+
+        .luz-vermelha { background: #ff4d4d; box-shadow: 0 0 14px #ff3333, 0 0 28px rgba(255, 51, 51, 0.7); animation-delay: 0s; }
+        .luz-dourada  { background: #ffd166; box-shadow: 0 0 14px #ffbe0b, 0 0 28px rgba(255, 190, 11, 0.7); animation-delay: 0.4s; }
+        .luz-verde    { background: #38e58c; box-shadow: 0 0 14px #2ec4b6, 0 0 28px rgba(56, 229, 140, 0.7); animation-delay: 0.8s; }
+        .luz-azul     { background: #64dfdf; box-shadow: 0 0 14px #4cc9f0, 0 0 28px rgba(76, 201, 240, 0.7); animation-delay: 1.2s; }
+
+        @keyframes piscarLuz {
+            0%, 100% { opacity: 1; transform: scale(1.06); }
+            50% { opacity: 0.32; transform: scale(0.92); filter: brightness(0.7); }
+        }
+
         /* Container principal */
         .container {
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 26px 20px 48px;
             position: relative;
             z-index: 10;
         }
-        
-        /* Título estilo Halloween */
+
+        .selo-natal {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 10px;
+            padding: 5px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(214, 40, 40, 0.35), rgba(27, 107, 70, 0.35));
+            border: 1.5px solid var(--ouro-real);
+            color: var(--ouro-brilho);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 18px rgba(244, 201, 93, 0.25);
+        }
+
+        /* Título principal mágico de Natal */
         .titulo-reino {
-            font-family: 'Creepster', cursive;
-            font-size: clamp(2rem, 8vw, 3.8rem);
+            font-family: 'Cinzel Decorative', cursive;
+            font-weight: 900;
+            font-size: clamp(1.9rem, 6.5vw, 3.4rem);
             text-align: center;
             margin-bottom: 10px;
-            color: var(--laranja-halloween);
-            text-shadow: 
-                0 0 10px rgba(255, 107, 53, 0.8),
-                0 0 30px rgba(255, 107, 53, 0.4),
-                3px 3px 0 #8b0000,
-                -1px -1px 0 #000;
-            animation: titleGlow 2s ease-in-out infinite alternate;
-            letter-spacing: 3px;
+            background: linear-gradient(180deg, #ffffff 0%, #ffe89e 45%, #f4c95d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 0 #7f1218) drop-shadow(0 0 22px rgba(244, 201, 93, 0.55));
+            animation: brilhoTituloNatal 2.6s ease-in-out infinite alternate;
+            letter-spacing: 2px;
         }
-        
-        @keyframes titleGlow {
-            0% { text-shadow: 0 0 10px rgba(255, 107, 53, 0.8), 0 0 30px rgba(255, 107, 53, 0.4), 3px 3px 0 #8b0000, -1px -1px 0 #000; }
-            100% { text-shadow: 0 0 20px rgba(255, 107, 53, 1), 0 0 50px rgba(255, 107, 53, 0.6), 3px 3px 0 #8b0000, -1px -1px 0 #000; }
+
+        @keyframes brilhoTituloNatal {
+            0% { filter: drop-shadow(0 3px 0 #7f1218) drop-shadow(0 0 16px rgba(244, 201, 93, 0.45)); }
+            100% { filter: drop-shadow(0 3px 0 #7f1218) drop-shadow(0 0 32px rgba(255, 232, 158, 0.85)); }
         }
-        
+
         .subtitulo-magico {
             font-family: 'Dancing Script', cursive;
-            font-size: clamp(16px, 4vw, 22px);
+            font-size: clamp(20px, 4.5vw, 27px);
             text-align: center;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 40px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            color: #e6f4ff;
+            margin-bottom: 36px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
         }
-        
-        /* Grid de cards */
+
+        /* Grid de cards (menus preservados) */
         .grid-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+            margin-bottom: 36px;
         }
-        
-        /* Cards estilo Halloween com sombras iguais ao menu principal */
+
+        /* Cards com acabamento natalino encantado e neve no topo */
         .card-aula {
-            background: linear-gradient(145deg, #1a1a2e, #16213e);
-            border-radius: 20px;
-            padding: 25px 20px;
+            background: linear-gradient(155deg, rgba(16, 42, 56, 0.92), rgba(10, 24, 38, 0.95));
+            border-radius: 22px;
+            padding: 28px 20px 24px;
             border: 3px solid;
             text-decoration: none;
-            color: var(--branco-perola);
+            color: var(--branco-neve);
             transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 0 rgba(0,0,0,0.5), 0 0 20px rgba(255, 107, 53, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+            box-shadow:
+                0 8px 0 rgba(4, 12, 20, 0.75),
+                0 0 22px rgba(244, 201, 93, 0.14),
+                inset 0 2px 0 rgba(255, 255, 255, 0.22);
             display: flex;
             flex-direction: column;
             align-items: center;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
-        
+
+        /* Camada sutil de neve brilhante na borda superior dos cards */
         .card-aula::before {
             content: "";
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s;
+            top: -3px;
+            left: 16px;
+            right: 16px;
+            height: 7px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), rgba(203, 232, 255, 0.95), rgba(255, 255, 255, 0.85), transparent);
+            border-radius: 999px;
+            pointer-events: none;
         }
-        
-        .card-aula:hover::before { opacity: 1; }
-        
+
         .card-aula:hover {
             transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 15px 0 rgba(0,0,0,0.4), 0 0 30px rgba(255, 107, 53, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+            box-shadow:
+                0 15px 0 rgba(4, 12, 20, 0.65),
+                0 0 34px rgba(244, 201, 93, 0.45),
+                inset 0 2px 0 rgba(255, 255, 255, 0.35);
         }
-        
+
         .card-aula:active {
             transform: translateY(4px) scale(0.98);
-            box-shadow: 0 3px 0 rgba(0,0,0,0.5);
+            box-shadow: 0 3px 0 rgba(4, 12, 20, 0.75);
         }
-        
-        /* Cores específicas dos cards */
-        .card-aula:nth-child(1) { border-color: #ff6b35; }
-        .card-aula:nth-child(2) { border-color: #9d4edd; }
+
+        /* Cores natalinas harmonizadas dos 3 primeiros cards */
+        .card-aula:nth-child(1) { border-color: #e63946; }
+        .card-aula:nth-child(2) { border-color: #f4c95d; }
         .card-aula:nth-child(3) { border-color: #2ec4b6; }
-        
+
         .icon {
-            font-size: 55px;
-            margin-bottom: 15px;
-            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+            font-size: 54px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55));
             transition: transform 0.3s;
+            position: relative;
         }
-        
+
         .card-aula:hover .icon {
             transform: scale(1.15) rotate(-5deg);
         }
-        
+
         .card-title {
-            font-family: 'Creepster', cursive;
-            font-size: 22px;
+            font-family: 'Cinzel Decorative', cursive;
+            font-weight: 700;
+            font-size: 20px;
             margin-bottom: 10px;
-            color: #ff6b35;
-            letter-spacing: 1px;
+            color: var(--ouro-brilho);
+            letter-spacing: 0.5px;
+            text-align: center;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
         }
-        
+
         .card-desc {
-            font-size: 14px;
-            opacity: 0.85;
+            font-size: 14.5px;
+            opacity: 0.9;
             line-height: 1.5;
             font-weight: 600;
             text-align: center;
+            color: #e6f4ff;
         }
-        
-        /* Card especial do Dragãozinho da Matemática (NOVO) */
+
+        /* Card especial do Dragãozinho da Matemática Natalino */
         .card-dragao {
-            background: linear-gradient(145deg, #1a3a2a, #0d1f16);
-            border-color: var(--verde-dragao) !important;
+            background: linear-gradient(145deg, #123c2a 0%, #0b2419 60%, #2a1015 100%);
+            border-color: #38b06d !important;
             grid-column: 1 / -1;
             position: relative;
         }
-        
-        .card-dragao::after {
-            content: "🐉";
-            position: absolute;
-            top: -15px;
-            right: 20px;
-            font-size: 42px;
-            animation: flutuarDragao 2s ease-in-out infinite;
-            filter: drop-shadow(0 0 10px rgba(45,142,95,0.5));
-        }
-        
-        @keyframes flutuarDragao {
-            0%, 100% { transform: translateY(0) rotate(-5deg); }
-            50% { transform: translateY(-10px) rotate(5deg); }
-        }
-        
+
         .card-dragao:hover {
-            box-shadow: 0 15px 0 rgba(0,0,0,0.4), 0 0 40px rgba(45,142,95,0.4) !important;
+            box-shadow:
+                0 15px 0 rgba(4, 12, 20, 0.65),
+                0 0 42px rgba(56, 176, 109, 0.5),
+                0 0 20px rgba(214, 40, 40, 0.35) !important;
         }
-        
-        .card-dragao .icon { font-size: 60px; }
-        .card-dragao .card-title { color: var(--verde-dragao); }
-        
-        /* Card especial da Bruxinha (mantido) */
+
+        .card-dragao .card-title { color: #7ae582; }
+
+        /* Card especial da Tabuada da Bruxinha Natalina */
         .card-bruxinha {
-            background: linear-gradient(145deg, #2d0a31, #1a0520);
-            border-color: #e0aaff !important;
+            background: linear-gradient(145deg, #3c1026 0%, #210a24 60%, #102a26 100%);
+            border-color: #ff758f !important;
             grid-column: 1 / -1;
             position: relative;
         }
-        
-        .card-bruxinha::after {
-            content: "🧙‍♀️";
-            position: absolute;
-            top: -15px;
-            right: 20px;
-            font-size: 42px;
-            animation: flutuarBruxa 2s ease-in-out infinite;
-            filter: drop-shadow(0 0 10px rgba(224, 170, 255, 0.5));
-        }
-        
-        @keyframes flutuarBruxa {
-            0%, 100% { transform: translateY(0) rotate(-5deg); }
-            50% { transform: translateY(-10px) rotate(5deg); }
-        }
-        
+
         .card-bruxinha:hover {
-            box-shadow: 0 15px 0 rgba(0,0,0,0.4), 0 0 40px rgba(224, 170, 255, 0.4) !important;
+            box-shadow:
+                0 15px 0 rgba(4, 12, 20, 0.65),
+                0 0 42px rgba(255, 117, 143, 0.5),
+                0 0 20px rgba(244, 201, 93, 0.35) !important;
         }
-        
-        .card-bruxinha .icon { font-size: 60px; }
-        .card-bruxinha .card-title { color: #e0aaff; }
-        
-        /* Abóboras decorativas no rodapé */
+
+        .card-bruxinha .card-title { color: #ffb3c1; }
+
+        /* Emblemas ilustrados SVG do Dragãozinho Natalino e da Bruxinha Natalina */
+        .mascote-natal-badge {
+            position: absolute;
+            top: -26px;
+            right: 18px;
+            width: 78px;
+            height: 78px;
+            pointer-events: none;
+            animation: flutuarMascote 2.6s ease-in-out infinite;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+        }
+
+        @keyframes flutuarMascote {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-9px) rotate(4deg); }
+        }
+
+        /* Guirlanda & ramos nevados nos cantos inferiores */
+        .canto-natal {
+            position: fixed;
+            bottom: 0;
+            width: 170px;
+            height: 170px;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.78;
+        }
+        .canto-esq { left: 0; }
+        .canto-dir { right: 0; transform: scaleX(-1); }
+
+        /* Rodapé natalino */
         .decoracao-rodape {
             text-align: center;
-            margin-top: 30px;
-            font-size: 28px;
-            opacity: 0.6;
-            letter-spacing: 12px;
+            margin-top: 24px;
+            font-size: 26px;
+            opacity: 0.85;
+            letter-spacing: 10px;
+            filter: drop-shadow(0 0 8px rgba(244, 201, 93, 0.35));
         }
-        
-        /* Teias de aranha decorativas */
-        .teia {
+
+        /* Flocos de neve flutuantes */
+        #neve-container {
             position: fixed;
-            width: 150px;
-            height: 150px;
+            inset: 0;
             pointer-events: none;
-            z-index: 1;
-            opacity: 0.25;
+            z-index: 4;
+            overflow: hidden;
         }
-        .teia-esq { bottom: 0; left: 0; }
-        .teia-dir { bottom: 0; right: 0; transform: scaleX(-1); }
-        
-        /* Partículas flutuantes */
-        .particula {
-            position: fixed;
+
+        .floco-neve {
+            position: absolute;
+            top: -40px;
+            color: #ffffff;
+            user-select: none;
             pointer-events: none;
-            z-index: 1;
-            animation: flutuarParticula linear infinite;
-            opacity: 0.6;
-            font-size: 20px;
+            text-shadow: 0 0 8px rgba(203, 232, 255, 0.9);
+            animation: cairNeve linear infinite;
         }
-        
-        @keyframes flutuarParticula {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.8; }
-            90% { opacity: 0.8; }
-            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+
+        @keyframes cairNeve {
+            0% {
+                transform: translateY(-30px) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.95;
+            }
+            50% {
+                transform: translateY(50vh) translateX(28px) rotate(180deg);
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(106vh) translateX(-18px) rotate(360deg);
+                opacity: 0;
+            }
         }
-        
+
         /* Responsivo */
         @media (max-width: 640px) {
-            .container { padding: 20px 15px; }
-            .grid-cards { gap: 18px; }
-            .card-aula { padding: 20px 15px; }
-            .icon { font-size: 42px; }
-            .card-title { font-size: 18px; }
-            .lua-magica { width: 50px; height: 50px; top: 10px; right: 15px; }
-            .btn-voltar-dourado { padding: 6px 15px; font-size: 12px; }
-            .btn-dragao { padding: 6px 15px; font-size: 12px; }
+            .container { padding: 20px 15px 38px; }
+            .grid-cards { gap: 20px; }
+            .card-aula { padding: 22px 15px; }
+            .icon { font-size: 44px; }
+            .card-title { font-size: 17px; }
+            .estrela-natal { width: 48px; height: 48px; top: 115px; right: 14px; }
+            .btn-voltar-dourado, .btn-dragao { padding: 6px 14px; font-size: 12px; }
             .saudacao-real { font-size: 12px; }
-        }
-        
-        @media (max-width: 480px) {
-            .card-dragao::after,
-            .card-bruxinha::after {
-                font-size: 32px;
-                top: -10px;
-                right: 10px;
-            }
+            .mascote-natal-badge { width: 62px; height: 62px; top: -20px; right: 10px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Lua mágica -->
-    <div class="lua-magica"></div>
-    
-    <!-- Morcegos voando -->
-    <div class="morcego">🦇</div>
-    <div class="morcego">🦇</div>
-    <div class="morcego">🦇</div>
-    <div class="morcego">🦇</div>
-    <div class="morcego">🦇</div>
-    <div class="morcego">🦇</div>
-    
-    <!-- Teias de aranha -->
-    <svg class="teia teia-esq" viewBox="0 0 150 150">
-        <path d="M0,150 L150,0 M0,130 L130,0 M0,110 L110,0 M0,90 L90,0 M0,70 L70,0 M0,50 L50,0 M0,30 L30,0" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
-        <path d="M30,150 L150,30 M50,150 L150,50 M70,150 L150,70 M90,150 L150,90 M110,150 L150,110 M130,150 L150,130" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
-        <path d="M0,0 Q75,75 150,150" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
-        <path d="M0,50 Q75,100 150,150" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+    <!-- Estrela guia de Natal -->
+    <div class="estrela-natal"></div>
+
+    <!-- Trenó mágico do Papai Noel no céu estrelado -->
+    <div class="treno-magico" aria-hidden="true">
+        <span class="treno-rastro">✨❄️✨</span>
+        <span>🛷🎅🦌🦌</span>
+    </div>
+
+    <!-- Ramos de pinheiro nevados com azevinho nos cantos -->
+    <svg class="canto-natal canto-esq" viewBox="0 0 180 180" aria-hidden="true">
+        <path d="M0,180 Q50,115 145,168 Q85,152 0,180 Z" fill="#134e35"/>
+        <path d="M0,180 Q25,85 110,120 Q55,125 0,180 Z" fill="#1b6b46"/>
+        <path d="M0,180 Q10,55 68,75 Q30,105 0,180 Z" fill="#258558"/>
+        <path d="M0,180 Q55,145 140,175 L0,180 Z" fill="#e6f4ff" opacity="0.85"/>
+        <circle cx="48" cy="138" r="7" fill="#d62828"/>
+        <circle cx="61" cy="144" r="6" fill="#ff4d4d"/>
+        <circle cx="52" cy="151" r="6" fill="#b81d24"/>
+        <circle cx="46" cy="136" r="2" fill="#fff"/>
     </svg>
-    <svg class="teia teia-dir" viewBox="0 0 150 150">
-        <path d="M0,150 L150,0 M0,130 L130,0 M0,110 L110,0 M0,90 L90,0 M0,70 L70,0 M0,50 L50,0 M0,30 L30,0" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
-        <path d="M30,150 L150,30 M50,150 L150,50 M70,150 L150,70 M90,150 L150,90 M110,150 L150,110 M130,150 L150,130" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
-        <path d="M0,0 Q75,75 150,150" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
-        <path d="M0,50 Q75,100 150,150" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+    <svg class="canto-natal canto-dir" viewBox="0 0 180 180" aria-hidden="true">
+        <path d="M0,180 Q50,115 145,168 Q85,152 0,180 Z" fill="#134e35"/>
+        <path d="M0,180 Q25,85 110,120 Q55,125 0,180 Z" fill="#1b6b46"/>
+        <path d="M0,180 Q10,55 68,75 Q30,105 0,180 Z" fill="#258558"/>
+        <path d="M0,180 Q55,145 140,175 L0,180 Z" fill="#e6f4ff" opacity="0.85"/>
+        <circle cx="48" cy="138" r="7" fill="#d62828"/>
+        <circle cx="61" cy="144" r="6" fill="#ff4d4d"/>
+        <circle cx="52" cy="151" r="6" fill="#b81d24"/>
+        <circle cx="46" cy="136" r="2" fill="#fff"/>
     </svg>
-    
-    <div id="particulas-container"></div>
-    
-    <!-- Header com barra superior igual ao menu principal -->
+
+    <!-- Camada de flocos de neve flutuantes -->
+    <div id="neve-container" aria-hidden="true"></div>
+
+    <!-- Header com barra superior preservando todos os botões e links -->
     <header class="header">
         <div class="header-inner">
             <div class="header-botoes">
                 <a href="index.html" class="btn-voltar-dourado">
                     ← ✨ Voltar aos Reinos ✨
                 </a>
-                <a href="https://dragaozinho-da-matematica.vercel.app/index.html" target="_blank" class="btn-dragao">
-                    🐉 Dragãozinho da Matemática ✨
+                <a href="https://dragaozinho-da-matematica.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="btn-dragao">
+                    🐉🎅 Dragãozinho da Matemática ✨
                 </a>
             </div>
-            <span class="saudacao-real">🎃 Reino dos Números 🧙‍♀️</span>
+            <div class="header-direita">
+                <button type="button" id="btnMusicaNatal" class="btn-musica-natal" title="Ativar ou silenciar música natalina">
+                    🔔 Música Natalina
+                </button>
+                <span class="saudacao-real">🎄 Reino dos Números • Natal 2026 🎅</span>
+            </div>
         </div>
     </header>
-    
+
+    <!-- Cordão de luzes piscantes de Natal -->
+    <div class="cordao-luzes" id="cordaoLuzes" aria-hidden="true"></div>
+
     <div class="container">
-        <h1 class="titulo-reino">🎃 Reino dos Números</h1>
-        <p class="subtitulo-magico">✨ Uma jornada mágica pelo mundo dos números... cuidado com os fantasmas! 👻</p>
-        
+        <span class="selo-natal">❄️ Edição Especial • Natal Encantado 2026 ❄️</span>
+        <h1 class="titulo-reino">🎄 Reino dos Números</h1>
+        <p class="subtitulo-magico">✨ Uma jornada mágica de Natal pelo mundo dos números, com estrelas, flocos de neve e presentes! 🎁</p>
+
         <div class="grid-cards">
             <a href="aprender_contar.html" class="card-aula">
-                <div class="icon">📖</div>
+                <div class="icon">📖🎄</div>
                 <div class="card-title">1. Conte de 0 a 10</div>
                 <div class="card-desc">Clique nos números para ver e ouvir as quantidades.</div>
             </a>
-            
+
             <a href="desafio_quanto_tem.html" class="card-aula">
-                <div class="icon">🎯</div>
+                <div class="icon">🎯🎁</div>
                 <div class="card-title">2. Quanto tem aqui?</div>
                 <div class="card-desc">Conte os desenhos e escolha o número certo.</div>
             </a>
-            
+
             <a href="jogo_transformar.html" class="card-aula">
-                <div class="icon">🎨</div>
+                <div class="icon">🎨⛄</div>
                 <div class="card-title">3. Fábrica de Quantidades</div>
                 <div class="card-desc">Arraste os itens para formar o número pedido!</div>
             </a>
-            
-            <!-- Card especial do Dragãozinho da Matemática (NOVO) -->
-            <a href="https://dragaozinho-da-matematica.vercel.app/index.html" target="_blank" rel="noopener" class="card-aula card-dragao">
-                <div class="icon">🐉✨</div>
+
+            <!-- Card especial do Dragãozinho da Matemática com aspecto natalino -->
+            <a href="https://dragaozinho-da-matematica.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="card-aula card-dragao">
+                <!-- Ilustração SVG do Dragãozinho de Natal com gorro de Papai Noel e cachecol -->
+                <svg class="mascote-natal-badge" viewBox="0 0 100 100" aria-hidden="true">
+                    <!-- Asinhas douradas -->
+                    <path d="M22,56 Q6,42 18,32 Q28,42 30,52 Z" fill="#f4c95d"/>
+                    <path d="M78,56 Q94,42 82,32 Q72,42 70,52 Z" fill="#f4c95d"/>
+                    <!-- Corpo e cabeça do dragãozinho -->
+                    <circle cx="50" cy="66" r="21" fill="#2d9d62"/>
+                    <ellipse cx="50" cy="68" rx="12" ry="14" fill="#a8e6cf"/>
+                    <circle cx="50" cy="44" r="18" fill="#38b873"/>
+                    <!-- Olhos brilhantes -->
+                    <circle cx="43" cy="43" r="4" fill="#fff"/>
+                    <circle cx="57" cy="43" r="4" fill="#fff"/>
+                    <circle cx="44" cy="43" r="2" fill="#111"/>
+                    <circle cx="58" cy="43" r="2" fill="#111"/>
+                    <!-- Sorriso e bochechas -->
+                    <path d="M44,50 Q50,55 56,50" stroke="#103b24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <circle cx="38" cy="48" r="2.5" fill="#ff8fa3" opacity="0.8"/>
+                    <circle cx="62" cy="48" r="2.5" fill="#ff8fa3" opacity="0.8"/>
+                    <!-- Cachecol listrado de Natal -->
+                    <rect x="34" y="56" width="32" height="7" rx="3.5" fill="#d62828"/>
+                    <rect x="41" y="56" width="5" height="7" fill="#fff"/>
+                    <rect x="53" y="56" width="5" height="7" fill="#fff"/>
+                    <path d="M58,61 L65,75 L57,76 L53,62 Z" fill="#d62828"/>
+                    <!-- Gorro de Papai Noel -->
+                    <path d="M33,31 Q48,8 72,24 Q60,28 56,31 Z" fill="#d62828"/>
+                    <rect x="31" y="28" width="38" height="7" rx="3.5" fill="#ffffff"/>
+                    <circle cx="73" cy="25" r="5" fill="#ffffff"/>
+                </svg>
+
+                <div class="icon">🐉🎅</div>
                 <div class="card-title">Dragãozinho da Matemática</div>
                 <div class="card-desc">🐲 Aprenda a contar com o dragãozinho! Aventuras numéricas pelo reino dos dragões!</div>
             </a>
-            
-            <!-- Card especial da Tabuada da Bruxinha (mantido) -->
-            <a href="https://tabuada-da-bruxinha.vercel.app/" target="_blank" rel="noopener" class="card-aula card-bruxinha">
-                <div class="icon">🧙‍♀️✨</div>
+
+            <!-- Card especial da Tabuada da Bruxinha com aspecto natalino -->
+            <a href="https://tabuada-da-bruxinha.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-aula card-bruxinha">
+                <!-- Ilustração SVG da Bruxinha de Natal com chapéu natalino e vassoura iluminada -->
+                <svg class="mascote-natal-badge" viewBox="0 0 100 100" aria-hidden="true">
+                    <!-- Vassoura com luzes de Natal -->
+                    <line x1="14" y1="82" x2="84" y2="62" stroke="#c68b59" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M16,81 L4,76 L8,85 L3,91 L18,86 Z" fill="#f4c95d"/>
+                    <circle cx="34" cy="76" r="3" fill="#ff4d4d"/>
+                    <circle cx="50" cy="72" r="3" fill="#38e58c"/>
+                    <circle cx="66" cy="67" r="3" fill="#ffd166"/>
+                    <!-- Capa vermelha natalina -->
+                    <path d="M34,54 L66,54 L72,74 L28,74 Z" fill="#d62828"/>
+                    <!-- Cabelo e rostinho -->
+                    <path d="M34,42 Q30,58 36,62 L64,62 Q70,58 66,42 Z" fill="#4a2545"/>
+                    <circle cx="50" cy="46" r="14" fill="#ffe5d9"/>
+                    <circle cx="45" cy="45" r="2.3" fill="#222"/>
+                    <circle cx="55" cy="45" r="2.3" fill="#222"/>
+                    <path d="M46,51 Q50,55 54,51" stroke="#b81d24" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <!-- Chapéu de Bruxinha Natalino (vermelho com pele branca e azevinho) -->
+                    <ellipse cx="50" cy="35" rx="24" ry="5" fill="#ffffff"/>
+                    <path d="M35,34 L50,8 L68,26 L63,34 Z" fill="#d62828"/>
+                    <circle cx="69" cy="26" r="4.5" fill="#ffffff"/>
+                    <circle cx="42" cy="32" r="3" fill="#2ec4b6"/>
+                    <circle cx="46" cy="33" r="2.5" fill="#ffd166"/>
+                </svg>
+
+                <div class="icon">🧙‍♀️🎄</div>
                 <div class="card-title">Tabuada da Bruxinha</div>
                 <div class="card-desc">🧹 Voe na vassoura e aprenda a tabuada com a bruxinha mais divertida!</div>
             </a>
         </div>
-        
-        <div class="decoracao-rodape">
-            🎃 🦇 🕷️ 👻 🧙‍♀️ 🐉 🎃 🦇 🕷️ 👻
+
+        <div class="decoracao-rodape" aria-hidden="true">
+            🎄 ❄️ 🎅 🦌 🎁 🧙‍♀️ 🐉 ⭐ 🔔 ❄️
         </div>
     </div>
-    
+
     <script>
-        // Criar partículas flutuantes estilo menu principal
-        function criarParticulas() {
-            const container = document.getElementById('particulas-container');
-            if (!container) return;
-            
-            const simbolos = ['✨', '⭐', '🔮', '🌟', '💫', '🎃', '🦇', '👻', '🐉'];
-            const cores = ['#d4a843', '#ff6b35', '#9d4edd', '#2ec4b6', '#e0aaff', '#2d8e5f'];
-            
-            function criarParticula() {
-                const p = document.createElement('div');
-                p.className = 'particula';
-                p.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
-                p.style.left = Math.random() * 100 + '%';
-                p.style.fontSize = (Math.random() * 18 + 12) + 'px';
-                p.style.color = cores[Math.floor(Math.random() * cores.length)];
-                p.style.animationDuration = (Math.random() * 10 + 8) + 's';
-                p.style.animationDelay = Math.random() * 5 + 's';
-                container.appendChild(p);
-                setTimeout(() => p.remove(), 15000);
+        // 1. Gerar cordão de luzes pisca-pisca natalinas
+        function montarLuzesNatal() {
+            const cordao = document.getElementById('cordaoLuzes');
+            if (!cordao) return;
+            const classes = ['luz-vermelha', 'luz-dourada', 'luz-verde', 'luz-azul'];
+            const qtd = Math.max(14, Math.floor(window.innerWidth / 48));
+            cordao.innerHTML = '';
+            for (let i = 0; i < qtd; i++) {
+                const luz = document.createElement('span');
+                luz.className = 'luz-item ' + classes[i % classes.length];
+                luz.style.animationDelay = ((i % 4) * 0.35) + 's';
+                cordao.appendChild(luz);
             }
-            
-            // Criar partículas iniciais
-            for (let i = 0; i < 20; i++) {
-                setTimeout(criarParticula, i * 300);
-            }
-            
-            // Continuar criando partículas
-            setInterval(criarParticula, 3500);
         }
-        
-        // Iniciar animações quando a página carregar
-        window.addEventListener('load', function() {
-            criarParticulas();
-            
-            // Pequena surpresa - confetti sutil de boas-vindas
-            if (typeof confetti !== 'undefined') {
-                confetti({
-                    particleCount: 40,
-                    spread: 70,
-                    origin: { y: 0.6 },
-                    colors: ['#d4a843', '#ff6b35', '#9d4edd', '#2ec4b6', '#2d8e5f'],
-                    scalar: 0.8
+
+        // 2. Criar flocos de neve flutuantes suaves
+        function iniciarNeveEncantada() {
+            const container = document.getElementById('neve-container');
+            if (!container) return;
+            const flocos = ['❄', '❅', '❆', '•', '✦'];
+
+            function criarFloco() {
+                const floco = document.createElement('span');
+                floco.className = 'floco-neve';
+                floco.textContent = flocos[Math.floor(Math.random() * flocos.length)];
+                floco.style.left = (Math.random() * 100) + '%';
+                const tamanho = Math.random() * 14 + 10;
+                floco.style.fontSize = tamanho + 'px';
+                floco.style.opacity = (Math.random() * 0.55 + 0.35).toFixed(2);
+                const duracao = Math.random() * 8 + 8;
+                floco.style.animationDuration = duracao + 's';
+                container.appendChild(floco);
+                setTimeout(() => floco.remove(), duracao * 1000);
+            }
+
+            for (let i = 0; i < 28; i++) {
+                setTimeout(criarFloco, i * 240);
+            }
+            setInterval(criarFloco, 520);
+        }
+
+        // 3. Sintetizador Musical Natalino (Caixinha de Música / Celesta via Web Audio API)
+        // Toca um medley encantado de Natal (Jingle Bells + Noite Feliz) sem depender de arquivos externos
+        const MusicaNatal = (() => {
+            let ctx = null;
+            let timer = null;
+            let tocando = false;
+            let indiceNota = 0;
+
+            const notasFreq = {
+                C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+                C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00,
+                C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00
+            };
+
+            // Partitura [melodia, baixo, duração_em_ms]
+            const partitura = [
+                // Jingle Bells (Refrão)
+                ['E5', 'C3', 300], ['E5', null, 300], ['E5', 'G3', 600],
+                ['E5', 'C3', 300], ['E5', null, 300], ['E5', 'G3', 600],
+                ['E5', 'C3', 300], ['G5', null, 300], ['C5', 'G3', 420], ['D5', null, 200],
+                ['E5', 'C3', 1100],
+
+                ['F5', 'F3', 300], ['F5', null, 300], ['F5', 'A3', 420], ['F5', null, 200],
+                ['F5', 'C3', 300], ['E5', null, 300], ['E5', 'G3', 300], ['E5', null, 180], ['E5', null, 180],
+                ['E5', 'G3', 300], ['D5', null, 300], ['D5', 'G3', 300], ['E5', null, 300],
+                ['D5', 'G3', 600], ['G5', 'G3', 600],
+
+                ['E5', 'C3', 300], ['E5', null, 300], ['E5', 'G3', 600],
+                ['E5', 'C3', 300], ['E5', null, 300], ['E5', 'G3', 600],
+                ['E5', 'C3', 300], ['G5', null, 300], ['C5', 'G3', 420], ['D5', null, 200],
+                ['E5', 'C3', 1100],
+
+                ['F5', 'F3', 300], ['F5', null, 300], ['F5', 'A3', 420], ['F5', null, 200],
+                ['F5', 'C3', 300], ['E5', null, 300], ['E5', 'G3', 300], ['E5', null, 180], ['E5', null, 180],
+                ['G5', 'G3', 300], ['G5', null, 300], ['F5', 'G3', 300], ['D5', null, 300],
+                ['C5', 'C3', 1250],
+
+                // Noite Feliz (Trecho suave)
+                ['G4', 'C3', 520], ['A4', null, 220], ['G4', 'G3', 420], ['E4', 'C3', 950],
+                ['G4', 'C3', 520], ['A4', null, 220], ['G4', 'G3', 420], ['E4', 'C3', 950],
+                ['D5', 'G3', 650], ['D5', null, 320], ['B4', 'G3', 950],
+                ['C5', 'C3', 650], ['C5', null, 320], ['G4', 'C3', 1100]
+            ];
+
+            function tocarNotaCelesta(freq, duracaoMs, volume = 0.08, tipo = 'sine') {
+                if (!ctx || !freq) return;
+                const agora = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const harmonico = ctx.createOscillator();
+                const ganho = ctx.createGain();
+
+                osc.type = tipo;
+                osc.frequency.setValueAtTime(freq, agora);
+
+                harmonico.type = 'triangle';
+                harmonico.frequency.setValueAtTime(freq * 2, agora);
+
+                const ganhoHarm = ctx.createGain();
+                ganhoHarm.gain.setValueAtTime(volume * 0.22, agora);
+                ganhoHarm.gain.exponentialRampToValueAtTime(0.0001, agora + (duracaoMs / 1000) * 0.8);
+
+                ganho.gain.setValueAtTime(0.0001, agora);
+                ganho.gain.linearRampToValueAtTime(volume, agora + 0.02);
+                ganho.gain.exponentialRampToValueAtTime(0.0001, agora + (duracaoMs / 1000) * 1.45);
+
+                osc.connect(ganho);
+                harmonico.connect(ganhoHarm);
+                ganhoHarm.connect(ganho);
+                ganho.connect(ctx.destination);
+
+                osc.start(agora);
+                harmonico.start(agora);
+                const fim = agora + (duracaoMs / 1000) * 1.5;
+                osc.stop(fim);
+                harmonico.stop(fim);
+            }
+
+            function agendarProxima() {
+                if (!tocando) return;
+                const [notaMelodia, notaBaixo, duracao] = partitura[indiceNota];
+                tocarNotaCelesta(notasFreq[notaMelodia], duracao, 0.075, 'sine');
+                if (notaBaixo) {
+                    tocarNotaCelesta(notasFreq[notaBaixo], duracao * 1.6, 0.045, 'triangle');
+                }
+                indiceNota = (indiceNota + 1) % partitura.length;
+                timer = setTimeout(agendarProxima, duracao);
+            }
+
+            function atualizarBotao() {
+                const btn = document.getElementById('btnMusicaNatal');
+                if (!btn) return;
+                if (tocando) {
+                    btn.classList.add('tocando');
+                    btn.textContent = '🔔 Música: Ligada';
+                } else {
+                    btn.classList.remove('tocando');
+                    btn.textContent = '🔕 Música: Pausada';
+                }
+            }
+
+            function iniciar() {
+                if (tocando) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!ctx) ctx = new AudioCtx();
+                if (ctx.state === 'suspended') ctx.resume();
+                tocando = true;
+                atualizarBotao();
+                agendarProxima();
+            }
+
+            function pausar() {
+                tocando = false;
+                clearTimeout(timer);
+                atualizarBotao();
+            }
+
+            function alternar() {
+                if (tocando) pausar();
+                else iniciar();
+            }
+
+            function sinoHover() {
+                if (!tocando || !ctx) return;
+                tocarNotaCelesta(notasFreq.G5, 220, 0.03, 'sine');
+            }
+
+            return { iniciar, pausar, alternar, sinoHover };
+        })();
+
+        window.addEventListener('load', () => {
+            montarLuzesNatal();
+            iniciarNeveEncantada();
+
+            const btnMusica = document.getElementById('btnMusicaNatal');
+            if (btnMusica) {
+                btnMusica.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    MusicaNatal.alternar();
                 });
             }
+
+            // Inicia a música natalina automaticamente na primeira interação na página
+            const ativarNoPrimeiroToque = () => {
+                MusicaNatal.iniciar();
+                window.removeEventListener('pointerdown', ativarNoPrimeiroToque);
+                window.removeEventListener('keydown', ativarNoPrimeiroToque);
+            };
+            window.addEventListener('pointerdown', ativarNoPrimeiroToque);
+            window.addEventListener('keydown', ativarNoPrimeiroToque);
+
+            // Sinos suaves ao passar o mouse nos cards
+            document.querySelectorAll('.card-aula').forEach(card => {
+                card.addEventListener('mouseenter', () => MusicaNatal.sinoHover());
+            });
         });
-        
-        // Adicionar efeito sonoro opcional ao clicar nos cards (se disponível)
-        function tocarSomCard() {
-            // Som opcional - pode ser adicionado depois
-        }
-        
-        // Garantir que links externos abram em nova aba
-        document.querySelectorAll('a[target="_blank"]').forEach(link => {
-            link.setAttribute('rel', 'noopener noreferrer');
-        });
+
+        window.addEventListener('resize', montarLuzesNatal);
     </script>
-    
-    <!-- Canvas Confetti opcional para efeitos -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </body>
 </html>
