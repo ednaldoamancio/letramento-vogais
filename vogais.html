@@ -542,7 +542,7 @@
     <div class="stage">
         <div class="conteudo-central">
             <div class="banner-reinos">
-                <img src="ilha.jpg" alt="Reino das Vogais" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #e91e8c, #9c1460)'; this.parentElement.innerHTML += '<span style=\'font-size:48px;\'>👸🤴</span>';">
+                <img id="imgBannerIlha" src="ilha.jpg" alt="Reino das Vogais" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #e91e8c, #9c1460)'; this.parentElement.innerHTML += '<span style=\'font-size:48px;\'>👸🤴</span>';">
             </div>
             
             <h1 class="titulo-reinos" id="tituloVogais">🏰 Reino das Vogais</h1>
@@ -607,6 +607,7 @@
             const titulo = document.getElementById('tituloVogais');
             const subtitulo = document.getElementById('subtituloVogais');
             const decoracao = document.getElementById('decoracaoCastelo');
+            const imgBanner = document.getElementById('imgBannerIlha');
 
             const emojiAprender = document.getElementById('emojiAprender');
             const emojiPalavrinhas = document.getElementById('emojiPalavrinhas');
@@ -619,6 +620,7 @@
                 if (titulo) titulo.textContent = '🎄 Reino das Vogais 🎅';
                 if (subtitulo) subtitulo.textContent = 'Natal mágico das Princesas e Príncipes 👸🎄🤴';
                 if (decoracao) decoracao.textContent = '🎅 ❄️ 🎄 ❄️ 🎁';
+                if (imgBanner) imgBanner.src = 'ilha.gif';
 
                 if (emojiAprender) emojiAprender.textContent = '🎁👑';
                 if (emojiPalavrinhas) emojiPalavrinhas.textContent = '🎅🤶';
@@ -630,6 +632,7 @@
                 if (titulo) titulo.textContent = '🏰 Reino das Vogais';
                 if (subtitulo) subtitulo.textContent = 'O reino das Princesas e Príncipes 👸🤴';
                 if (decoracao) decoracao.textContent = '👑 💖 🏰 💖 👑';
+                if (imgBanner) imgBanner.src = 'ilha.jpg';
 
                 if (emojiAprender) emojiAprender.textContent = '📚👑';
                 if (emojiPalavrinhas) emojiPalavrinhas.textContent = '💃🕺';
