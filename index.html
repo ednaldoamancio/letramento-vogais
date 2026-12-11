@@ -709,7 +709,6 @@
             localStorage.setItem('modoNatalQuantidades', modoNatalino);
             aplicarModoNatalino();
 
-            // Reinicia as partículas para alternar imediatamente entre estrelas mágicas e flocos de neve
             const container = document.getElementById('particulas-container');
             if (container) container.innerHTML = '';
 
@@ -741,15 +740,11 @@
             } catch(e) { console.log('Erro no áudio:', e); }
         }
 
-        function ativarSonsETelaCheia() {
+        // Ativa apenas os sons na primeira interação, sem forçar tela cheia automática
+        function ativarSons() {
             if (!audioAtivado) {
                 audioAtivado = true;
                 iniciarMusicaAutomatica();
-            }
-            
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen()
-                    .catch(err => console.log("A tela cheia automática foi barrada pelo sistema ou recusada:", err));
             }
         }
 
@@ -772,7 +767,7 @@
 
         function alternarMusica() {
             if (!audioAtivado) {
-                ativarSonsETelaCheia();
+                ativarSons();
                 return;
             }
             
@@ -828,7 +823,7 @@
                 
                 card.addEventListener('click', (e) => {
                     e.preventDefault();
-                    ativarSonsETelaCheia();
+                    ativarSons();
                     tocarSom('som_magico.mp3');
                     
                     setTimeout(() => {
@@ -857,13 +852,14 @@
             }
         }
 
+        // Tela cheia acionada exclusivamente pelo botão ⛶ ou F11
         function toggleFullScreen() {
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().then(() => {
                     if (audioAtivado) confetti({ particleCount: 40, spread: 60, origin: { y: 0.2 }, colors: ['#d4a843', '#fff'] });
                 }).catch(err => console.warn(err));
             } else {
-                document.exitFullscreen();
+                document.exitFullscreen().catch(() => {});
             }
         }
         
@@ -937,10 +933,8 @@
             document.addEventListener('fullscreenchange', updateFullscreenState);
             updateFullscreenState();
             
-            const gerenciarPrimeiraInteracao = (e) => {
-                // Evita ativar tela cheia involuntariamente ao clicar apenas no botão de tema
-                if (e.target && e.target.id === 'btnModoNatal') return;
-                ativarSonsETelaCheia();
+            const gerenciarPrimeiraInteracao = () => {
+                ativarSons();
                 document.body.removeEventListener('click', gerenciarPrimeiraInteracao);
                 document.body.removeEventListener('touchstart', gerenciarPrimeiraInteracao);
             };
