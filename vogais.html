@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" id="metaThemeColor" content="#2d0a1e">
     <title>👸🤴 Reino das Vogais - Aprenda as Vogais</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         :root {
             --rosa-princesa: #e91e8c;
@@ -28,6 +30,14 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            transition: background 0.4s ease;
+        }
+
+        /* ==================== SKIN MODO NATALINO ==================== */
+        body.tema-natal {
+            --dourado-real: #ffd166;
+            --dourado-escuro: #d49b1a;
+            background: radial-gradient(circle at 50% 0%, #154336 0%, #0d2b24 48%, #07171a 100%);
         }
 
         body::before {
@@ -72,12 +82,67 @@
             100% { transform: translateY(-20vh) scale(1) rotate(20deg); opacity: 0; }
         }
 
+        .floco-natal {
+            position: fixed;
+            top: -25px;
+            pointer-events: none;
+            z-index: 2;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(203, 232, 255, 0.9);
+            animation: cairNeveNatal linear infinite;
+            opacity: 0.85;
+        }
+
+        @keyframes cairNeveNatal {
+            0% { transform: translateY(-25px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(20px) rotate(180deg); }
+            100% { transform: translateY(105vh) translateX(-16px) rotate(360deg); }
+        }
+
+        /* Cordão de luzes natalinas */
+        .cordao-natal {
+            display: none;
+            position: relative;
+            z-index: 45;
+            width: 100%;
+            height: 18px;
+            justify-content: space-around;
+            align-items: center;
+            background: rgba(7, 23, 20, 0.72);
+            border-bottom: 1px solid rgba(255, 209, 102, 0.35);
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+        body.tema-natal .cordao-natal {
+            display: flex;
+        }
+        .lampada-natal {
+            width: 10px;
+            height: 12px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            animation: piscarNatal 1.5s infinite ease-in-out;
+        }
+        .lampada-v { background: #ff4d4d; box-shadow: 0 0 10px #ff3333; }
+        .lampada-d { background: #ffd166; box-shadow: 0 0 10px #ffbe0b; animation-delay: 0.38s; }
+        .lampada-g { background: #38e58c; box-shadow: 0 0 10px #2ec4b6; animation-delay: 0.76s; }
+        .lampada-a { background: #64dfdf; box-shadow: 0 0 10px #4cc9f0; animation-delay: 1.14s; }
+
+        @keyframes piscarNatal {
+            0%, 100% { opacity: 1; transform: scale(1.08); }
+            50% { opacity: 0.3; transform: scale(0.9); }
+        }
+
         .header {
             position: relative;
             z-index: 50;
             background: linear-gradient(180deg, rgba(45,10,30,0.95) 0%, rgba(26,10,30,0.8) 100%);
             border-bottom: 2px solid var(--dourado-real);
             backdrop-filter: blur(10px);
+        }
+
+        body.tema-natal .header {
+            background: linear-gradient(90deg, rgba(127, 18, 24, 0.94) 0%, rgba(184, 29, 36, 0.9) 50%, rgba(20, 90, 50, 0.94) 100%);
+            border-bottom: 2px solid #ffd166;
         }
         
         .header-inner {
@@ -91,7 +156,33 @@
             gap: 8px;
         }
 
-        .header-botoes { display: flex; gap: 10px; align-items: center; }
+        .header-botoes { display: flex; gap: 8px; align-items: center; }
+
+        .btn-modo-natal {
+            padding: 8px 13px;
+            border-radius: 50px;
+            border: 2px solid var(--dourado-real);
+            font-weight: 800;
+            background: rgba(212, 168, 67, 0.22);
+            color: var(--dourado-real);
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-modo-natal:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 16px rgba(255, 209, 102, 0.45);
+        }
+        body.tema-natal .btn-modo-natal {
+            background: linear-gradient(135deg, #d62828, #196f3d);
+            border-color: #ffd166;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(255, 209, 102, 0.5);
+        }
 
         .btn-fullscreen {
             background: linear-gradient(135deg, #4a148c, #6a1b9a);
@@ -208,6 +299,11 @@
             position: relative;
             background: linear-gradient(135deg, #2d1b4e, #1a0a2e);
         }
+
+        body.tema-natal .banner-reinos {
+            border-color: #ffd166;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 26px rgba(255, 209, 102, 0.35);
+        }
         
         .banner-reinos img {
             width: 100%;
@@ -224,6 +320,13 @@
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
         }
 
+        body.tema-natal .banner-reinos::after {
+            content: "🎄";
+            bottom: -6px;
+            right: 4px;
+            font-size: 32px;
+        }
+
         .titulo-reinos {
             font-family: 'Cinzel Decorative', cursive;
             font-size: clamp(22px, 6vw, 30px);
@@ -232,6 +335,10 @@
             text-align: center;
             margin-bottom: 5px;
         }
+
+        body.tema-natal .titulo-reinos {
+            text-shadow: 0 0 14px rgba(255, 209, 102, 0.75), 2px 2px 0 #7f1218;
+        }
         
         .subtitulo-magico {
             font-family: 'Dancing Script', cursive;
@@ -239,6 +346,10 @@
             color: rgba(255, 255, 255, 0.8);
             text-align: center;
             margin-bottom: 22px;
+        }
+
+        body.tema-natal .subtitulo-magico {
+            color: #fff3d1;
         }
 
         .menu-container {
@@ -294,6 +405,19 @@
             opacity: 0;
             transition: opacity 0.3s;
         }
+
+        /* Filete de neve no topo dos cartões no Modo Natalino */
+        body.tema-natal .card-reino::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 16px;
+            right: 16px;
+            height: 5px;
+            border-radius: 0 0 999px 999px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), rgba(203, 232, 255, 0.95), rgba(255, 255, 255, 0.92), transparent);
+            pointer-events: none;
+        }
         
         .card-reino:hover::before { opacity: 1; }
         .card-reino:hover { transform: translateY(-6px) scale(1.02); }
@@ -320,13 +444,34 @@
         }
         .card-alfabeto:hover { box-shadow: 0 12px 0 #310b61, 0 0 40px rgba(106, 27, 154, 0.5); }
 
-        /* Novo estilo para o botão Parque das Vogais */
         .card-parque {
             background: linear-gradient(145deg, #2e7d32, #1b5e20);
             box-shadow: 0 8px 0 #103d14, 0 0 20px rgba(46, 125, 50, 0.35);
             border: 2px solid rgba(180, 255, 190, 0.35);
         }
         .card-parque:hover { box-shadow: 0 12px 0 #103d14, 0 0 40px rgba(76, 175, 80, 0.55); }
+
+        /* Paleta natalina harmonizada nos cartões */
+        body.tema-natal .card-aprender {
+            background: linear-gradient(145deg, #b81d24, #6e0d12);
+            box-shadow: 0 8px 0 #450609, 0 0 22px rgba(255, 209, 102, 0.25);
+            border: 2px solid #ffd166;
+        }
+        body.tema-natal .card-palavrinhas {
+            background: linear-gradient(145deg, #b87b14, #6e4606);
+            box-shadow: 0 8px 0 #422903, 0 0 22px rgba(255, 209, 102, 0.25);
+            border: 2px solid #ffd166;
+        }
+        body.tema-natal .card-parque {
+            background: linear-gradient(145deg, #166534, #0b3b1e);
+            box-shadow: 0 8px 0 #062412, 0 0 22px rgba(255, 209, 102, 0.25);
+            border: 2px solid #ffd166;
+        }
+        body.tema-natal .card-alfabeto {
+            background: linear-gradient(145deg, #1d5b79, #0e3347);
+            box-shadow: 0 8px 0 #081e2b, 0 0 22px rgba(255, 209, 102, 0.25);
+            border: 2px solid #ffd166;
+        }
 
         .emoji-reino {
             font-size: 42px;
@@ -354,7 +499,7 @@
         .decoracao-castelo {
             margin-top: 20px;
             font-size: 18px;
-            opacity: 0.4;
+            opacity: 0.55;
             letter-spacing: 8px;
             text-align: center;
         }
@@ -385,11 +530,14 @@
         <div class="header-inner">
             <a href="index.html" class="btn-voltar-dourado">← ✨ Voltar aos Reinos ✨</a>
             <div class="header-botoes">
+                <button class="btn-modo-natal" id="btnModoNatal" title="Alternar entre Modo Normal e Modo Natalino">🎄 NATAL</button>
                 <button class="btn-musica" id="btnMusica" title="Música de fundo">🎵</button>
                 <button class="btn-fullscreen" id="btnFullscreen" title="Tela Cheia">⛶</button>
             </div>
         </div>
     </header>
+
+    <div class="cordao-natal" id="cordaoNatal" aria-hidden="true"></div>
 
     <div class="stage">
         <div class="conteudo-central">
@@ -397,44 +545,117 @@
                 <img src="ilha.jpg" alt="Reino das Vogais" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #e91e8c, #9c1460)'; this.parentElement.innerHTML += '<span style=\'font-size:48px;\'>👸🤴</span>';">
             </div>
             
-            <h1 class="titulo-reinos">🏰 Reino das Vogais</h1>
-            <p class="subtitulo-magico">O reino das Princesas e Príncipes 👸🤴</p>
+            <h1 class="titulo-reinos" id="tituloVogais">🏰 Reino das Vogais</h1>
+            <p class="subtitulo-magico" id="subtituloVogais">O reino das Princesas e Príncipes 👸🤴</p>
             
             <div class="menu-container">
                 <!-- Botão Aprender as Vogais -->
                 <a href="vogais_maiusculas.html" class="card-reino card-aprender" data-audio="aprender_as_vogais.mp3">
-                    <span class="emoji-reino">📚👑</span>
+                    <span class="emoji-reino" id="emojiAprender">📚👑</span>
                     <span class="nome-reino">Aprender as Vogais</span>
                     <span class="desc-reino">Maiúsculas, minúsculas, forma e cursiva</span>
                 </a>
 
                 <!-- Botão Formando Palavrinhas -->
                 <a href="palavras_com_vogais.html" class="card-reino card-palavrinhas" data-audio="formando_palavrinhas.mp3">
-                    <span class="emoji-reino">💃🕺</span>
+                    <span class="emoji-reino" id="emojiPalavrinhas">💃🕺</span>
                     <span class="nome-reino">Formando Palavrinhas</span>
                     <span class="desc-reino">AO - EI - UI - Descubra as palavras mágicas!</span>
                 </a>
 
                 <!-- Botão Parque das Vogais -->
                 <a href="parque-das-vogais.html" class="card-reino card-parque" data-audio="parque_das_vogais.mp3">
-                    <span class="emoji-reino">🎈🌳</span>
+                    <span class="emoji-reino" id="emojiParque">🎈🌳</span>
                     <span class="nome-reino">Parque das Vogais</span>
                     <span class="desc-reino">Estoure os balões das vogais e palavrinhas!</span>
                 </a>
 
                 <!-- Botão Alfabeto Divertido -->
                 <a href="alfacel.html" class="card-reino card-alfabeto" data-audio="alfabeto_divertido.mp3">
-                    <span class="emoji-reino">🔤✨</span>
+                    <span class="emoji-reino" id="emojiAlfabeto">🔤✨</span>
                     <span class="nome-reino">Alfabeto Divertido</span>
                     <span class="desc-reino">ALFACEL - Alfabetização Acelerada</span>
                 </a>
             </div>
             
-            <div class="decoracao-castelo">👑 💖 🏰 💖 👑</div>
+            <div class="decoracao-castelo" id="decoracaoCastelo">👑 💖 🏰 💖 👑</div>
         </div>
     </div>
 
     <script>
+        // ==================== SKIN MODO NATALINO ====================
+        let modoNatalino = localStorage.getItem('modoNatalQuantidades') === 'true';
+
+        function montarCordaoNatal() {
+            const cordao = document.getElementById('cordaoNatal');
+            if (!cordao) return;
+            const classes = ['lampada-v', 'lampada-d', 'lampada-g', 'lampada-a'];
+            const qtd = Math.max(14, Math.floor(window.innerWidth / 50));
+            cordao.innerHTML = '';
+            for (let i = 0; i < qtd; i++) {
+                const lamp = document.createElement('span');
+                lamp.className = 'lampada-natal ' + classes[i % classes.length];
+                cordao.appendChild(lamp);
+            }
+        }
+
+        function aplicarModoNatalino() {
+            document.body.classList.toggle('tema-natal', modoNatalino);
+
+            const btn = document.getElementById('btnModoNatal');
+            const metaTheme = document.getElementById('metaThemeColor');
+            const titulo = document.getElementById('tituloVogais');
+            const subtitulo = document.getElementById('subtituloVogais');
+            const decoracao = document.getElementById('decoracaoCastelo');
+
+            const emojiAprender = document.getElementById('emojiAprender');
+            const emojiPalavrinhas = document.getElementById('emojiPalavrinhas');
+            const emojiParque = document.getElementById('emojiParque');
+            const emojiAlfabeto = document.getElementById('emojiAlfabeto');
+
+            if (modoNatalino) {
+                if (btn) btn.innerHTML = '👸 NORMAL';
+                if (metaTheme) metaTheme.setAttribute('content', '#b81d24');
+                if (titulo) titulo.textContent = '🎄 Reino das Vogais 🎅';
+                if (subtitulo) subtitulo.textContent = 'Natal mágico das Princesas e Príncipes 👸🎄🤴';
+                if (decoracao) decoracao.textContent = '🎅 ❄️ 🎄 ❄️ 🎁';
+
+                if (emojiAprender) emojiAprender.textContent = '🎁👑';
+                if (emojiPalavrinhas) emojiPalavrinhas.textContent = '🎅🤶';
+                if (emojiParque) emojiParque.textContent = '🎄⛄';
+                if (emojiAlfabeto) emojiAlfabeto.textContent = '🦌✨';
+            } else {
+                if (btn) btn.innerHTML = '🎄 NATAL';
+                if (metaTheme) metaTheme.setAttribute('content', '#2d0a1e');
+                if (titulo) titulo.textContent = '🏰 Reino das Vogais';
+                if (subtitulo) subtitulo.textContent = 'O reino das Princesas e Príncipes 👸🤴';
+                if (decoracao) decoracao.textContent = '👑 💖 🏰 💖 👑';
+
+                if (emojiAprender) emojiAprender.textContent = '📚👑';
+                if (emojiPalavrinhas) emojiPalavrinhas.textContent = '💃🕺';
+                if (emojiParque) emojiParque.textContent = '🎈🌳';
+                if (emojiAlfabeto) emojiAlfabeto.textContent = '🔤✨';
+            }
+        }
+
+        function toggleModoNatalino() {
+            modoNatalino = !modoNatalino;
+            localStorage.setItem('modoNatalQuantidades', modoNatalino);
+            aplicarModoNatalino();
+
+            const container = document.getElementById('coracoes-container');
+            if (container) container.innerHTML = '';
+
+            if (modoNatalino && typeof confetti === 'function') {
+                confetti({
+                    particleCount: 50,
+                    spread: 75,
+                    origin: { y: 0.45 },
+                    colors: ['#d62828', '#2ec46b', '#ffd166', '#ffffff']
+                });
+            }
+        }
+
         // ========== MÚSICA DE FUNDO ==========
         let musicaFundo = null;
         let musicaAtiva = false;
@@ -477,18 +698,14 @@
         function configurarEfeitosCards() {
             const cards = document.querySelectorAll('.card-reino');
             cards.forEach(card => {
-                // Ao passar o mouse, toca o áudio descritivo do botão
-                card.addEventListener('mouseenter', (e) => {
+                card.addEventListener('mouseenter', () => {
                     const audio = card.getAttribute('data-audio');
                     if (audio) tocarSom(audio);
                 });
-                // Ao clicar, apenas redireciona (sem som adicional)
             });
         }
         
-        // ========== FULLSCREEN ==========
-        const FS_KEY = 'reinoFullscreen';
-        
+        // ========== FULLSCREEN (APENAS MANUAL VIA BOTÃO OU F11) ==========
         function isFullscreen() {
             return !!(document.fullscreenElement || document.webkitFullscreenElement);
         }
@@ -507,10 +724,8 @@
         function toggleFullscreen() {
             if (isFullscreen()) {
                 exitFullscreen();
-                localStorage.setItem(FS_KEY, 'false');
             } else {
                 enterFullscreen();
-                localStorage.setItem(FS_KEY, 'true');
             }
             atualizarIconeFullscreen();
         }
@@ -529,58 +744,58 @@
         function setupFullscreenListeners() {
             const events = ['fullscreenchange', 'webkitfullscreenchange'];
             events.forEach(event => {
-                document.addEventListener(event, () => {
-                    atualizarIconeFullscreen();
-                    if (!isFullscreen()) localStorage.setItem(FS_KEY, 'false');
-                });
+                document.addEventListener(event, atualizarIconeFullscreen);
             });
         }
         
-        function restaurarFullscreen() {
-            const deveFullscreen = localStorage.getItem(FS_KEY) === 'true';
-            if (deveFullscreen && !isFullscreen()) {
-                setTimeout(() => enterFullscreen(), 100);
-            }
-            atualizarIconeFullscreen();
-        }
-        
-        // ========== CORAÇÕES FLUTUANTES ==========
+        // ========== PARTÍCULAS (CORAÇÕES / FLOCOS DE NEVE) ==========
         function criarCoracoes() {
             const container = document.getElementById('coracoes-container');
-            const simbolos = ['💖', '💕', '💗', '💝', '✨', '🌟', '👑'];
+            const simbolosNormais = ['💖', '💕', '💗', '💝', '✨', '🌟', '👑'];
+            const simbolosNatal = ['❄', '❅', '❆', '✨', '🎄', '⭐'];
             const cores = ['#e91e8c', '#ff80c0', '#d4a843', '#ff4081'];
             
             function adicionarCoracao() {
                 const c = document.createElement('div');
-                c.className = 'coracao-flutuante';
-                c.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
-                c.style.left = Math.random() * 100 + '%';
-                c.style.fontSize = (Math.random() * 14 + 12) + 'px';
-                c.style.color = cores[Math.floor(Math.random() * cores.length)];
-                c.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                if (modoNatalino) {
+                    c.className = 'floco-natal';
+                    c.innerText = simbolosNatal[Math.floor(Math.random() * simbolosNatal.length)];
+                    c.style.left = Math.random() * 100 + '%';
+                    c.style.fontSize = (Math.random() * 14 + 11) + 'px';
+                    c.style.animationDuration = (Math.random() * 7 + 7) + 's';
+                } else {
+                    c.className = 'coracao-flutuante';
+                    c.innerText = simbolosNormais[Math.floor(Math.random() * simbolosNormais.length)];
+                    c.style.left = Math.random() * 100 + '%';
+                    c.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                    c.style.color = cores[Math.floor(Math.random() * cores.length)];
+                    c.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                }
                 container.appendChild(c);
-                setTimeout(() => c.remove(), 11000);
+                setTimeout(() => c.remove(), 14000);
             }
             
             for (let i = 0; i < 15; i++) {
                 setTimeout(adicionarCoracao, i * 400);
             }
-            setInterval(adicionarCoracao, 3000);
+            setInterval(adicionarCoracao, 2200);
         }
         
         // ========== INICIALIZAÇÃO ==========
         window.onload = function() {
+            montarCordaoNatal();
+            aplicarModoNatalino();
             criarCoracoes();
             setupFullscreenListeners();
-            restaurarFullscreen();
+            atualizarIconeFullscreen();
             configurarEfeitosCards();
             
-            // Conecta o botão fullscreen (garantia)
+            document.getElementById('btnModoNatal').addEventListener('click', toggleModoNatalino);
             document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
             document.getElementById('btnMusica').addEventListener('click', toggleMusica);
-            
-            // Nenhum áudio automático no carregamento
         };
+
+        window.addEventListener('resize', montarCordaoNatal);
     </script>
 </body>
 </html>
