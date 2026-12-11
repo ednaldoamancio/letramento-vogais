@@ -305,10 +305,24 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 26px rgba(255, 209, 102, 0.35);
         }
         
-        .banner-reinos img {
+        .banner-reinos img,
+        .banner-reinos video {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+        }
+
+        .banner-reinos video {
+            display: none;
+        }
+
+        body.tema-natal .banner-reinos img {
+            display: none;
+        }
+
+        body.tema-natal .banner-reinos video {
+            display: block;
         }
         
         .banner-reinos::after {
@@ -318,6 +332,8 @@
             right: -10px;
             font-size: 35px;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            z-index: 2;
+            pointer-events: none;
         }
 
         body.tema-natal .banner-reinos::after {
@@ -543,6 +559,7 @@
         <div class="conteudo-central">
             <div class="banner-reinos">
                 <img id="imgBannerIlha" src="ilha.jpg" alt="Reino das Vogais" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #e91e8c, #9c1460)'; this.parentElement.innerHTML += '<span style=\'font-size:48px;\'>👸🤴</span>';">
+                <video id="videoBannerIlha" src="ilha.mp4" autoplay loop muted playsinline preload="auto"></video>
             </div>
             
             <h1 class="titulo-reinos" id="tituloVogais">🏰 Reino das Vogais</h1>
@@ -607,7 +624,7 @@
             const titulo = document.getElementById('tituloVogais');
             const subtitulo = document.getElementById('subtituloVogais');
             const decoracao = document.getElementById('decoracaoCastelo');
-            const imgBanner = document.getElementById('imgBannerIlha');
+            const videoBanner = document.getElementById('videoBannerIlha');
 
             const emojiAprender = document.getElementById('emojiAprender');
             const emojiPalavrinhas = document.getElementById('emojiPalavrinhas');
@@ -620,7 +637,7 @@
                 if (titulo) titulo.textContent = '🎄 Reino das Vogais 🎅';
                 if (subtitulo) subtitulo.textContent = 'Natal mágico das Princesas e Príncipes 👸🎄🤴';
                 if (decoracao) decoracao.textContent = '🎅 ❄️ 🎄 ❄️ 🎁';
-                if (imgBanner) imgBanner.src = 'ilha.gif';
+                if (videoBanner) videoBanner.play().catch(() => {});
 
                 if (emojiAprender) emojiAprender.textContent = '🎁👑';
                 if (emojiPalavrinhas) emojiPalavrinhas.textContent = '🎅🤶';
@@ -632,7 +649,7 @@
                 if (titulo) titulo.textContent = '🏰 Reino das Vogais';
                 if (subtitulo) subtitulo.textContent = 'O reino das Princesas e Príncipes 👸🤴';
                 if (decoracao) decoracao.textContent = '👑 💖 🏰 💖 👑';
-                if (imgBanner) imgBanner.src = 'ilha.jpg';
+                if (videoBanner) videoBanner.pause();
 
                 if (emojiAprender) emojiAprender.textContent = '📚👑';
                 if (emojiPalavrinhas) emojiPalavrinhas.textContent = '💃🕺';
@@ -802,4 +819,3 @@
     </script>
 </body>
 </html>
-<script async data-explicit-opt-in="true" data-cookie-opt-in="true" data-deployment-id="dpl_5PsCESdbpp1E5Ei3jFrB8NjNGqhc" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
