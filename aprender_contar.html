@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-    <title>Jornada dos Números: Especial Giovanna</title>
+    <title>Jornada dos Números</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
@@ -14,24 +14,66 @@
             --paper: #fefcf3; --card-bg: #ffffff; --brown: #5d4037; --brown-light: #795548;
             --coral: #f4845f; --turquoise: #4dd0e1; --lavender: #b39ddb; --lime: #aed581;
             --ruled-line: rgba(173, 200, 230, 0.25);
+            --border-color: var(--turquoise);
+            --transition: 0.4s;
         }
 
         body.dark-mode {
             --paper: #1a1a2e; --card-bg: #16213e; --brown: #e0e0e0; --brown-light: #4dd0e1;
             --ruled-line: rgba(255, 255, 255, 0.05);
+            --border-color: var(--turquoise);
+        }
+
+        /* SKIN NATALINA */
+        body.skin-natal {
+            --paper: #102a1b;
+            --card-bg: #ffffff;
+            --brown: #ffd700;
+            --brown-light: #ffd700;
+            --turquoise: #d32f2f;
+            --border-color: #ffd700;
+            background-color: #102a1b;
+            background-image: radial-gradient(circle at 50% 30%, #1a4d2e 0%, #0d2315 100%);
+            color: #ffffff;
+        }
+        body.skin-natal.dark-mode {
+            --paper: #0b1810;
+            --card-bg: #152d1d;
+            --brown: #ffd700;
+            --brown-light: #ff4d4d;
+            --turquoise: #ff4d4d;
+            --border-color: #ff4d4d;
+            background-image: radial-gradient(circle at 50% 30%, #0e2b19 0%, #050d08 100%);
         }
 
         body { 
             font-family: 'Nunito', sans-serif; background: var(--paper); color: #333; 
             height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column;
-            transition: background 0.5s;
+            transition: background var(--transition), color var(--transition);
+            position: relative;
         }
 
-        /* TEXTURA LÚDICA */
+        /* TEXTURA LÚDICA (Apenas na Skin Padrão) */
         body::before { 
             content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; 
             background: repeating-linear-gradient(0deg, transparent, transparent 31px, var(--ruled-line) 31px, var(--ruled-line) 32px); 
             background-size: 100% 32px; 
+        }
+        body.skin-natal::before { display: none; }
+
+        /* NEVE CAINDO NA SKIN NATALINA */
+        .neve-container {
+            display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        body.skin-natal .neve-container { display: block; }
+        .floco {
+            position: absolute; top: -10px; color: #fff; font-size: clamp(10px, 3vw, 20px);
+            opacity: 0.8; animation: queda-neve linear infinite; user-select: none;
+        }
+        @keyframes queda-neve {
+            0% { transform: translateY(-10px) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
         }
 
         /* HEADER COM NAVEGAÇÃO PADRONIZADA */
@@ -40,6 +82,8 @@
             display: flex; align-items: center; justify-content: space-between; gap: 6px;
             border-bottom: 1px solid rgba(0,0,0,0.05); 
         }
+        body.skin-natal .header { border-bottom: 1px solid rgba(255, 215, 0, 0.2); }
+
         .nav-grupo {
             display: flex; align-items: center; gap: 6px;
         }
@@ -52,34 +96,55 @@
         }
         .btn-nav:active { transform: translateY(2px); box-shadow: none; }
         .btn-home {
-            background: var(--card-bg); border: 2px solid var(--turquoise);
+            background: var(--card-bg); border: 2px solid var(--border-color);
             font-size: 18px; padding: 4px 10px;
         }
         .btn-voltar {
             background: var(--card-bg); color: var(--brown);
             border: 2px solid var(--brown-light);
         }
+        body.skin-natal .btn-voltar { color: #1b3a24; border-color: #ffd700; }
+        body.skin-natal.dark-mode .btn-voltar { color: #ffffff; }
+
         .btn-proximo {
             background: var(--turquoise); color: #ffffff;
-            border: 2px solid var(--turquoise);
+            border: 2px solid var(--border-color);
         }
         .btn-theme { 
-            background: var(--card-bg); border: 2px solid var(--turquoise);
+            background: var(--card-bg); border: 2px solid var(--border-color);
             border-radius: 50%; width: 36px; height: 36px;
             display: inline-flex; align-items: center; justify-content: center;
             font-size: 19px; cursor: pointer; flex-shrink: 0;
             box-shadow: 0 3px 0 rgba(0,0,0,0.15);
         }
+
+        /* SELETOR DE SKIN */
+        .seletor-skin {
+            background: #ffcc00; color: #111; border: 2px solid #b38600;
+            font-family: 'Fredoka One', cursive; font-size: 12px;
+            padding: 6px 12px; border-radius: 50px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px;
+            box-shadow: 0 3px 0 #997000; transition: 0.2s; white-space: nowrap;
+        }
+        body.skin-natal .seletor-skin {
+            background: #d32f2f; color: #ffffff; border: 2px solid #ffd700;
+            box-shadow: 0 3px 0 #801a1a;
+        }
+        .seletor-skin:active { transform: translateY(2px); box-shadow: none; }
+
         .titulo-header { font-family: 'Patrick Hand', cursive; font-size: 20px; color: var(--brown); white-space: nowrap; }
 
-        @media (max-width: 540px) {
+        @media (max-width: 620px) {
             .titulo-header { display: none; }
+        }
+        @media (max-width: 440px) {
             .btn-nav { font-size: 12px; padding: 5px 9px; }
             .btn-home { font-size: 16px; padding: 4px 8px; }
+            .seletor-skin { font-size: 11px; padding: 5px 8px; }
             .btn-theme { width: 32px; height: 32px; font-size: 17px; }
         }
 
-        .stage { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 10px; z-index: 10; }
+        .stage { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 10px; z-index: 10; position: relative; }
 
         .nav-numeros { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: 100%; max-width: 420px; }
         
@@ -87,19 +152,35 @@
             aspect-ratio: 1/1; border-radius: 12px; border: 2px solid var(--brown-light);
             font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--brown);
             background: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(93, 64, 55, 0.2);
-            transition: transform 0.1s;
+            transition: transform 0.1s, background 0.3s;
         }
         body.dark-mode .btn-num { background: #16213e; color: #fff; box-shadow: 0 4px 0 #000; }
+        body.skin-natal .btn-num { background: #1b3a24; color: #ffffff; border-color: #ffd700; box-shadow: 0 4px 0 #09170e; }
         .btn-num.ativo { background: var(--turquoise); color: #fff; transform: translateY(3px); box-shadow: none; }
+        body.skin-natal .btn-num.ativo { background: #d32f2f; color: #ffd700; border-color: #ffffff; }
 
-        .display-container { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+        .display-container { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 
         .numero-grande-card {
             background: #fff; border: 4px solid var(--brown-light); border-radius: 20px;
             width: 110px; height: 140px; display: flex; align-items: center; justify-content: center;
             font-family: 'Fredoka One', cursive; font-size: 80px; color: var(--coral);
             box-shadow: 6px 6px 0 rgba(0,0,0,0.1); transform: rotate(-2deg);
+            position: relative; transition: var(--transition);
         }
+        body.skin-natal .numero-grande-card {
+            border-color: #ffd700;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.3), 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        /* Gorrinho de Papai Noel no cartão do número */
+        .numero-grande-card::before {
+            content: ""; display: none; position: absolute;
+            top: -26px; left: -16px; width: 48px; height: 42px;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><path d='M10,35 Q15,10 40,20 Q45,22 42,28 Q35,32 10,35 Z' fill='%23d32f2f'/><circle cx='42' cy='24' r='4' fill='white'/><rect x='8' y='32' width='28' height='6' rx='3' fill='white'/></svg>") no-repeat;
+            background-size: contain; transform: rotate(-15deg);
+        }
+        body.skin-natal .numero-grande-card::before { display: block; }
+
         .pulando { animation: pulo 0.3s ease; }
         @keyframes pulo { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.1) rotate(2deg); } }
 
@@ -108,6 +189,12 @@
             background: rgba(255,255,255,0.4); border: 3px dashed var(--ruled-line);
             border-radius: 20px; padding: 10px; display: flex; flex-wrap: wrap; 
             justify-content: center; align-content: center; gap: 5px;
+            transition: var(--transition);
+        }
+        body.skin-natal .quantidade-box {
+            background: rgba(255, 255, 255, 0.15);
+            border: 3px dashed #ffd700;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.15);
         }
 
         .item-adesivo { font-size: clamp(30px, 12vw, 55px); opacity: 0; }
@@ -135,12 +222,20 @@
 </head>
 <body class="light-mode">
 
+<div class="neve-container" id="neveContainer"></div>
+
 <header class="header">
     <div class="nav-grupo">
         <a href="index.html" class="btn-nav btn-home" title="Início">🏠</a>
         <a href="numeros.html" class="btn-nav btn-voltar">⬅️ Voltar</a>
     </div>
-    <span class="titulo-header">🔢 Números da Giovanna</span>
+
+    <button class="seletor-skin" onclick="toggleSkin()" id="btnSkin">
+        🎨 Skin: Padrão
+    </button>
+
+    <span class="titulo-header" id="tituloHeader">🔢 Aprendendo a Contar</span>
+
     <div class="nav-grupo">
         <a href="desafio_quanto_tem.html" class="btn-nav btn-proximo">Próximo ➡️</a>
         <button class="btn-theme" onclick="toggleTheme()" id="themeIcon" title="Alternar modo de leitura">🌙</button>
@@ -148,7 +243,7 @@
 </header>
 
 <div class="stage">
-    <h2 class="instrucoes" style="font-family:'Patrick Hand'; color:var(--brown); font-size:22px;">Toque nos números! ✨</h2>
+    <h2 class="instrucoes" id="textoInstrucao" style="font-family:'Patrick Hand'; color:var(--brown); font-size:24px;">Toque nos números! ✨</h2>
     
     <div class="nav-numeros" id="navNumeros"></div>
 
@@ -160,7 +255,7 @@
 
 <div id="container-premio">
     <div class="caixa-presente" onclick="abrirVideo()">🎁</div>
-    <div style="color:white; font-family:'Fredoka One'; margin-top:20px; font-size:24px;">UAU! VOCÊ CONSEGUIU! 🏆</div>
+    <div id="textoPremio" style="color:white; font-family:'Fredoka One'; margin-top:20px; font-size:24px; text-align:center; padding:0 15px;">UAU! VOCÊ CONSEGUIU! 🏆</div>
 </div>
 
 <div id="video-player-modal">
@@ -169,7 +264,7 @@
 </div>
 
 <script>
-    const temasNumeros = {
+    const temasNumerosPadrao = {
         0: { emoji: "📭", cor: "#9e9e9e" }, 1: { emoji: "🍎", cor: "#f44336" },
         2: { emoji: "🦆", cor: "#03a9f4" }, 3: { emoji: "⭐", cor: "#ffeb3b" },
         4: { emoji: "🐸", cor: "#4caf50" }, 5: { emoji: "🖐️", cor: "#ff9800" },
@@ -178,9 +273,21 @@
         10: { emoji: "⚽", cor: "#3f51b5" }
     };
 
+    const temasNumerosNatal = {
+        0: { emoji: "❄️", cor: "#0288d1" }, 1: { emoji: "🎅", cor: "#d32f2f" },
+        2: { emoji: "🔔", cor: "#fbc02d" }, 3: { emoji: "🎄", cor: "#2e7d32" },
+        4: { emoji: "⛄", cor: "#039be5" }, 5: { emoji: "🦌", cor: "#6d4c41" },
+        6: { emoji: "🍪", cor: "#e65100" }, 7: { emoji: "🕯️", cor: "#c62828" },
+        8: { emoji: "🧦", cor: "#ad1457" }, 9: { emoji: "🎁", cor: "#d32f2f" },
+        10: { emoji: "🌟", cor: "#f57f17" }
+    };
+
     const videosPremios = ["DhEpqf2tDJw", "mJYQ1zRzqo0", "YlBdVa8QA00"];
     let indiceVideoAtual = 0;
     let contagemEmAndamento = false;
+    let skinAtual = 'padrao';
+    let numeroSelecionadoAtual = null;
+
     const navContainer = document.getElementById('navNumeros');
     const numDisplay = document.getElementById('numDisplay');
     const qtdBox = document.getElementById('qtdBox');
@@ -190,12 +297,76 @@
             document.body.classList.add('dark-mode');
             document.getElementById('themeIcon').innerText = '☀️';
         }
+        const skinSalva = localStorage.getItem('skinAtiva');
+        if (skinSalva === 'natal') {
+            ativarSkinNatal();
+        } else {
+            ativarSkinPadrao();
+        }
     }
 
     function toggleTheme() {
         const isDark = document.body.classList.toggle('dark-mode');
         document.getElementById('themeIcon').innerText = isDark ? '☀️' : '🌙';
         localStorage.setItem('temaEscuro', isDark);
+    }
+
+    function toggleSkin() {
+        if (contagemEmAndamento) return;
+        if (skinAtual === 'padrao') {
+            ativarSkinNatal();
+        } else {
+            ativarSkinPadrao();
+        }
+        localStorage.setItem('skinAtiva', skinAtual);
+        
+        // Atualiza os emojis na tela caso já tenha um número selecionado
+        if (numeroSelecionadoAtual !== null) {
+            const tema = skinAtual === 'natal' ? temasNumerosNatal[numeroSelecionadoAtual] : temasNumerosPadrao[numeroSelecionadoAtual];
+            numDisplay.style.color = tema.cor;
+            document.querySelectorAll('.item-adesivo').forEach(item => {
+                item.innerText = tema.emoji;
+            });
+        }
+    }
+
+    function ativarSkinNatal() {
+        skinAtual = 'natal';
+        document.body.classList.add('skin-natal');
+        document.getElementById('btnSkin').innerHTML = '🎄 Skin: Natal';
+        document.getElementById('tituloHeader').innerText = '🎄 Contando no Natal';
+        document.getElementById('textoInstrucao').innerText = 'Toque nos números de Natal! 🎅✨';
+        document.getElementById('textoPremio').innerText = '🎄🎁 HO HO HO! VOCÊ CONSEGUIU! 🎁🎄';
+        gerarNeve();
+    }
+
+    function ativarSkinPadrao() {
+        skinAtual = 'padrao';
+        document.body.classList.remove('skin-natal');
+        document.getElementById('btnSkin').innerHTML = '🎨 Skin: Padrão';
+        document.getElementById('tituloHeader').innerText = '🔢 Aprendendo a Contar';
+        document.getElementById('textoInstrucao').innerText = 'Toque nos números! ✨';
+        document.getElementById('textoPremio').innerText = 'UAU! VOCÊ CONSEGUIU! 🏆';
+        limparNeve();
+    }
+
+    function gerarNeve() {
+        const container = document.getElementById('neveContainer');
+        container.innerHTML = '';
+        for (let i = 0; i < 30; i++) {
+            const floco = document.createElement('div');
+            floco.className = 'floco';
+            floco.innerText = ['❄️', '•', '❅', '❆'][Math.floor(Math.random() * 4)];
+            floco.style.left = Math.random() * 100 + 'vw';
+            floco.style.animationDelay = Math.random() * 5 + 's';
+            floco.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            floco.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            container.appendChild(floco);
+        }
+    }
+
+    function limparNeve() {
+        document.getElementById('neveContainer').innerHTML = '';
     }
 
     // Gerar Botões
@@ -209,33 +380,31 @@
     async function selecionarNumero(numero, btn) {
         if (contagemEmAndamento) return;
         contagemEmAndamento = true;
+        numeroSelecionadoAtual = numero;
 
-        // Reset visual
+        const temaAtual = skinAtual === 'natal' ? temasNumerosNatal[numero] : temasNumerosPadrao[numero];
+
         document.querySelectorAll('.btn-num').forEach(b => b.classList.remove('ativo'));
         if(btn) btn.classList.add('ativo');
         
         numDisplay.innerText = numero;
-        numDisplay.style.color = temasNumeros[numero].cor;
+        numDisplay.style.color = temaAtual.cor;
         qtdBox.innerHTML = '';
 
-        // 1. Áudio do Número Principal (Voz da Giovanna)
         await tocarSom(`numero_${numero}.mp3`);
 
         if (numero === 0) {
             qtdBox.innerHTML = `<p style="font-family:'Patrick Hand'; font-size:24px; color:var(--brown);">Vazio!</p>`;
         } else {
-            // 2. Contagem Progressiva
             for (let i = 1; i <= numero; i++) {
                 const item = document.createElement('div');
                 item.className = 'item-adesivo';
-                item.innerText = temasNumeros[numero].emoji;
+                item.innerText = temaAtual.emoji;
                 qtdBox.appendChild(item);
                 
-                // Animação e Áudio da contagem (1, 2, 3...)
                 numDisplay.classList.add('pulando');
                 item.classList.add('aparecer');
                 
-                // Lançar X confetes para o número X
                 lancarConfetes(1, false); 
 
                 await tocarSom(`numero_${i}.mp3`);
@@ -244,9 +413,8 @@
             }
         }
 
-        // 3. Grande Final no 10
         if (numero === 10) {
-            await tocarSom('aplausos.ogg'); // Som de palmas e festa
+            await tocarSom('aplausos.ogg');
             festejarMuito();
             setTimeout(() => { document.getElementById('container-premio').style.display = 'flex'; }, 1500);
         }
@@ -264,8 +432,10 @@
     }
 
     function lancarConfetes(quantidade, especial) {
-        const cores = ['#ff0', '#f0f', '#0ff', '#f00', '#0f0', '#ff8c00', '#fff'];
-        const formatos = ['50%', '0%']; // Círculos e Quadrados
+        const cores = skinAtual === 'natal'
+            ? ['#ff0000', '#2e7d32', '#ffd700', '#ffffff', '#ff8800']
+            : ['#ff0', '#f0f', '#0ff', '#f00', '#0f0', '#ff8c00', '#fff'];
+        const formatos = ['50%', '0%'];
 
         for (let i = 0; i < quantidade; i++) {
             const c = document.createElement('div');
@@ -285,7 +455,6 @@
     }
 
     function festejarMuito() {
-        // Várias ondas de confetes variados
         let ondas = 0;
         const intervalo = setInterval(() => {
             lancarConfetes(20, true);
@@ -307,6 +476,7 @@
         document.getElementById('playerYouTube').innerHTML = '';
         numDisplay.innerText = "?";
         qtdBox.innerHTML = "";
+        numeroSelecionadoAtual = null;
         document.querySelectorAll('.btn-num').forEach(b => b.classList.remove('ativo'));
     }
 
