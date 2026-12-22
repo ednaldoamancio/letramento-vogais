@@ -214,6 +214,15 @@
 
         .btn-album:hover { transform: scale(1.05); }
 
+        .album-mini-capa {
+            width: 22px;
+            height: 28px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #fff8e1;
+            flex-shrink: 0;
+        }
+
         /* BOTÃO DOURADO CINTILANTE */
         .btn-dourado {
             font-family: 'Comic Neue', sans-serif;
@@ -568,27 +577,6 @@
             100% { transform: translate3d(10px, 0, 0) rotate(3deg); }
         }
 
-        /* Animação de "NÃO É ESSA": balança para os lados sem estourar */
-        .balao-balanco.erro-anim {
-            animation: balaoTremerNao 0.55s ease-in-out !important;
-        }
-
-        @keyframes balaoTremerNao {
-            0%   { transform: translateX(0) rotate(0deg); }
-            15%  { transform: translateX(-16px) rotate(-10deg); }
-            30%  { transform: translateX(16px) rotate(10deg); }
-            45%  { transform: translateX(-12px) rotate(-8deg); }
-            60%  { transform: translateX(12px) rotate(8deg); }
-            75%  { transform: translateX(-6px) rotate(-4deg); }
-            90%  { transform: translateX(6px) rotate(4deg); }
-            100% { transform: translateX(0) rotate(0deg); }
-        }
-
-        .balao-balanco.erro-anim .quadrado-letra {
-            border-color: #e53935;
-            background: #ffebee;
-        }
-
         .balao-corpo {
             width: 82px;
             height: 98px;
@@ -659,7 +647,6 @@
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
             white-space: nowrap;
             position: relative;
-            transition: border-color 0.15s ease, background 0.15s ease;
         }
 
         .quadrado-letra::before {
@@ -753,6 +740,15 @@
             100% { transform: scale(0.8) translateY(-55px); opacity: 0; }
         }
 
+        .erro-anim { animation: balaoTremer 0.4s ease; }
+
+        @keyframes balaoTremer {
+            20% { transform: translateX(-10px) rotate(-6deg); }
+            50% { transform: translateX(10px) rotate(6deg); }
+            80% { transform: translateX(-6px) rotate(-3deg); }
+            100% { transform: translateX(0); }
+        }
+
         /* FEEDBACK FLUTUANTE E POPUP DE MOEDAS */
         .feedback-correto {
             position: fixed;
@@ -800,7 +796,7 @@
         }
 
         /* ===== MODAIS (INÍCIO, APLAUSOS, PLACAR DA RODADA, ÁLBUM E SELETOR) ===== */
-        #modal-inicio, #modal-aplausos, #modal-rodada, #modal-seletor, #modal-album {
+        #modal-inicio, #modal-aplausos, #modal-nova-figurinha, #modal-rodada, #modal-seletor, #modal-album {
             position: fixed;
             inset: 0;
             background: rgba(15, 55, 25, 0.97);
@@ -815,13 +811,93 @@
             overflow-y: auto;
         }
 
-        #modal-aplausos, #modal-rodada, #modal-seletor, #modal-album {
+        #modal-aplausos, #modal-nova-figurinha, #modal-rodada, #modal-seletor, #modal-album {
             display: none;
         }
 
         #modal-aplausos {
             z-index: 2100;
             background: radial-gradient(circle at center, rgba(46, 125, 50, 0.97) 0%, rgba(12, 45, 20, 0.98) 100%);
+        }
+
+        /* OVERLAY DE REVELAÇÃO DA NOVA FIGURINHA EM TAMANHO GRANDE */
+        #modal-nova-figurinha {
+            z-index: 2150;
+            background: radial-gradient(circle at center, rgba(2, 119, 189, 0.96) 0%, rgba(13, 71, 161, 0.98) 100%);
+        }
+
+        .revelacao-palco {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            max-width: 480px;
+            width: 100%;
+            padding: 18px 14px;
+        }
+
+        .revelacao-titulo {
+            font-size: clamp(24px, 4.5vw, 30px);
+            font-weight: 900;
+            color: #ffeb3b;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .revelacao-subtitulo {
+            font-size: 15px;
+            color: #e1f5fe;
+            font-weight: 700;
+        }
+
+        .figurinha-grande-card {
+            width: 245px;
+            height: 335px;
+            border-radius: 20px;
+            background: linear-gradient(160deg, #fffde7, #ffe082);
+            border: 5px solid #ffb300;
+            color: #1b5e20;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 235, 59, 0.5);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            animation: surgirFigurinhaGrande 0.55s cubic-bezier(0.2, 1.3, 0.4, 1);
+        }
+
+        @keyframes surgirFigurinhaGrande {
+            0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .figurinha-grande-img {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 12px;
+            margin: 6px 0;
+            padding: 8px;
+            overflow: hidden;
+        }
+
+        .figurinha-grande-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .figurinha-grande-emoji {
+            font-size: 86px;
+        }
+
+        .revelacao-botoes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 6px;
         }
 
         #modal-seletor, #modal-album {
@@ -1103,29 +1179,84 @@
             animation: pulsarUrgente 0.6s infinite alternate;
         }
 
-        /* BOTÃO INTERATIVO DA NOVA FIGURINHA NA TELA DE SCORE */
-        .btn-nova-figurinha {
-            display: inline-flex;
+        /* BOTÃO COM CAPA album.png NA TELA DE SCORE (SEM PISCAR) */
+        .btn-album-score {
+            width: 100%;
+            display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: linear-gradient(135deg, #ffd700, #ff6f00);
-            border: 2.5px solid #ffffff;
-            color: #261600;
+            gap: 14px;
+            background: linear-gradient(135deg, #0277bd, #01579b);
+            border: 3px solid #ffd700;
+            color: #ffffff;
             font-family: inherit;
-            font-weight: 900;
-            font-size: 14px;
-            padding: 7px 16px;
-            border-radius: 25px;
-            margin: 4px 0 6px;
+            padding: 10px 14px;
+            border-radius: 18px;
+            margin: 6px 0 8px;
             cursor: pointer;
-            box-shadow: 0 4px 16px rgba(255, 215, 0, 0.65);
-            animation: pulsarUrgente 0.65s infinite alternate;
+            text-align: left;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
             transition: transform 0.2s;
         }
 
-        .btn-nova-figurinha:hover {
-            transform: scale(1.07);
+        .btn-album-score:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-album-score-img-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .btn-album-score-img-wrap img {
+            width: 58px;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ffca28;
+            display: block;
+        }
+
+        .selo-nova-album {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: #e53935;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 10px;
+            border: 1.5px solid #ffffff;
+        }
+
+        .btn-album-score-titulo {
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffeb3b;
+        }
+
+        .btn-album-score-sub {
+            font-size: 13px;
+            color: #e1f5fe;
+            font-weight: 700;
+        }
+
+        .album-header-topo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .album-header-capa {
+            width: 64px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2.5px solid #ffca28;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
         }
 
         .placar-grid {
@@ -1623,8 +1754,13 @@
 
             .btn-album {
                 font-size: 11px;
-                padding: 4px 8px;
+                padding: 3px 8px 3px 4px;
                 border-width: 1.5px;
+            }
+
+            .album-mini-capa {
+                width: 18px;
+                height: 23px;
             }
 
             .niveis-barra, .fases-barra {
@@ -1753,8 +1889,9 @@
                 <button id="btn-audio" class="icon-btn" onclick="toggleAudio()" title="Som">🔊</button>
                 <button class="icon-btn" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
                 <button class="icon-btn" onclick="abrirSeletor()" title="Escolher Nível, Fase ou Tempo">🎯</button>
-                <button class="btn-album" onclick="abrirAlbum()" title="Álbum de Figurinhas Colecionáveis">
-                    📒 Álbum (<span id="contadorAlbumTop">0</span>/34)
+                <button class="btn-album" onclick="abrirAlbum()" title="Abrir meu Álbum de Figurinhas">
+                    <img src="album.png" onerror="this.onerror=null; this.src='album.jpg';" alt="Álbum" class="album-mini-capa">
+                    <span>Álbum (<span id="contadorAlbumTop">0</span>/34)</span>
                 </button>
             </div>
 
@@ -1786,7 +1923,7 @@
                 <!-- GUIA ARTICULATÓRIO ("BOQUINHA SONORA") -->
                 <button class="dica-boquinha" id="btnBoquinha" onclick="falarDicaBoquinha()" title="Toque para ouvir a dica de como pronunciar">
                     <span id="boquinhaIcone">👄</span>
-                    <span id="boquinhaTexto">Boca bem aberta: "Ááá!"</span>
+                    <span id="boquinhaTexto">Boca bem aberta: "A!"</span>
                 </button>
             </div>
 
@@ -1821,13 +1958,44 @@
         <div class="ceu-baloes" id="ceuBaloes"></div>
     </div>
 
-    <!-- MODAL DE SALVA DE PALMAS VITORIOSAS (ANTES DO SCORE) -->
-    <div id="modal-aplausos" onclick="pularParaScore()">
+    <!-- MODAL DE SALVA DE PALMAS VITORIOSAS (ANTES DA FIGURINHA / SCORE) -->
+    <div id="modal-aplausos" onclick="avancarDepoisDosAplausos()">
         <div class="aplausos-palco">
             <div class="maos-aplaudindo">👏🎉👏</div>
             <div class="aplausos-titulo" id="aplausosTitulo">PARABÉNS, JOGADOR!</div>
             <div class="aplausos-subtitulo" id="aplausosSubtitulo">
                 Salva de palmas pela sua vitória nesta etapa!
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE REVELAÇÃO DA NOVA FIGURINHA EM TAMANHO GRANDE -->
+    <div id="modal-nova-figurinha">
+        <div class="revelacao-palco">
+            <div class="revelacao-titulo">🎉 Você ganhou uma figurinha!</div>
+            <div class="revelacao-subtitulo" id="revelacaoSubtitulo">
+                Ela já foi colada na sua coleção!
+            </div>
+
+            <div class="figurinha-grande-card" id="figurinhaGrandeCard" title="Toque para ouvir">
+                <div class="copa-front-topo">
+                    <span class="copa-numero" id="figGrandeNumero">Nº 01</span>
+                    <span class="copa-estrelas" id="figGrandeEstrelas">👑⭐⭐⭐</span>
+                    <span class="copa-vogal-emblema" id="figGrandeVogal">A</span>
+                </div>
+                <div class="figurinha-grande-img">
+                    <img id="figGrandeImg" alt="">
+                    <span id="figGrandeEmoji" class="figurinha-grande-emoji" style="display: none;"></span>
+                </div>
+                <div class="copa-front-rodape">
+                    <div class="copa-nome-carta" id="figGrandeNome">AVIÃO</div>
+                    <div class="copa-dica-virar">🔊 Toque na figurinha para ouvir</div>
+                </div>
+            </div>
+
+            <div class="revelacao-botoes">
+                <button type="button" class="btn-secundario" onclick="fecharRevelacaoParaScore()">➡️ Ver Placar</button>
+                <button type="button" class="btn-proximo" onclick="abrirAlbumDaRevelacao()">📒 Abrir meu Álbum</button>
             </div>
         </div>
     </div>
@@ -1855,10 +2023,19 @@
                 <div id="rodada-novo-recorde" class="badge-recorde" style="display: none;">👑 NOVO RECORDE DE MOEDAS!</div>
             </div>
 
-            <!-- BOTÃO CLICÁVEL PARA ABRIR O ÁLBUM NA NOVA FIGURINHA -->
-            <button type="button" id="rodada-figurinha-nova" class="btn-nova-figurinha" style="display: none;" onclick="abrirAlbumDaNovaFigurinha()">
-                📒 NOVA FIGURINHA! Clique para ver no Álbum!
-            </button>
+            <!-- BOTÃO COM IMAGEM album.png PARA VER A COLEÇÃO (SEM PISCAR) -->
+            <div>
+                <button type="button" id="rodada-figurinha-nova" class="btn-album-score" onclick="abrirAlbumDaNovaFigurinha()">
+                    <div class="btn-album-score-img-wrap">
+                        <img src="album.png" onerror="this.onerror=null; this.src='album.jpg';" alt="Meu Álbum">
+                        <span class="selo-nova-album" id="seloNovaAlbum" style="display: none;">NOVA!</span>
+                    </div>
+                    <div class="btn-album-score-texto">
+                        <div class="btn-album-score-titulo" id="btnAlbumScoreTitulo">Álbum de Explorador(a)</div>
+                        <div class="btn-album-score-sub" id="btnAlbumScoreSub">Toque para ver sua coleção</div>
+                    </div>
+                </button>
+            </div>
 
             <div class="placar-grid">
                 <div class="placar-item">
@@ -1896,10 +2073,15 @@
     <!-- MODAL ÁLBUM DE FIGURINHAS COLECIONÁVEIS ESTILO COPA (FRENTE E VERSO) -->
     <div id="modal-album">
         <div class="album-header-box">
-            <div class="vitoria-texto" style="font-size: 25px;">📒 Álbum da Copa das Vogais — <span id="albumNomeJogador">Jogador(a)</span></div>
-            <p style="font-size: 14.5px; color: #e8f5e9; margin-top: 4px;">
-                Toque em qualquer figurinha desbloqueada para <strong>virar (Frente ↔ Verso)</strong>, ver as <strong>4 formas de escrita</strong> e ouvir a pronúncia!
-            </p>
+            <div class="album-header-topo">
+                <img src="album.png" onerror="this.onerror=null; this.src='album.jpg';" alt="Capa do Álbum" class="album-header-capa">
+                <div>
+                    <div class="vitoria-texto" style="font-size: 24px;">Álbum de <span id="albumNomeJogador">Jogador(a)</span></div>
+                    <p style="font-size: 14px; color: #e8f5e9; margin-top: 4px;">
+                        Toque em qualquer figurinha desbloqueada para <strong>virar (Frente ↔ Verso)</strong>, ver as <strong>4 formas de escrita</strong> e ouvir a pronúncia!
+                    </p>
+                </div>
+            </div>
             <div class="album-filtros" id="albumFiltros">
                 <button class="album-filtro-btn ativo" data-filtro="TODOS" onclick="filtrarAlbum('TODOS')">🌟 Todas (<span id="qtdFiltroTodos">0</span>/34)</button>
                 <button class="album-filtro-btn" data-filtro="A" onclick="filtrarAlbum('A')">Vogal A</button>
@@ -1945,6 +2127,16 @@
     </div>
 
     <script>
+        /* ===== UTILITÁRIO DE SEGURANÇA ===== */
+        function escaparHTML(texto) {
+            return String(texto)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
         /* ===== CONTEÚDO PEDAGÓGICO E NÍVEIS ===== */
         const VOGAIS = ["A", "E", "I", "O", "U"];
 
@@ -1958,64 +2150,68 @@
 
         const MODOS_GRAFIA_LISTA = ["maiusc-forma", "minusc-forma", "maiusc-cursiva", "minusc-cursiva"];
 
+        // Pronúncias revisadas: sem repetição de vogais nem vogais acentuadas isoladas (evita "acento agudo")
         const DICAS_BOQUINHA = {
-            "A": { icone: "😮", texto: 'Boca bem aberta: "Ááá!"',      fala: "Para falar a letra Á, abra bem a boca: Ááá!" },
-            "E": { icone: "😁", texto: 'Sorriso aberto: "Ééé!"',        fala: "Para falar a letra É, dê um sorriso aberto: Ééé!" },
-            "I": { icone: "😬", texto: 'Sorriso fechadinho: "Ííí!"',    fala: "Para falar a letra Í, faça um sorriso fechadinho: Ííí!" },
-            "O": { icone: "😲", texto: 'Boquinha redonda: "Óóó!"',      fala: "Para falar a letra Ó, deixe a boca redondinha: Óóó!" },
-            "U": { icone: "😗", texto: 'Biquinho para frente: "Úúú!"',  fala: "Para falar a letra Ú, faça um biquinho: Úúú!" }
+            "A": { icone: "😮", texto: 'Boca bem aberta: "A!"',     fala: "Para falar a letra A, abra bem a boca." },
+            "E": { icone: "😁", texto: 'Sorriso aberto: "E!"',       fala: "Para falar a letra E, dê um sorriso aberto." },
+            "I": { icone: "😬", texto: 'Sorriso fechadinho: "I!"',   fala: "Para falar a letra I, faça um sorriso fechadinho." },
+            "O": { icone: "😲", texto: 'Boquinha redonda: "O!"',     fala: "Para falar a letra O, deixe a boca redondinha." },
+            "U": { icone: "😗", texto: 'Biquinho para frente: "U!"', fala: "Para falar a letra U, faça um biquinho." }
         };
 
+        // Mapeado exatamente com os arquivos palavra_*.ogg e imagem_*.jpg já existentes no seu GitHub!
         const PALAVRINHAS = [
-            { texto: "ai",    slug: "ai",        fala: "ai",      vogalRef: "A", icone: "🤕", audios: ["palavra_ai.ogg", "ai.ogg"],               imgs: ["imagem_ai.jpg", "ai.png"],        curiosidade: "Juntamos A + I = AI, quando sentimos uma dorzinha!" },
-            { texto: "aí",    slug: "ai_acento", fala: "aí",      vogalRef: "A", icone: "👉", audios: ["palavra_ai_acento.ogg", "palavra_ai.ogg"], imgs: ["imagem_ai_acento.jpg", "ai.png"], curiosidade: "Juntamos A + Í = AÍ, mostrando onde algo está!" },
-            { texto: "oi",    slug: "oi",        fala: "ôi",      vogalRef: "O", icone: "👋", audios: ["palavra_oi.ogg", "oi.ogg"],               imgs: ["imagem_oi.jpg", "oi.png"],        curiosidade: "Juntamos O + I = OI para cumprimentar os amigos!" },
-            { texto: "ui",    slug: "ui",        fala: "úi",      vogalRef: "U", icone: "😲", audios: ["palavra_ui.ogg", "ui.ogg"],               imgs: ["imagem_ui.jpg", "ui.png"],        curiosidade: "Juntamos U + I = UI quando levamos um susto!" },
-            { texto: "eu",    slug: "eu",        fala: "êu",      vogalRef: "E", icone: "🙋", audios: ["palavra_eu.ogg", "eu.ogg"],               imgs: ["imagem_eu.jpg", "eu.png"],        curiosidade: "Juntamos E + U = EU para falar de nós mesmos!" },
-            { texto: "ei",    slug: "ei",        fala: "êi",      vogalRef: "E", icone: "📣", audios: ["palavra_ei.ogg", "ei.ogg"],               imgs: ["imagem_ei.jpg", "ei.png"],        curiosidade: "Juntamos E + I = EI para chamar alguém!" },
-            { texto: "uau",   slug: "uau",       fala: "uáu",     vogalRef: "U", icone: "🤩", audios: ["palavra_uau.ogg", "uau.ogg"],             imgs: ["imagem_uau.jpg", "uau.png"],      curiosidade: "Três vogais juntas: U + A + U = UAU, que legal!" },
-            { texto: "uai",   slug: "uai",       fala: "uái",     vogalRef: "U", icone: "🤠", audios: ["palavra_uai.ogg", "uai.ogg"],             imgs: ["imagem_uai.jpg", "uai.png"],      curiosidade: "Três vogais juntas: U + A + I = UAI!" },
-            { texto: "au-au", slug: "auau",      fala: "áu, áu",  vogalRef: "A", icone: "🐶", audios: ["palavra_auau.ogg", "auau.ogg"],           imgs: ["imagem_auau.jpg", "auau.png"],    curiosidade: "A + U = AU! É o som do cachorrinho latindo!" }
+            { texto: "ai",    slug: "ai",        fala: "ai",    vogalRef: "A", icone: "🤕", audios: ["palavra_ai.ogg", "ai.ogg"],                imgs: ["imagem_ai.jpg", "ai.png"],        curiosidade: "Juntamos A + I = AI, quando sentimos uma dorzinha!" },
+            { texto: "aí",    slug: "ai_acento", fala: "aí",    vogalRef: "A", icone: "👉", audios: ["palavra_ai_acento.ogg", "palavra_ai.ogg"], imgs: ["imagem_ai_acento.jpg", "ai.png"], curiosidade: "Juntamos A + Í = AÍ, mostrando onde algo está!" },
+            { texto: "oi",    slug: "oi",        fala: "oi",    vogalRef: "O", icone: "👋", audios: ["palavra_oi.ogg", "oi.ogg"],                imgs: ["imagem_oi.jpg", "oi.png"],        curiosidade: "Juntamos O + I = OI para cumprimentar os amigos!" },
+            { texto: "ui",    slug: "ui",        fala: "ui",    vogalRef: "U", icone: "😲", audios: ["palavra_ui.ogg", "ui.ogg"],                imgs: ["imagem_ui.jpg", "ui.png"],        curiosidade: "Juntamos U + I = UI quando levamos um susto!" },
+            { texto: "eu",    slug: "eu",        fala: "eu",    vogalRef: "E", icone: "🙋", audios: ["palavra_eu.ogg", "eu.ogg"],                imgs: ["imagem_eu.jpg", "eu.png"],        curiosidade: "Juntamos E + U = EU para falar de nós mesmos!" },
+            { texto: "ei",    slug: "ei",        fala: "ei",    vogalRef: "E", icone: "📣", audios: ["palavra_ei.ogg", "ei.ogg"],                imgs: ["imagem_ei.jpg", "ei.png"],        curiosidade: "Juntamos E + I = EI para chamar alguém!" },
+            { texto: "uau",   slug: "uau",       fala: "uau",   vogalRef: "U", icone: "🤩", audios: ["palavra_uau.ogg", "uau.ogg"],              imgs: ["imagem_uau.jpg", "uau.png"],      curiosidade: "Três vogais juntas: U + A + U = UAU, que legal!" },
+            { texto: "uai",   slug: "uai",       fala: "uai",   vogalRef: "U", icone: "🤠", audios: ["palavra_uai.ogg", "uai.ogg"],              imgs: ["imagem_uai.jpg", "uai.png"],      curiosidade: "Três vogais juntas: U + A + I = UAI!" },
+            { texto: "au-au", slug: "auau",      fala: "au au", vogalRef: "A", icone: "🐶", audios: ["palavra_auau.ogg", "auau.ogg"],            imgs: ["imagem_auau.jpg", "auau.png"],    curiosidade: "A + U = AU! É o som do cachorrinho latindo!" }
         ];
 
+        // Palavras da Etapa 3 aproveitando aviao.png, elefante.png, iguana.png, ilha.jpg, imagem_ioio.jpg, ovo.png, unicornio.png e palavra_ioio.ogg
         const CONJUNTO_PALAVRAS_VOGAIS = {
             "A": [
-                { palavra: "avião",     slug: "aviao",     icone: "✈️", audios: ["aviao.ogg", "palavra_aviao.ogg"],         imgs: ["aviao.png", "aviao.jpg"],         falaEnfase: "Ááá... avião!",     destaqueCapa: true,  curiosidade: "Avião começa com A e voa bem alto nas nuvens!" },
-                { palavra: "abelha",    slug: "abelha",    icone: "🐝", audios: ["abelha.ogg", "palavra_abelha.ogg"],       imgs: ["abelha.png", "abelha.jpg"],       falaEnfase: "Ááá... abelha!",    destaqueCapa: false, curiosidade: "Abelha começa com A e produz um mel docinho!" },
-                { palavra: "arco-íris", slug: "arco-iris", icone: "🌈", audios: ["arco-iris.ogg", "arcoiris.ogg"],          imgs: ["arco-iris.png", "arcoiris.png"], falaEnfase: "Ááá... arco-íris!", destaqueCapa: false, curiosidade: "Arco-íris começa com A e tem sete cores lindas!" },
-                { palavra: "armário",   slug: "armario",   icone: "🗄️", audios: ["armario.ogg", "palavra_armario.ogg"],     imgs: ["armario.png", "armario.jpg"],     falaEnfase: "Ááá... armário!",   destaqueCapa: false, curiosidade: "Armário começa com A e guarda roupas e brinquedos!" },
-                { palavra: "amigo",     slug: "amigo",     icone: "🤝", audios: ["amigo.ogg", "palavra_amigo.ogg"],         imgs: ["amigo.png", "amigo.jpg"],         falaEnfase: "Ááá... amigo!",     destaqueCapa: false, curiosidade: "Amigo começa com A e brinca junto com a gente!" }
+                { palavra: "avião",     slug: "aviao",     icone: "✈️", audios: ["aviao.ogg", "palavra_aviao.ogg"],         imgs: ["aviao.png", "aviao.jpg"],         falaEnfase: "Letra A, avião",     destaqueCapa: true,  curiosidade: "Avião começa com A e voa bem alto nas nuvens!" },
+                { palavra: "abelha",    slug: "abelha",    icone: "🐝", audios: ["abelha.ogg", "palavra_abelha.ogg"],       imgs: ["abelha.png", "abelha.jpg"],       falaEnfase: "Letra A, abelha",    destaqueCapa: false, curiosidade: "Abelha começa com A e produz um mel docinho!" },
+                { palavra: "arco-íris", slug: "arco-iris", icone: "🌈", audios: ["arco-iris.ogg", "arcoiris.ogg"],          imgs: ["arco-iris.png", "arcoiris.png"],  falaEnfase: "Letra A, arco-íris", destaqueCapa: false, curiosidade: "Arco-íris começa com A e tem sete cores lindas!" },
+                { palavra: "armário",   slug: "armario",   icone: "🗄️", audios: ["armario.ogg", "palavra_armario.ogg"],     imgs: ["armario.png", "armario.jpg"],     falaEnfase: "Letra A, armário",   destaqueCapa: false, curiosidade: "Armário começa com A e guarda roupas e brinquedos!" },
+                { palavra: "amigo",     slug: "amigo",     icone: "🤝", audios: ["amigo.ogg", "palavra_amigo.ogg"],         imgs: ["amigo.png", "amigo.jpg"],         falaEnfase: "Letra A, amigo",     destaqueCapa: false, curiosidade: "Amigo começa com A e brinca junto com a gente!" }
             ],
             "E": [
-                { palavra: "elefante", slug: "elefante", icone: "🐘", audios: ["elefante.ogg", "palavra_elefante.ogg"], imgs: ["elefante.png", "elefante.jpg"], falaEnfase: "Ééé... elefante!", destaqueCapa: true,  curiosidade: "Elefante começa com E e tem uma tromba comprida!" },
-                { palavra: "estrela",  slug: "estrela",  icone: "⭐", audios: ["estrela.ogg", "palavra_estrela.ogg"],   imgs: ["estrela.png", "estrela.jpg"],   falaEnfase: "Ééé... estrela!",  destaqueCapa: false, curiosidade: "Estrela começa com E e brilha forte no céu à noite!" },
-                { palavra: "escola",   slug: "escola",   icone: "🏫", audios: ["escola.ogg", "palavra_escola.ogg"],     imgs: ["escola.png", "escola.jpg"],     falaEnfase: "Ééé... escola!",   destaqueCapa: false, curiosidade: "Escola começa com E e é lugar de aprender e brincar!" },
-                { palavra: "escova",   slug: "escova",   icone: "🪥", audios: ["escova.ogg", "palavra_escova.ogg"],     imgs: ["escova.png", "escova.jpg"],     falaEnfase: "Ééé... escova!",   destaqueCapa: false, curiosidade: "Escova começa com E e deixa os dentinhos limpos!" },
-                { palavra: "escudo",   slug: "escudo",   icone: "🛡️", audios: ["escudo.ogg", "palavra_escudo.ogg"],     imgs: ["escudo.png", "escudo.jpg"],     falaEnfase: "Ééé... escudo!",   destaqueCapa: false, curiosidade: "Escudo começa com E e protege os heróis!" }
+                { palavra: "elefante", slug: "elefante", icone: "🐘", audios: ["elefante.ogg", "palavra_elefante.ogg"], imgs: ["elefante.png", "elefante.jpg"], falaEnfase: "Letra E, elefante", destaqueCapa: true,  curiosidade: "Elefante começa com E e tem uma tromba comprida!" },
+                { palavra: "estrela",  slug: "estrela",  icone: "⭐", audios: ["estrela.ogg", "palavra_estrela.ogg"],   imgs: ["estrela.png", "estrela.jpg"],   falaEnfase: "Letra E, estrela",  destaqueCapa: false, curiosidade: "Estrela começa com E e brilha forte no céu à noite!" },
+                { palavra: "escola",   slug: "escola",   icone: "🏫", audios: ["escola.ogg", "palavra_escola.ogg"],     imgs: ["escola.png", "escola.jpg"],     falaEnfase: "Letra E, escola",   destaqueCapa: false, curiosidade: "Escola começa com E e é lugar de aprender e brincar!" },
+                { palavra: "escova",   slug: "escova",   icone: "🪥", audios: ["escova.ogg", "palavra_escova.ogg"],     imgs: ["escova.png", "escova.jpg"],     falaEnfase: "Letra E, escova",   destaqueCapa: false, curiosidade: "Escova começa com E e deixa os dentinhos limpos!" },
+                { palavra: "escudo",   slug: "escudo",   icone: "🛡️", audios: ["escudo.ogg", "palavra_escudo.ogg"],     imgs: ["escudo.png", "escudo.jpg"],     falaEnfase: "Letra E, escudo",   destaqueCapa: false, curiosidade: "Escudo começa com E e protege os heróis!" }
             ],
             "I": [
-                { palavra: "iguana", slug: "iguana", icone: "🦎", audios: ["iguana.ogg", "palavra_iguana.ogg"], imgs: ["iguana.png", "iguana.jpg"],   falaEnfase: "Ííí... iguana!", destaqueCapa: true,  curiosidade: "Iguana começa com I e adora tomar sol nas árvores!" },
-                { palavra: "ilha",   slug: "ilha",   icone: "🏝️", audios: ["ilha.ogg", "palavra_ilha.ogg"],     imgs: ["ilha.jpg", "ilha.png"],       falaEnfase: "Ííí... ilha!",   destaqueCapa: false, curiosidade: "Ilha começa com I e é cercada de água por todo lado!" },
-                { palavra: "ioiô",   slug: "ioio",   icone: "🪀", audios: ["palavra_ioio.ogg", "ioio.ogg"],     imgs: ["imagem_ioio.jpg", "ioio.png"], falaEnfase: "Ííí... ioiô!",   destaqueCapa: false, curiosidade: "Ioiô começa com I e sobe e desce na cordinha!" },
-                { palavra: "igreja", slug: "igreja", icone: "⛪", audios: ["igreja.ogg", "palavra_igreja.ogg"], imgs: ["igreja.png", "igreja.jpg"],   falaEnfase: "Ííí... igreja!", destaqueCapa: false, curiosidade: "Igreja começa com I e tem um sino que toca!" },
-                { palavra: "irmão",  slug: "irmao",  icone: "👦", audios: ["irmao.ogg", "palavra_irmao.ogg"],   imgs: ["irmao.png", "irmao.jpg"],     falaEnfase: "Ííí... irmão!",  destaqueCapa: false, curiosidade: "Irmão começa com I e é nosso parceiro de aventuras!" }
+                { palavra: "iguana", slug: "iguana", icone: "🦎", audios: ["iguana.ogg", "palavra_iguana.ogg"], imgs: ["iguana.png", "iguana.jpg"],    falaEnfase: "Letra I, iguana", destaqueCapa: true,  curiosidade: "Iguana começa com I e adora tomar sol nas árvores!" },
+                { palavra: "ilha",   slug: "ilha",   icone: "🏝️", audios: ["ilha.ogg", "palavra_ilha.ogg"],     imgs: ["ilha.jpg", "ilha.png"],        falaEnfase: "Letra I, ilha",   destaqueCapa: false, curiosidade: "Ilha começa com I e é cercada de água por todo lado!" },
+                { palavra: "ioiô",   slug: "ioio",   icone: "🪀", audios: ["palavra_ioio.ogg", "ioio.ogg"],     imgs: ["imagem_ioio.jpg", "ioio.png"], falaEnfase: "Letra I, ioiô",   destaqueCapa: false, curiosidade: "Ioiô começa com I e sobe e desce na cordinha!" },
+                { palavra: "igreja", slug: "igreja", icone: "⛪", audios: ["igreja.ogg", "palavra_igreja.ogg"], imgs: ["igreja.png", "igreja.jpg"],    falaEnfase: "Letra I, igreja", destaqueCapa: false, curiosidade: "Igreja começa com I e tem um sino que toca!" },
+                { palavra: "irmão",  slug: "irmao",  icone: "👦", audios: ["irmao.ogg", "palavra_irmao.ogg"],   imgs: ["irmao.png", "irmao.jpg"],      falaEnfase: "Letra I, irmão",  destaqueCapa: false, curiosidade: "Irmão começa com I e é nosso parceiro de aventuras!" }
             ],
             "O": [
-                { palavra: "ovo",    slug: "ovo",    icone: "🥚", audios: ["ovo.ogg", "palavra_ovo.ogg"],       imgs: ["ovo.png", "ovo.jpg"],       falaEnfase: "Óóó... ovo!",    destaqueCapa: true,  curiosidade: "Ovo começa com O e tem o formato redondinho igual à letra O!" },
-                { palavra: "olho",   slug: "olho",   icone: "👁️", audios: ["olho.ogg", "palavra_olho.ogg"],     imgs: ["olho.png", "olho.jpg"],     falaEnfase: "Óóó... olho!",   destaqueCapa: false, curiosidade: "Olho começa com O e nos ajuda a enxergar o mundo!" },
-                { palavra: "ovelha", slug: "ovelha", icone: "🐑", audios: ["ovelha.ogg", "palavra_ovelha.ogg"], imgs: ["ovelha.png", "ovelha.jpg"], falaEnfase: "Óóó... ovelha!", destaqueCapa: false, curiosidade: "Ovelha começa com O e tem lã bem fofinha!" },
-                { palavra: "ônibus", slug: "onibus", icone: "🚌", audios: ["onibus.ogg", "palavra_onibus.ogg"], imgs: ["onibus.png", "onibus.jpg"], falaEnfase: "Óóó... ônibus!", destaqueCapa: false, curiosidade: "Ônibus começa com O e leva muita gente pela cidade!" },
-                { palavra: "orelha", slug: "orelha", icone: "👂", audios: ["orelha.ogg", "palavra_orelha.ogg"], imgs: ["orelha.png", "orelha.jpg"], falaEnfase: "Óóó... orelha!", destaqueCapa: false, curiosidade: "Orelha começa com O e escuta todos os sons!" }
+                { palavra: "ovo",    slug: "ovo",    icone: "🥚", audios: ["ovo.ogg", "palavra_ovo.ogg"],       imgs: ["ovo.png", "ovo.jpg"],       falaEnfase: "Letra O, ovo",    destaqueCapa: true,  curiosidade: "Ovo começa com O e tem o formato redondinho igual à letra O!" },
+                { palavra: "olho",   slug: "olho",   icone: "👁️", audios: ["olho.ogg", "palavra_olho.ogg"],     imgs: ["olho.png", "olho.jpg"],     falaEnfase: "Letra O, olho",   destaqueCapa: false, curiosidade: "Olho começa com O e nos ajuda a enxergar o mundo!" },
+                { palavra: "ovelha", slug: "ovelha", icone: "🐑", audios: ["ovelha.ogg", "palavra_ovelha.ogg"], imgs: ["ovelha.png", "ovelha.jpg"], falaEnfase: "Letra O, ovelha", destaqueCapa: false, curiosidade: "Ovelha começa com O e tem lã bem fofinha!" },
+                { palavra: "ônibus", slug: "onibus", icone: "🚌", audios: ["onibus.ogg", "palavra_onibus.ogg"], imgs: ["onibus.png", "onibus.jpg"], falaEnfase: "Letra O, ônibus", destaqueCapa: false, curiosidade: "Ônibus começa com O e leva muita gente pela cidade!" },
+                { palavra: "orelha", slug: "orelha", icone: "👂", audios: ["orelha.ogg", "palavra_orelha.ogg"], imgs: ["orelha.png", "orelha.jpg"], falaEnfase: "Letra O, orelha", destaqueCapa: false, curiosidade: "Orelha começa com O e escuta todos os sons!" }
             ],
             "U": [
-                { palavra: "unicórnio", slug: "unicornio", icone: "🦄", audios: ["unicornio.ogg", "palavra_unicornio.ogg"], imgs: ["unicornio.png", "unicornio.jpg"], falaEnfase: "Úúú... unicórnio!", destaqueCapa: true,  curiosidade: "Unicórnio começa com U e é um cavalinho mágico!" },
-                { palavra: "uva",       slug: "uva",       icone: "🍇", audios: ["uva.ogg", "palavra_uva.ogg"],             imgs: ["uva.png", "uva.jpg"],             falaEnfase: "Úúú... uva!",       destaqueCapa: false, curiosidade: "Uva começa com U e dá em cachos bem docinhos!" },
-                { palavra: "urso",      slug: "urso",      icone: "🐻", audios: ["urso.ogg", "palavra_urso.ogg"],           imgs: ["urso.png", "urso.jpg"],           falaEnfase: "Úúú... urso!",      destaqueCapa: false, curiosidade: "Urso começa com U e adora dormir no inverno!" },
-                { palavra: "unha",      slug: "unha",      icone: "💅", audios: ["unha.ogg", "palavra_unha.ogg"],           imgs: ["unha.png", "unha.jpg"],           falaEnfase: "Úúú... unha!",      destaqueCapa: false, curiosidade: "Unha começa com U e fica na pontinha dos dedos!" },
-                { palavra: "umbigo",    slug: "umbigo",    icone: "👕", audios: ["umbigo.ogg", "palavra_umbigo.ogg"],       imgs: ["umbigo.png", "umbigo.jpg"],       falaEnfase: "Úúú... umbigo!",    destaqueCapa: false, curiosidade: "Umbigo começa com U e fica bem no meio da barriga!" }
+                { palavra: "unicórnio", slug: "unicornio", icone: "🦄", audios: ["unicornio.ogg", "palavra_unicornio.ogg"], imgs: ["unicornio.png", "unicornio.jpg"], falaEnfase: "Letra U, unicórnio", destaqueCapa: true,  curiosidade: "Unicórnio começa com U e é um cavalinho mágico!" },
+                { palavra: "uva",       slug: "uva",       icone: "🍇", audios: ["uva.ogg", "palavra_uva.ogg"],             imgs: ["uva.png", "uva.jpg"],             falaEnfase: "Letra U, uva",       destaqueCapa: false, curiosidade: "Uva começa com U e dá em cachos bem docinhos!" },
+                { palavra: "urso",      slug: "urso",      icone: "🐻", audios: ["urso.ogg", "palavra_urso.ogg"],           imgs: ["urso.png", "urso.jpg"],           falaEnfase: "Letra U, urso",      destaqueCapa: false, curiosidade: "Urso começa com U e adora dormir no inverno!" },
+                { palavra: "unha",      slug: "unha",      icone: "💅", audios: ["unha.ogg", "palavra_unha.ogg"],           imgs: ["unha.png", "unha.jpg"],           falaEnfase: "Letra U, unha",      destaqueCapa: false, curiosidade: "Unha começa com U e fica na pontinha dos dedos!" },
+                { palavra: "umbigo",    slug: "umbigo",    icone: "👕", audios: ["umbigo.ogg", "palavra_umbigo.ogg"],       imgs: ["umbigo.png", "umbigo.jpg"],       falaEnfase: "Letra U, umbigo",    destaqueCapa: false, curiosidade: "Umbigo começa com U e fica bem no meio da barriga!" }
             ]
         };
 
+        // 34 Figurinhas Colecionáveis (25 das Vogais + 9 das Palavrinhas)
         const FIGURINHAS_PALAVRINHAS_LISTA = PALAVRINHAS.map(p => ({
             palavra: p.texto,
             slug: p.slug,
@@ -2056,56 +2252,31 @@
         const STORAGE_PERFIS_KEY = "parque_vogais_perfis_v3";
         const URL_VOLTAR_VOGAIS = "https://letramento-vogais.vercel.app/vogais.html";
 
-        /* ===== SISTEMA DE ÁUDIO HÍBRIDO (.OGG / .MP3 DO REPOSITÓRIO + WEB AUDIO / TTS COM PRIORIDADE GOOGLE) ===== */
+        /* ===== SISTEMA DE ÁUDIO HÍBRIDO (.OGG / .MP3 DO REPOSITÓRIO + WEB AUDIO / TTS FALLBACK) ===== */
         const cacheAudioRepo = new Map();
         let audioFalaEmExecucao = null;
-        let vozPreferidaGoogle = null;
 
-        function atualizarVozPreferida() {
-            if (!window.speechSynthesis) return null;
-            const voices = window.speechSynthesis.getVoices();
-            if (!voices || voices.length === 0) return null;
+        let timerSequenciaFala = null;
 
-            // 1º Prioridade máxima: voz do Google em português do Brasil
-            let escolhida = voices.find(v =>
-                v.lang.toLowerCase().includes('pt-br') &&
-                v.name.toLowerCase().includes('google')
-            );
-
-            // 2º Qualquer voz do Google em português
-            if (!escolhida) {
-                escolhida = voices.find(v =>
-                    v.lang.toLowerCase().startsWith('pt') &&
-                    v.name.toLowerCase().includes('google')
-                );
-            }
-
-            // 3º Vozes naturais/online da Microsoft (caso o navegador não tenha voz do Google)
-            if (!escolhida) {
-                escolhida = voices.find(v =>
-                    v.lang.toLowerCase().includes('pt-br') &&
-                    (v.name.toLowerCase().includes('natural') ||
-                     v.name.toLowerCase().includes('online') ||
-                     v.name.toLowerCase().includes('francisca') ||
-                     v.name.toLowerCase().includes('thalita') ||
-                     v.name.toLowerCase().includes('antonio'))
-                );
-            }
-
-            // 4º Qualquer outra voz pt-BR
-            if (!escolhida) {
-                escolhida = voices.find(v => v.lang.toLowerCase().includes('pt-br'));
-            }
-
-            vozPreferidaGoogle = escolhida || null;
-            return vozPreferidaGoogle;
-        }
-
-        if (window.speechSynthesis) {
-            window.speechSynthesis.onvoiceschanged = atualizarVozPreferida;
+        function limparTextoParaTTS(texto) {
+            const mapaIsolado = {
+                "á": "A", "à": "A", "â": "A", "ã": "A",
+                "é": "E", "ê": "E",
+                "í": "I",
+                "ó": "O", "ô": "O", "õ": "O",
+                "ú": "U"
+            };
+            const limpo = String(texto).trim();
+            const lower = limpo.toLowerCase();
+            if (mapaIsolado[lower]) return mapaIsolado[lower];
+            return limpo.replace(/\bau-au\b/gi, "au au");
         }
 
         function pararFalaAtual() {
+            if (timerSequenciaFala) {
+                clearTimeout(timerSequenciaFala);
+                timerSequenciaFala = null;
+            }
             if (audioFalaEmExecucao) {
                 try {
                     audioFalaEmExecucao.pause();
@@ -2176,26 +2347,37 @@
         function falarVozTTS(texto) {
             if (!window.speechSynthesis || !audioEnabled) return;
             window.speechSynthesis.cancel();
-
-            const utterance = new SpeechSynthesisUtterance(texto);
+            const utterance = new SpeechSynthesisUtterance(limparTextoParaTTS(texto));
             utterance.lang = 'pt-BR';
             utterance.rate = 0.96;
             utterance.pitch = 1.05;
 
-            const voz = vozPreferidaGoogle || atualizarVozPreferida();
-            if (voz) {
-                utterance.voice = voz;
-                utterance.lang = voz.lang;
+            const voices = window.speechSynthesis.getVoices();
+            let ptBrVoice = voices.find(v => v.lang.toLowerCase().includes('pt-br') && v.name.toLowerCase().includes('google'));
+            if (!ptBrVoice) {
+                ptBrVoice = voices.find(v => v.lang.toLowerCase().includes('pt-br') &&
+                    (v.name.toLowerCase().includes('natural') || v.name.toLowerCase().includes('online') ||
+                     v.name.toLowerCase().includes('francisca') || v.name.toLowerCase().includes('thalita') ||
+                     v.name.toLowerCase().includes('antonio') || v.name.toLowerCase().includes('microsoft') ||
+                     v.name.toLowerCase().includes('maria')));
+            }
+            if (!ptBrVoice) {
+                ptBrVoice = voices.find(v => v.lang.toLowerCase().includes('pt-br'));
+            }
+            if (ptBrVoice) {
+                utterance.voice = ptBrVoice;
+                utterance.lang = ptBrVoice.lang;
             }
 
             window.speechSynthesis.speak(utterance);
         }
 
         function obterPronunciaVogalTTS(vogal) {
-            const mapa = { "A": "á", "E": "é", "I": "i", "O": "ó", "U": "u" };
-            return mapa[vogal.toUpperCase()] || vogal;
+            const mapa = { "A": "A", "E": "E", "I": "I", "O": "O", "U": "U" };
+            return mapa[String(vogal).toUpperCase()] || limparTextoParaTTS(vogal);
         }
 
+        // Usa diretamente vogal_a.ogg, vogal_e.ogg, vogal_i.ogg, vogal_o.ogg, vogal_u.ogg do GitHub!
         function tocarPronunciaVogal(vogal) {
             const v = vogal.toUpperCase();
             const min = v.toLowerCase();
@@ -2233,12 +2415,12 @@
             reproduzirAudioCandidatos(
                 `fig_${figObj.slug}`,
                 figObj.audios || [`${figObj.slug}.ogg`, `palavra_${figObj.slug}.ogg`],
-                () => falarVozTTS(figObj.falaEnfase),
+                () => falarVozTTS(figObj.falaEnfase || figObj.palavra),
                 true
             );
         }
 
-        /* ===== SINTETIZADOR DE MOEDAS, ERRO (NÃO ESTOURA) E SALVA DE PALMAS ===== */
+        /* ===== SINTETIZADOR DE MOEDAS, SALVA DE PALMAS E EFEITOS DO REPOSITÓRIO ===== */
         let audioCtx = null;
         function getAudioCtx() {
             if (!audioCtx) {
@@ -2248,6 +2430,7 @@
             return audioCtx;
         }
 
+        // Som gamificado clássico de apanhar moedinhas!
         function tocarSomMoedaSintetizado(combo = 1, isDourado = false) {
             if (!audioEnabled) return;
             try {
@@ -2284,48 +2467,13 @@
             } catch (e) {}
         }
 
-        // Sinalização sonora de "NÃO É ESSA" (sem som de estouro de balão)
-        function tocarSomErroNao() {
-            if (!audioEnabled) return;
-            reproduzirAudioCandidatos("sfx_erro", ["erro.ogg"], () => {
-                try {
-                    const ctx = getAudioCtx();
-                    const now = ctx.currentTime;
-
-                    // Dois tons curtos descendentes ("bóp-bóp" de aviso suave)
-                    const notas = [
-                        { freq: 310, inicio: 0.0,  dur: 0.14 },
-                        { freq: 215, inicio: 0.15, dur: 0.22 }
-                    ];
-
-                    notas.forEach(n => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(n.freq, now + n.inicio);
-                        osc.frequency.linearRampToValueAtTime(n.freq * 0.85, now + n.inicio + n.dur);
-                        gain.gain.setValueAtTime(0.22, now + n.inicio);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + n.inicio + n.dur);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + n.inicio);
-                        osc.stop(now + n.inicio + n.dur + 0.02);
-                    });
-                } catch (e) {}
-            }, false);
-        }
-
         function tocarSomEstouro(acerto, combo = 1, isDourado = false) {
             if (!audioEnabled) return;
-            if (!acerto) {
-                tocarSomErroNao();
-                return;
-            }
             try {
                 const ctx = getAudioCtx();
                 const now = ctx.currentTime;
 
-                // Pop do balão (apenas quando acerta e estoura)
+                // Pop do balão
                 const bufferSize = ctx.sampleRate * 0.07;
                 const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
                 const data = buffer.getChannelData(0);
@@ -2348,11 +2496,29 @@
                 gainNoise.connect(ctx.destination);
                 noise.start(now);
 
-                tocarSomMoedaSintetizado(combo, isDourado);
-                if (isDourado) {
-                    reproduzirAudioCandidatos("sfx_magico", ["som_magico.mp3", "acerto.ogg"], null, false);
+                if (acerto) {
+                    // Toca som de moedinha + acerto.ogg / som_magico.mp3 do repositório
+                    tocarSomMoedaSintetizado(combo, isDourado);
+                    if (isDourado) {
+                        reproduzirAudioCandidatos("sfx_magico", ["som_magico.mp3", "acerto.ogg"], null, false);
+                    } else {
+                        reproduzirAudioCandidatos("sfx_acerto", ["acerto.ogg"], null, false);
+                    }
                 } else {
-                    reproduzirAudioCandidatos("sfx_acerto", ["acerto.ogg"], null, false);
+                    // Usa erro.ogg do seu repositório!
+                    reproduzirAudioCandidatos("sfx_erro", ["erro.ogg"], () => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(210, now);
+                        osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+                        gain.gain.setValueAtTime(0.15, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.25);
+                    }, false);
                 }
             } catch (e) {}
         }
@@ -2375,6 +2541,7 @@
             } catch (e) {}
         }
 
+        // Salva de Palmas Vitoriosas usando aplausos.ogg + criancas-comemorando.mp3 do seu repositório!
         function tocarSalvaDePalmasVitoriosas() {
             if (!audioEnabled) return;
             reproduzirAudioCandidatos("sfx_aplausos", ["aplausos.ogg"], null, false);
@@ -2382,34 +2549,38 @@
         }
 
         function falarInstrucaoAtual() {
+            pararFalaAtual();
             const nivelObj = obterNivelObj();
             if (faseAtual === 1) {
                 const vogal = VOGAIS[indiceAlvo];
                 falarVozTTS(`Nível ${nivelObj.nome}! Estoure a letra`);
-                setTimeout(() => {
+                timerSequenciaFala = setTimeout(() => {
                     if (jogoAtivo) tocarPronunciaVogal(vogal);
-                }, 1350);
+                }, 1600);
             } else if (faseAtual === 2) {
                 const obj = PALAVRINHAS[indiceAlvo];
                 falarVozTTS(`Nível ${nivelObj.nome}! Estoure a palavrinha`);
-                setTimeout(() => {
+                timerSequenciaFala = setTimeout(() => {
                     if (jogoAtivo) tocarPronunciaItem(obj);
-                }, 1550);
+                }, 1800);
             } else {
                 const vogal = VOGAIS[indiceAlvo];
                 falarVozTTS(`Nível ${nivelObj.nome}! Estoure palavras que começam com`);
-                setTimeout(() => {
+                timerSequenciaFala = setTimeout(() => {
                     if (jogoAtivo) tocarPronunciaVogal(vogal);
-                }, 1850);
+                }, 2100);
             }
         }
 
         function falarDicaBoquinha() {
+            pararFalaAtual();
             const vogalRef = obterVogalReferenciaAtual();
             const dica = DICAS_BOQUINHA[vogalRef];
             if (dica) {
                 falarVozTTS(dica.fala);
-                setTimeout(() => tocarPronunciaVogal(vogalRef), 1900);
+                timerSequenciaFala = setTimeout(() => {
+                    tocarPronunciaVogal(vogalRef);
+                }, 2200);
             }
         }
 
@@ -2419,8 +2590,8 @@
         let jogoAtivo = false;
         let jogoPausado = false;
 
-        let nivelAtual = 1;
-        let faseAtual = 1;
+        let nivelAtual = 1; // 1: Muito Fácil | 2: Fácil | 3: Difícil | 4: Muito Difícil | 5: Grande Mestre
+        let faseAtual = 1;  // 1: Vogais | 2: Palavrinhas | 3: Palavras Iniciais
         let indiceAlvo = 0;
 
         let tempoConfigurado = 30;
@@ -2447,6 +2618,7 @@
         const elTextoComando = document.getElementById("textoComando");
         const modalInicio = document.getElementById("modal-inicio");
         const modalAplausos = document.getElementById("modal-aplausos");
+        const modalNovaFigurinha = document.getElementById("modal-nova-figurinha");
         const modalRodada = document.getElementById("modal-rodada");
         const modalSeletor = document.getElementById("modal-seletor");
         const modalAlbum = document.getElementById("modal-album");
@@ -2544,12 +2716,13 @@
             const perfil = obterPerfilJogador(digitado);
             if (perfil) {
                 const resumo = descreverEtapa(perfil.nivelAtual, perfil.faseAtual, perfil.indiceAlvo);
+                const qtdFigs = (perfil.figurinhas || []).length;
                 preview.className = "status-jogador-preview retornando";
-                preview.innerHTML = `👋 Olá de novo, <strong>${perfil.nomeExibicao}</strong>!<br>Continuar de: <strong>${resumo}</strong> • 🪙 ${perfil.moedasTotais || 0} moedas`;
+                preview.innerHTML = `👋 Olá de novo, <strong>${escaparHTML(perfil.nomeExibicao)}</strong>!<br>Continuar de: <strong>${escaparHTML(resumo)}</strong> • 🪙 ${perfil.moedasTotais || 0} • 📒 ${qtdFigs}/34`;
                 btnComecar.innerText = `▶️ Continuar (${perfil.nomeExibicao})`;
             } else {
                 preview.className = "status-jogador-preview";
-                preview.innerHTML = `🆕 Novo(a) jogador(a): <strong>${digitado}</strong><br>Iniciará em: 🟢 Muito Fácil • Vogais • Letra "A"`;
+                preview.innerHTML = `🆕 Novo(a) jogador(a): <strong>${escaparHTML(digitado)}</strong><br>Terá um álbum exclusivo e iniciará na Letra "A"`;
                 btnComecar.innerText = "▶️ Começar Partida!";
             }
         }
@@ -2565,10 +2738,8 @@
                 const chip = document.createElement("button");
                 chip.type = "button";
                 chip.className = "chip-jogador-salvo";
-                const letraAlvoResumo = p.faseAtual === 2
-                    ? (PALAVRINHAS[p.indiceAlvo]?.texto || "ai")
-                    : (VOGAIS[p.indiceAlvo] || "A");
-                chip.innerText = `🧑‍🎓 ${p.nomeExibicao} (${letraAlvoResumo})`;
+                const qtdFigs = (p.figurinhas || []).length;
+                chip.innerText = `🧑‍🎓 ${p.nomeExibicao} (${qtdFigs}/34)`;
                 chip.title = `Selecionar ${p.nomeExibicao}`;
                 chip.onclick = () => {
                     document.getElementById("inputNomeJogador").value = p.nomeExibicao;
@@ -2605,11 +2776,14 @@
 
             figurinhasDesbloqueadas.add(escolhida.palavra);
             atualizarContadorAlbum();
+            salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
             return escolhida;
         }
 
         function carregarImagemComFallback(imgEl, listaCandidatos, fallbackContainer) {
             let idx = 0;
+            if (fallbackContainer) fallbackContainer.style.display = "none";
+            imgEl.style.display = "block";
             const tentar = () => {
                 if (idx >= listaCandidatos.length) {
                     imgEl.style.display = "none";
@@ -2649,6 +2823,47 @@
         function abrirAlbumDaNovaFigurinha() {
             const destaque = ultimaFigurinhaConquistada ? ultimaFigurinhaConquistada.palavra : null;
             abrirAlbum(destaque);
+        }
+
+        function abrirAlbumDaRevelacao() {
+            modalNovaFigurinha.style.display = "none";
+            modalRodada.style.display = "flex";
+            abrirAlbumDaNovaFigurinha();
+        }
+
+        function fecharRevelacaoParaScore() {
+            modalNovaFigurinha.style.display = "none";
+            modalRodada.style.display = "flex";
+        }
+
+        function exibirModalNovaFigurinha(fig) {
+            document.getElementById("revelacaoSubtitulo").innerText =
+                `${nomeJogador}, você ganhou a figurinha Nº ${fig.numero} (${fig.palavra.toUpperCase()}) para sua coleção!`;
+            document.getElementById("figGrandeNumero").innerText = `Nº ${fig.numero}`;
+            document.getElementById("figGrandeEstrelas").innerText = fig.destaqueCapa ? "👑⭐⭐⭐" : "⭐⭐";
+            document.getElementById("figGrandeVogal").innerText = fig.vogalBadge;
+
+            const bastao = formatarTextoGrafia(fig.palavra, "maiusc-forma");
+            const primeiraLetra = bastao.charAt(0);
+            const restante = bastao.slice(1);
+            document.getElementById("figGrandeNome").innerHTML =
+                `<span class="letra-destaque">${escaparHTML(primeiraLetra)}</span>${escaparHTML(restante)}`;
+
+            const imgEl = document.getElementById("figGrandeImg");
+            const emojiEl = document.getElementById("figGrandeEmoji");
+            emojiEl.innerText = fig.icone;
+            carregarImagemComFallback(imgEl, fig.imgs, emojiEl);
+
+            const card = document.getElementById("figurinhaGrandeCard");
+            card.onclick = () => tocarPronunciaFigurinha(fig);
+
+            modalNovaFigurinha.style.display = "flex";
+            if (typeof confetti !== 'undefined') {
+                confetti({ particleCount: 90, spread: 80, origin: { y: 0.45 } });
+            }
+
+            const nomeFalado = fig.palavra === "au-au" ? "au au" : fig.palavra;
+            falarVozTTS(`Parabéns, ${nomeJogador}! Você ganhou a figurinha ${nomeFalado} para a sua coleção!`);
         }
 
         function renderizarGradeAlbum(palavraDestaque) {
@@ -2699,7 +2914,7 @@
 
                             <!-- VERSO OFICIAL DA FIGURINHA -->
                             <div class="copa-card-face copa-card-back">
-                                <div class="copa-back-selo">🏆 ÁLBUM PARQUE DAS VOGAIS • Nº ${item.numero}</div>
+                                <div class="copa-back-selo">🏆 ÁLBUM DE ${escaparHTML(nomeJogador.toUpperCase())} • Nº ${item.numero}</div>
                                 <div class="copa-back-grafias">
                                     <div class="copa-back-grafias-titulo">4 Formas de Escrita:</div>
                                     <div class="grafia-linha-bastao">${bastao}</div>
@@ -2730,7 +2945,6 @@
                     if (isDestaque) {
                         setTimeout(() => {
                             wrapper.scrollIntoView({ behavior: "smooth", block: "center" });
-                            tocarPronunciaFigurinha(item);
                         }, 250);
                     }
                 } else {
@@ -2754,7 +2968,7 @@
 
         function fecharAlbum() {
             modalAlbum.style.display = "none";
-            if (modalRodada.style.display !== "flex") {
+            if (modalRodada.style.display !== "flex" && modalNovaFigurinha.style.display !== "flex") {
                 jogoPausado = false;
             }
         }
@@ -2881,6 +3095,9 @@
         }
 
         function sairParaTelaInicial() {
+            if (jogoAtivo || figurinhasDesbloqueadas.size > 0 || moedasTotais > 0) {
+                salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+            }
             jogoAtivo = false;
             jogoPausado = false;
             clearInterval(intervaloGerador);
@@ -2890,6 +3107,7 @@
 
             ceuBaloes.innerHTML = "";
             modalAplausos.style.display = "none";
+            modalNovaFigurinha.style.display = "none";
             modalRodada.style.display = "none";
             modalSeletor.style.display = "none";
             modalAlbum.style.display = "none";
@@ -2902,6 +3120,9 @@
 
         function voltarParaPaginaVogais(e) {
             if (e) e.preventDefault();
+            if (jogoAtivo || figurinhasDesbloqueadas.size > 0 || moedasTotais > 0) {
+                salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+            }
             if (typeof confetti !== 'undefined') {
                 confetti({ particleCount: 70, spread: 70, origin: { y: 0.3 } });
             }
@@ -3068,6 +3289,7 @@
             clearTimeout(timerAplausos);
 
             modalAplausos.style.display = "none";
+            modalNovaFigurinha.style.display = "none";
             modalRodada.style.display = "none";
             ceuBaloes.innerHTML = "";
 
@@ -3251,6 +3473,7 @@
                 if (!figurinhasDesbloqueadas.has(itemObj.texto)) {
                     figurinhasDesbloqueadas.add(itemObj.texto);
                     atualizarContadorAlbum();
+                    salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
                 }
             }
 
@@ -3300,6 +3523,7 @@
                 });
             }
 
+            // Reproduz o áudio .ogg oficial da vogal/palavra do repositório!
             tocarPronunciaItem(itemObj);
         }
 
@@ -3310,21 +3534,14 @@
             moedasRodada = Math.max(0, moedasRodada - 5);
             moedasTotais = Math.max(0, moedasTotais - penalidade);
 
-            // Apenas sinalização sonora de "não é essa" (sem estourar o balão)
             tocarSomEstouro(false);
             atualizarHUDPlacar(false);
 
             const rect = balaoEl.getBoundingClientRect();
             mostrarPontoFlutuante(x || rect.left + 40, y || rect.top + 40, "-5 🪙", "negativo");
 
-            // Aplica a balançada no elemento interno (.balao-balanco) para não interromper a subida do balão
-            const balancoEl = balaoEl.querySelector(".balao-balanco");
-            if (balancoEl) {
-                balancoEl.classList.remove("erro-anim");
-                void balancoEl.offsetWidth; // Reinicia a animação caso toque novamente
-                balancoEl.classList.add("erro-anim");
-                setTimeout(() => balancoEl.classList.remove("erro-anim"), 560);
-            }
+            balaoEl.classList.add("erro-anim");
+            setTimeout(() => balaoEl.classList.remove("erro-anim"), 420);
 
             const textoErrado = formatarTextoGrafia(itemErradoObj.texto, modoDoBalao);
             const modoRef = obterNivelObj().modo === "mista" ? "maiusc-forma" : obterNivelObj().modo;
@@ -3370,20 +3587,21 @@
                     confetti({ particleCount: 140, spread: 95, origin: { y: 0.45 } });
                 }
 
-                timerAplausos = setTimeout(() => {
-                    modalAplausos.style.display = "none";
-                    modalRodada.style.display = "flex";
-                }, 2600);
+                timerAplausos = setTimeout(avancarDepoisDosAplausos, 3500);
             } else {
                 modalRodada.style.display = "flex";
                 falarVozTTS(`Tempo esgotado, ${nomeJogador}! Vamos tentar novamente!`);
             }
         }
 
-        function pularParaScore() {
+        function avancarDepoisDosAplausos() {
             clearTimeout(timerAplausos);
             modalAplausos.style.display = "none";
-            modalRodada.style.display = "flex";
+            if (ultimaFigurinhaConquistada) {
+                exibirModalNovaFigurinha(ultimaFigurinhaConquistada);
+            } else {
+                modalRodada.style.display = "flex";
+            }
         }
 
         function prepararModalScore(bateuRecorde, rankingAtualizado, novaFigurinhaConquistada, proximoEstado) {
@@ -3416,19 +3634,18 @@
             document.getElementById("rodada-estrelas").innerText = estrelas;
             document.getElementById("rodada-novo-recorde").style.display = bateuRecorde ? "inline-block" : "none";
 
-            const btnFig = document.getElementById("rodada-figurinha-nova");
-            if (novaFigurinhaConquistada) {
-                btnFig.innerText = `📒 NOVA FIGURINHA Nº ${novaFigurinhaConquistada.numero}: ${novaFigurinhaConquistada.palavra.toUpperCase()}! Toque para abrir o Álbum ➔`;
-                btnFig.style.display = "inline-flex";
-            } else {
-                btnFig.style.display = "none";
-            }
+            document.getElementById("btnAlbumScoreTitulo").innerText = `Álbum de ${nomeJogador} (${figurinhasDesbloqueadas.size}/34)`;
+            document.getElementById("seloNovaAlbum").style.display = novaFigurinhaConquistada ? "inline-block" : "none";
+            document.getElementById("btnAlbumScoreSub").innerText = novaFigurinhaConquistada
+                ? `Nova: ${novaFigurinhaConquistada.palavra.toUpperCase()}! Toque para ver`
+                : "Toque no álbum para ver sua coleção";
 
             document.getElementById("res-moedas").innerText = `${moedasRodada} 🪙`;
             document.getElementById("res-total").innerText = `${moedasTotais} 🪙`;
             document.getElementById("res-precisao").innerText = `${precisao}%`;
             document.getElementById("res-combo").innerText = `${maiorComboRodada}x`;
 
+            // Renderiza Top 5 Ranking
             const listaRanking = document.getElementById("listaRankingTop5");
             listaRanking.innerHTML = "";
             const medalhas = ["🥇", "🥈", "🥉", "4º", "5º"];
@@ -3440,7 +3657,7 @@
                     const isAtual = item.nome.toLowerCase() === nomeJogador.toLowerCase();
                     row.className = "ranking-linha" + (isAtual ? " destaque-atual" : "");
                     row.innerHTML = `
-                        <span>${medalhas[idx] || "•"} <strong>${item.nome}</strong> <small>(${item.nivel})</small></span>
+                        <span>${medalhas[idx] || "•"} <strong>${escaparHTML(item.nome)}</strong> <small>(${escaparHTML(item.nivel)})</small></span>
                         <span><strong>${item.moedas} 🪙</strong></span>
                     `;
                     listaRanking.appendChild(row);
@@ -3621,10 +3838,7 @@
         });
 
         window.onload = () => {
-            if (window.speechSynthesis) {
-                window.speechSynthesis.getVoices();
-                atualizarVozPreferida();
-            }
+            if (window.speechSynthesis) window.speechSynthesis.getVoices();
             renderizarChipsJogadoresSalvos();
             atualizarPreviewJogadorTelaInicial();
         };
