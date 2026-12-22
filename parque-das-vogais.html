@@ -1530,4 +1530,2104 @@
             background: repeating-linear-gradient(
                 45deg,
                 rgba(255, 255, 255, 0.08),
-                rgba(255, 255, 255, 0.08) 10
+                rgba(255, 255, 255, 0.08) 10px,
+                rgba(255, 255, 255, 0.14) 10px,
+                rgba(255, 255, 255, 0.14) 20px
+            );
+            border: 3px dashed rgba(255, 202, 40, 0.45);
+            color: #cfd8dc;
+            padding: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .locked-numero {
+            background: rgba(0, 0, 0, 0.4);
+            color: #ffca28;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        /* MODAL SELETOR RÁPIDO */
+        .seletor-secao {
+            font-size: 16.5px;
+            color: #fff59d;
+            margin: 14px 0 8px;
+            font-weight: 800;
+        }
+
+        .grid-opcoes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 760px;
+        }
+
+        .opcao-btn {
+            background: linear-gradient(135deg, #388e3c, #1b5e20);
+            border: 3px solid var(--secondary);
+            border-radius: 18px;
+            padding: 8px 15px;
+            color: white;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            min-width: 68px;
+            transition: transform 0.2s;
+        }
+
+        .opcao-btn:hover {
+            transform: scale(1.06);
+            background: linear-gradient(135deg, #ff8f00, #ef6c00);
+        }
+
+        .fechar-btn {
+            margin: 18px 0 16px;
+            background: #455a64;
+            border: 2px solid #cfd8dc;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ===== LAYOUT COMPACTO PARA CELULARES ===== */
+        @media (max-width: 760px) {
+            .game-header {
+                gap: 4px;
+                padding: 4px 6px;
+                border-bottom-width: 2px;
+            }
+
+            .top-bar { gap: 4px; }
+
+            .btn-dourado {
+                padding: 5px 9px;
+                font-size: 0.76rem;
+                border-width: 1.5px;
+            }
+
+            .icon-btn {
+                width: 29px;
+                height: 29px;
+                font-size: 13px;
+                border-width: 1.5px;
+            }
+
+            .btn-album {
+                font-size: 11px;
+                padding: 4px 8px;
+                border-width: 1.5px;
+            }
+
+            .niveis-barra, .fases-barra {
+                padding: 2px 4px;
+                gap: 3px;
+            }
+
+            .nivel-tab, .fase-tab {
+                font-size: 9.5px;
+                padding: 3px 6px;
+            }
+
+            .game-info-container { padding-top: 4px; gap: 4px; }
+
+            .instrucao {
+                font-size: 12px;
+                padding: 4px 11px;
+                gap: 6px;
+                border-width: 2px;
+            }
+
+            #letraAlvo {
+                font-size: 18px;
+                min-width: 34px;
+                padding: 1px 9px;
+                border-width: 2px;
+            }
+
+            .dica-boquinha {
+                font-size: 11px;
+                padding: 3px 10px;
+                border-width: 1.5px;
+            }
+
+            .hud-gamificado { gap: 4px; }
+            .hud-pill { font-size: 11.5px; padding: 3px 8px; border-width: 2px; }
+            .timer-pill { min-width: 76px; }
+
+            .sol { width: 44px; height: 44px; top: 105px; right: 3%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CENÁRIO DO PARQUE -->
+    <div class="cenario-parque">
+        <div class="sol"></div>
+
+        <svg class="nuvem-svg nuvem-1" viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+            <path d="M45 75 H160 C178 75 190 63 190 48 C190 34 179 23 165 22 C161 9 148 2 134 5 C124 -2 108 -2 98 7 C86 3 72 8 66 19 C50 18 35 28 32 43 C20 46 12 56 14 66 C16 72 28 75 45 75 Z"
+                  fill="#ffffff" stroke="#c5def5" stroke-width="2.5"/>
+        </svg>
+
+        <svg class="nuvem-svg nuvem-2" viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+            <path d="M45 75 H160 C178 75 190 63 190 48 C190 34 179 23 165 22 C161 9 148 2 134 5 C124 -2 108 -2 98 7 C86 3 72 8 66 19 C50 18 35 28 32 43 C20 46 12 56 14 66 C16 72 28 75 45 75 Z"
+                  fill="#ffffff" stroke="#c5def5" stroke-width="2.5"/>
+        </svg>
+
+        <svg class="nuvem-svg nuvem-3" viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+            <path d="M45 75 H160 C178 75 190 63 190 48 C190 34 179 23 165 22 C161 9 148 2 134 5 C124 -2 108 -2 98 7 C86 3 72 8 66 19 C50 18 35 28 32 43 C20 46 12 56 14 66 C16 72 28 75 45 75 Z"
+                  fill="#ffffff" stroke="#c5def5" stroke-width="2.5"/>
+        </svg>
+
+        <div class="colina-fundo"></div>
+        <div class="colina-frente"></div>
+        <div class="arvore" style="left: 4%;">🌳</div>
+        <div class="arvore" style="right: 5%; font-size: 56px;">🌲</div>
+        <div class="gramado">
+            <span>🌼</span><span>🌱</span><span>🌷</span><span>🍀</span><span>🌻</span><span>🌱</span><span>🌸</span>
+        </div>
+    </div>
+
+    <!-- CURSOR AGULHA PERSONALIZADO -->
+    <div class="custom-cursor" id="cursorAgulha">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 L42 36 L36 42 Z" fill="#CFD8DC" stroke="#455A64" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M4 4 L39 39" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="47" cy="47" r="11" fill="#E53935" stroke="#B71C1C" stroke-width="2.5"/>
+            <circle cx="44" cy="44" r="3.5" fill="#FFCDD2"/>
+        </svg>
+    </div>
+
+    <!-- TELA INICIAL COM BOTÃO VOLTAR PARA VOGAIS.HTML E PROGRESSO POR JOGADOR -->
+    <div id="modal-inicio">
+        <div class="inicio-topo-barra">
+            <a href="https://letramento-vogais.vercel.app/vogais.html" class="btn-dourado" id="btnVoltarVogaisInicio" title="Voltar para Vogais">
+                ⬅️⭐ Voltar
+            </a>
+        </div>
+
+        <div class="icone-vitoria" style="margin-top: 26px;">🪙🎈👑</div>
+        <div class="vitoria-texto">Parque das Vogais</div>
+        <p style="font-size: 15.5px; max-width: 560px; line-height: 1.38; color: #e8f5e9;">
+            Junte <strong>moedas</strong>, evolua até <strong>Grande Mestre</strong> e complete seu <strong>Álbum de Figurinhas</strong>!<br>
+            Cada jogador salva automaticamente seu progresso neste aparelho.
+        </p>
+
+        <div class="nome-jogador-box">
+            <label for="inputNomeJogador" class="nome-jogador-label">🧑‍🎓 Escreva seu nome para iniciar ou continuar:</label>
+            <input type="text" id="inputNomeJogador" class="nome-jogador-input" placeholder="Digite seu nome aqui..." maxlength="22" autocomplete="off">
+            <div class="status-jogador-preview" id="statusJogadorPreview">
+                ✨ Digite seu nome para iniciar na Fase Muito Fácil (Letra A)!
+            </div>
+            <div class="jogadores-salvos-lista" id="jogadoresSalvosLista"></div>
+        </div>
+
+        <div class="seletor-tempo-box">
+            <div class="seletor-tempo-titulo">⏱️ Tempo por desafio:</div>
+            <div class="tempo-opcoes" id="tempoOpcoesInicio">
+                <button class="tempo-btn" data-tempo="20" onclick="definirTempoRodada(20)">20s</button>
+                <button class="tempo-btn ativo" data-tempo="30" onclick="definirTempoRodada(30)">30s (Padrão)</button>
+                <button class="tempo-btn" data-tempo="45" onclick="definirTempoRodada(45)">45s</button>
+                <button class="tempo-btn" data-tempo="60" onclick="definirTempoRodada(60)">60s</button>
+            </div>
+        </div>
+
+        <button class="btn-comecar" id="btnComecarPartida" onclick="comecarJogo()">▶️ Começar Partida!</button>
+    </div>
+
+    <div id="game-wrapper">
+        <div class="game-header">
+            <div class="top-bar">
+                <button class="btn-dourado" id="btnVoltarDourado" title="Voltar para a página de Vogais">
+                    ⬅️⭐ Voltar
+                </button>
+                <button id="btn-audio" class="icon-btn" onclick="toggleAudio()" title="Som">🔊</button>
+                <button class="icon-btn" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
+                <button class="icon-btn" onclick="abrirSeletor()" title="Escolher Nível, Fase ou Tempo">🎯</button>
+                <button class="btn-album" onclick="abrirAlbum()" title="Álbum de Figurinhas Colecionáveis">
+                    📒 Álbum (<span id="contadorAlbumTop">0</span>/34)
+                </button>
+            </div>
+
+            <!-- BARRA DOS 5 NÍVEIS DE DIFICULDADE E GRAFIA -->
+            <div class="niveis-barra" id="niveisBarra">
+                <button class="nivel-tab ativa" data-nivel="1" onclick="irParaNivel(1)">🟢 Muito Fácil (A)</button>
+                <button class="nivel-tab" data-nivel="2" onclick="irParaNivel(2)">🔵 Fácil (a)</button>
+                <button class="nivel-tab" data-nivel="3" onclick="irParaNivel(3)">🟠 Difícil (Cursiva A)</button>
+                <button class="nivel-tab" data-nivel="4" onclick="irParaNivel(4)">🔴 Muito Difícil (Cursiva a)</button>
+                <button class="nivel-tab" data-nivel="5" onclick="irParaNivel(5)">👑 Grande Mestre</button>
+            </div>
+
+            <!-- ABAS DIRETAS DAS 3 ETAPAS DE CONTEÚDO -->
+            <div class="fases-barra" id="fasesBarra">
+                <button class="fase-tab ativa" data-fase="1" onclick="irParaFase(1)">1️⃣ Vogais</button>
+                <button class="fase-tab" data-fase="2" onclick="irParaFase(2)">2️⃣ Palavrinhas</button>
+                <button class="fase-tab" data-fase="3" onclick="irParaFase(3)">3️⃣ Iniciais</button>
+            </div>
+        </div>
+
+        <div class="game-info-container">
+            <div class="linha-comando-e-boca">
+                <p class="instrucao" id="btnRepetirComando">
+                    <span id="textoComando">🎈 Estoure a letra</span>
+                    <span id="letraAlvo" class="modo-maiusc-forma">A</span>
+                    <span>🔊</span>
+                </p>
+
+                <!-- GUIA ARTICULATÓRIO ("BOQUINHA SONORA") -->
+                <button class="dica-boquinha" id="btnBoquinha" onclick="falarDicaBoquinha()" title="Toque para ouvir a dica de como pronunciar">
+                    <span id="boquinhaIcone">👄</span>
+                    <span id="boquinhaTexto">Boca bem aberta: "Ááá!"</span>
+                </button>
+            </div>
+
+            <!-- HUD GAMIFICADO COM MOEDAS -->
+            <div class="hud-gamificado">
+                <div class="hud-pill jogador-pill" title="Jogador atual">
+                    <span>🧑‍🎓</span>
+                    <span id="hudNomeJogador">Explorador(a)</span>
+                </div>
+
+                <div class="hud-pill timer-pill" id="timerPill">
+                    <span>⏱️</span>
+                    <span id="timerTexto">30s</span>
+                    <div class="timer-barra-fundo">
+                        <div class="timer-barra-progresso" id="timerBarra"></div>
+                    </div>
+                </div>
+
+                <div class="hud-pill moedas-pill" id="moedasPill">
+                    <span class="moeda-icone-girando">🪙</span>
+                    <span id="moedasRodadaTexto">0 moedas</span>
+                    <span class="combo-badge" id="comboBadge">🔥 2x</span>
+                </div>
+
+                <div class="hud-pill total-pill">
+                    <span>💰 Cofre:</span>
+                    <span id="moedasTotaisTexto">0 🪙</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ceu-baloes" id="ceuBaloes"></div>
+    </div>
+
+    <!-- MODAL DE SALVA DE PALMAS VITORIOSAS (ANTES DO SCORE) -->
+    <div id="modal-aplausos" onclick="pularParaScore()">
+        <div class="aplausos-palco">
+            <div class="maos-aplaudindo">👏🎉👏</div>
+            <div class="aplausos-titulo" id="aplausosTitulo">PARABÉNS, JOGADOR!</div>
+            <div class="aplausos-subtitulo" id="aplausosSubtitulo">
+                Salva de palmas pela sua vitória nesta etapa!
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE RESULTADO DA RODADA (SCORE EM MOEDAS + BOTÃO NOVA FIGURINHA + SAIR) -->
+    <div id="modal-rodada">
+        <div class="placar-card">
+            <div class="icone-vitoria" id="rodada-icone" style="font-size: 46px;">🪙🎉</div>
+            <div class="vitoria-texto" id="rodada-titulo">Tempo Esgotado!</div>
+
+            <div class="banner-jogador-score" id="res-banner-jogador">
+                🧑‍🎓 Jogador(a): 0 moedas (Cofre: 0 🪙)
+            </div>
+
+            <div id="rodada-subtitulo" style="font-size: 14px; color: #e8f5e9; margin-bottom: 4px;">
+                Nível Muito Fácil • Letra A (30s)
+            </div>
+
+            <div class="proximo-passo-aviso" id="res-proximo-passo-salvo">
+                💾 Próxima etapa salva: 🟢 Muito Fácil • Letra E
+            </div>
+
+            <div class="estrelas-resultado" id="rodada-estrelas">⭐⭐⭐</div>
+            <div>
+                <div id="rodada-novo-recorde" class="badge-recorde" style="display: none;">👑 NOVO RECORDE DE MOEDAS!</div>
+            </div>
+
+            <!-- BOTÃO CLICÁVEL PARA ABRIR O ÁLBUM NA NOVA FIGURINHA -->
+            <button type="button" id="rodada-figurinha-nova" class="btn-nova-figurinha" style="display: none;" onclick="abrirAlbumDaNovaFigurinha()">
+                📒 NOVA FIGURINHA! Clique para ver no Álbum!
+            </button>
+
+            <div class="placar-grid">
+                <div class="placar-item">
+                    <div class="placar-item-label">🪙 Moedas na Rodada</div>
+                    <div class="placar-item-valor" id="res-moedas">0 🪙</div>
+                </div>
+                <div class="placar-item">
+                    <div class="placar-item-label">💰 Cofre Total</div>
+                    <div class="placar-item-valor" id="res-total">0 🪙</div>
+                </div>
+                <div class="placar-item">
+                    <div class="placar-item-label">🎯 Precisão</div>
+                    <div class="placar-item-valor" id="res-precisao">100%</div>
+                </div>
+                <div class="placar-item">
+                    <div class="placar-item-label">🔥 Maior Combo</div>
+                    <div class="placar-item-valor" id="res-combo">0x</div>
+                </div>
+            </div>
+
+            <!-- TOP 5 RANKING DOS JOGADORES -->
+            <div class="ranking-box">
+                <div class="ranking-titulo">🏆 Ranking dos Melhores Colecionadores (Cofre de Moedas)</div>
+                <div id="listaRankingTop5"></div>
+            </div>
+
+            <div class="acoes-rodada">
+                <button class="btn-secundario" onclick="repetirRodadaAtual()">🔄 Jogar de Novo</button>
+                <button class="btn-proximo" id="btnProximoDesafio" onclick="avancarProximoDesafio()">➡️ Próximo Desafio</button>
+                <button class="btn-sair" onclick="sairParaTelaInicial()" title="Salvar progresso e voltar para outro jogador iniciar">🚪 SAIR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ÁLBUM DE FIGURINHAS COLECIONÁVEIS ESTILO COPA (FRENTE E VERSO) -->
+    <div id="modal-album">
+        <div class="album-header-box">
+            <div class="vitoria-texto" style="font-size: 25px;">📒 Álbum da Copa das Vogais — <span id="albumNomeJogador">Jogador(a)</span></div>
+            <p style="font-size: 14.5px; color: #e8f5e9; margin-top: 4px;">
+                Toque em qualquer figurinha desbloqueada para <strong>virar (Frente ↔ Verso)</strong>, ver as <strong>4 formas de escrita</strong> e ouvir a pronúncia!
+            </p>
+            <div class="album-filtros" id="albumFiltros">
+                <button class="album-filtro-btn ativo" data-filtro="TODOS" onclick="filtrarAlbum('TODOS')">🌟 Todas (<span id="qtdFiltroTodos">0</span>/34)</button>
+                <button class="album-filtro-btn" data-filtro="A" onclick="filtrarAlbum('A')">Vogal A</button>
+                <button class="album-filtro-btn" data-filtro="E" onclick="filtrarAlbum('E')">Vogal E</button>
+                <button class="album-filtro-btn" data-filtro="I" onclick="filtrarAlbum('I')">Vogal I</button>
+                <button class="album-filtro-btn" data-filtro="O" onclick="filtrarAlbum('O')">Vogal O</button>
+                <button class="album-filtro-btn" data-filtro="U" onclick="filtrarAlbum('U')">Vogal U</button>
+                <button class="album-filtro-btn" data-filtro="PALAVRINHAS" onclick="filtrarAlbum('PALAVRINHAS')">💬 Palavrinhas</button>
+            </div>
+        </div>
+
+        <div class="album-grid" id="albumGrid"></div>
+        <button class="fechar-btn" onclick="fecharAlbum()">❌ Voltar</button>
+    </div>
+
+    <!-- MODAL SELETOR RÁPIDO -->
+    <div id="modal-seletor">
+        <div class="vitoria-texto" style="font-size: 25px;">🎯 Escolher Nível, Atividade e Tempo</div>
+
+        <div class="seletor-tempo-box" style="margin-top: 6px;">
+            <div class="seletor-tempo-titulo">⏱️ Duração de cada rodada:</div>
+            <div class="tempo-opcoes" id="tempoOpcoesSeletor">
+                <button class="tempo-btn" data-tempo="20" onclick="definirTempoRodada(20)">20s</button>
+                <button class="tempo-btn ativo" data-tempo="30" onclick="definirTempoRodada(30)">30s</button>
+                <button class="tempo-btn" data-tempo="45" onclick="definirTempoRodada(45)">45s</button>
+                <button class="tempo-btn" data-tempo="60" onclick="definirTempoRodada(60)">60s</button>
+            </div>
+        </div>
+
+        <div class="seletor-secao">Nível de Grafia / Dificuldade</div>
+        <div class="grid-opcoes" id="gridNiveis"></div>
+
+        <div class="seletor-secao">Etapa 1 — Vogais Isoladas</div>
+        <div class="grid-opcoes" id="gridVogais"></div>
+
+        <div class="seletor-secao">Etapa 2 — Palavrinhas / Encontros Vocálicos</div>
+        <div class="grid-opcoes" id="gridPalavras"></div>
+
+        <div class="seletor-secao">Etapa 3 — Palavras que começam com Vogais</div>
+        <div class="grid-opcoes" id="gridIniciais"></div>
+
+        <button class="fechar-btn" onclick="fecharSeletor()">❌ Voltar ao Jogo</button>
+    </div>
+
+    <script>
+        /* ===== CONTEÚDO PEDAGÓGICO E NÍVEIS ===== */
+        const VOGAIS = ["A", "E", "I", "O", "U"];
+
+        const NIVEIS_DIFICULDADE = [
+            { id: 1, icone: "🟢", nome: "Muito Fácil",   rotuloCurto: "Muito Fácil (A)",           modo: "maiusc-forma" },
+            { id: 2, icone: "🔵", nome: "Fácil",         rotuloCurto: "Fácil (a)",                 modo: "minusc-forma" },
+            { id: 3, icone: "🟠", nome: "Difícil",       rotuloCurto: "Difícil (Cursiva A)",       modo: "maiusc-cursiva" },
+            { id: 4, icone: "🔴", nome: "Muito Difícil", rotuloCurto: "Muito Difícil (Cursiva a)", modo: "minusc-cursiva" },
+            { id: 5, icone: "👑", nome: "Grande Mestre", rotuloCurto: "Grande Mestre",             modo: "mista" }
+        ];
+
+        const MODOS_GRAFIA_LISTA = ["maiusc-forma", "minusc-forma", "maiusc-cursiva", "minusc-cursiva"];
+
+        const DICAS_BOQUINHA = {
+            "A": { icone: "😮", texto: 'Boca bem aberta: "Ááá!"',      fala: "Para falar a letra Á, abra bem a boca: Ááá!" },
+            "E": { icone: "😁", texto: 'Sorriso aberto: "Ééé!"',        fala: "Para falar a letra É, dê um sorriso aberto: Ééé!" },
+            "I": { icone: "😬", texto: 'Sorriso fechadinho: "Ííí!"',    fala: "Para falar a letra Í, faça um sorriso fechadinho: Ííí!" },
+            "O": { icone: "😲", texto: 'Boquinha redonda: "Óóó!"',      fala: "Para falar a letra Ó, deixe a boca redondinha: Óóó!" },
+            "U": { icone: "😗", texto: 'Biquinho para frente: "Úúú!"',  fala: "Para falar a letra Ú, faça um biquinho: Úúú!" }
+        };
+
+        const PALAVRINHAS = [
+            { texto: "ai",    slug: "ai",        fala: "ai",      vogalRef: "A", icone: "🤕", audios: ["palavra_ai.ogg", "ai.ogg"],               imgs: ["imagem_ai.jpg", "ai.png"],        curiosidade: "Juntamos A + I = AI, quando sentimos uma dorzinha!" },
+            { texto: "aí",    slug: "ai_acento", fala: "aí",      vogalRef: "A", icone: "👉", audios: ["palavra_ai_acento.ogg", "palavra_ai.ogg"], imgs: ["imagem_ai_acento.jpg", "ai.png"], curiosidade: "Juntamos A + Í = AÍ, mostrando onde algo está!" },
+            { texto: "oi",    slug: "oi",        fala: "ôi",      vogalRef: "O", icone: "👋", audios: ["palavra_oi.ogg", "oi.ogg"],               imgs: ["imagem_oi.jpg", "oi.png"],        curiosidade: "Juntamos O + I = OI para cumprimentar os amigos!" },
+            { texto: "ui",    slug: "ui",        fala: "úi",      vogalRef: "U", icone: "😲", audios: ["palavra_ui.ogg", "ui.ogg"],               imgs: ["imagem_ui.jpg", "ui.png"],        curiosidade: "Juntamos U + I = UI quando levamos um susto!" },
+            { texto: "eu",    slug: "eu",        fala: "êu",      vogalRef: "E", icone: "🙋", audios: ["palavra_eu.ogg", "eu.ogg"],               imgs: ["imagem_eu.jpg", "eu.png"],        curiosidade: "Juntamos E + U = EU para falar de nós mesmos!" },
+            { texto: "ei",    slug: "ei",        fala: "êi",      vogalRef: "E", icone: "📣", audios: ["palavra_ei.ogg", "ei.ogg"],               imgs: ["imagem_ei.jpg", "ei.png"],        curiosidade: "Juntamos E + I = EI para chamar alguém!" },
+            { texto: "uau",   slug: "uau",       fala: "uáu",     vogalRef: "U", icone: "🤩", audios: ["palavra_uau.ogg", "uau.ogg"],             imgs: ["imagem_uau.jpg", "uau.png"],      curiosidade: "Três vogais juntas: U + A + U = UAU, que legal!" },
+            { texto: "uai",   slug: "uai",       fala: "uái",     vogalRef: "U", icone: "🤠", audios: ["palavra_uai.ogg", "uai.ogg"],             imgs: ["imagem_uai.jpg", "uai.png"],      curiosidade: "Três vogais juntas: U + A + I = UAI!" },
+            { texto: "au-au", slug: "auau",      fala: "áu, áu",  vogalRef: "A", icone: "🐶", audios: ["palavra_auau.ogg", "auau.ogg"],           imgs: ["imagem_auau.jpg", "auau.png"],    curiosidade: "A + U = AU! É o som do cachorrinho latindo!" }
+        ];
+
+        const CONJUNTO_PALAVRAS_VOGAIS = {
+            "A": [
+                { palavra: "avião",     slug: "aviao",     icone: "✈️", audios: ["aviao.ogg", "palavra_aviao.ogg"],         imgs: ["aviao.png", "aviao.jpg"],         falaEnfase: "Ááá... avião!",     destaqueCapa: true,  curiosidade: "Avião começa com A e voa bem alto nas nuvens!" },
+                { palavra: "abelha",    slug: "abelha",    icone: "🐝", audios: ["abelha.ogg", "palavra_abelha.ogg"],       imgs: ["abelha.png", "abelha.jpg"],       falaEnfase: "Ááá... abelha!",    destaqueCapa: false, curiosidade: "Abelha começa com A e produz um mel docinho!" },
+                { palavra: "arco-íris", slug: "arco-iris", icone: "🌈", audios: ["arco-iris.ogg", "arcoiris.ogg"],          imgs: ["arco-iris.png", "arcoiris.png"], falaEnfase: "Ááá... arco-íris!", destaqueCapa: false, curiosidade: "Arco-íris começa com A e tem sete cores lindas!" },
+                { palavra: "armário",   slug: "armario",   icone: "🗄️", audios: ["armario.ogg", "palavra_armario.ogg"],     imgs: ["armario.png", "armario.jpg"],     falaEnfase: "Ááá... armário!",   destaqueCapa: false, curiosidade: "Armário começa com A e guarda roupas e brinquedos!" },
+                { palavra: "amigo",     slug: "amigo",     icone: "🤝", audios: ["amigo.ogg", "palavra_amigo.ogg"],         imgs: ["amigo.png", "amigo.jpg"],         falaEnfase: "Ááá... amigo!",     destaqueCapa: false, curiosidade: "Amigo começa com A e brinca junto com a gente!" }
+            ],
+            "E": [
+                { palavra: "elefante", slug: "elefante", icone: "🐘", audios: ["elefante.ogg", "palavra_elefante.ogg"], imgs: ["elefante.png", "elefante.jpg"], falaEnfase: "Ééé... elefante!", destaqueCapa: true,  curiosidade: "Elefante começa com E e tem uma tromba comprida!" },
+                { palavra: "estrela",  slug: "estrela",  icone: "⭐", audios: ["estrela.ogg", "palavra_estrela.ogg"],   imgs: ["estrela.png", "estrela.jpg"],   falaEnfase: "Ééé... estrela!",  destaqueCapa: false, curiosidade: "Estrela começa com E e brilha forte no céu à noite!" },
+                { palavra: "escola",   slug: "escola",   icone: "🏫", audios: ["escola.ogg", "palavra_escola.ogg"],     imgs: ["escola.png", "escola.jpg"],     falaEnfase: "Ééé... escola!",   destaqueCapa: false, curiosidade: "Escola começa com E e é lugar de aprender e brincar!" },
+                { palavra: "escova",   slug: "escova",   icone: "🪥", audios: ["escova.ogg", "palavra_escova.ogg"],     imgs: ["escova.png", "escova.jpg"],     falaEnfase: "Ééé... escova!",   destaqueCapa: false, curiosidade: "Escova começa com E e deixa os dentinhos limpos!" },
+                { palavra: "escudo",   slug: "escudo",   icone: "🛡️", audios: ["escudo.ogg", "palavra_escudo.ogg"],     imgs: ["escudo.png", "escudo.jpg"],     falaEnfase: "Ééé... escudo!",   destaqueCapa: false, curiosidade: "Escudo começa com E e protege os heróis!" }
+            ],
+            "I": [
+                { palavra: "iguana", slug: "iguana", icone: "🦎", audios: ["iguana.ogg", "palavra_iguana.ogg"], imgs: ["iguana.png", "iguana.jpg"],   falaEnfase: "Ííí... iguana!", destaqueCapa: true,  curiosidade: "Iguana começa com I e adora tomar sol nas árvores!" },
+                { palavra: "ilha",   slug: "ilha",   icone: "🏝️", audios: ["ilha.ogg", "palavra_ilha.ogg"],     imgs: ["ilha.jpg", "ilha.png"],       falaEnfase: "Ííí... ilha!",   destaqueCapa: false, curiosidade: "Ilha começa com I e é cercada de água por todo lado!" },
+                { palavra: "ioiô",   slug: "ioio",   icone: "🪀", audios: ["palavra_ioio.ogg", "ioio.ogg"],     imgs: ["imagem_ioio.jpg", "ioio.png"], falaEnfase: "Ííí... ioiô!",   destaqueCapa: false, curiosidade: "Ioiô começa com I e sobe e desce na cordinha!" },
+                { palavra: "igreja", slug: "igreja", icone: "⛪", audios: ["igreja.ogg", "palavra_igreja.ogg"], imgs: ["igreja.png", "igreja.jpg"],   falaEnfase: "Ííí... igreja!", destaqueCapa: false, curiosidade: "Igreja começa com I e tem um sino que toca!" },
+                { palavra: "irmão",  slug: "irmao",  icone: "👦", audios: ["irmao.ogg", "palavra_irmao.ogg"],   imgs: ["irmao.png", "irmao.jpg"],     falaEnfase: "Ííí... irmão!",  destaqueCapa: false, curiosidade: "Irmão começa com I e é nosso parceiro de aventuras!" }
+            ],
+            "O": [
+                { palavra: "ovo",    slug: "ovo",    icone: "🥚", audios: ["ovo.ogg", "palavra_ovo.ogg"],       imgs: ["ovo.png", "ovo.jpg"],       falaEnfase: "Óóó... ovo!",    destaqueCapa: true,  curiosidade: "Ovo começa com O e tem o formato redondinho igual à letra O!" },
+                { palavra: "olho",   slug: "olho",   icone: "👁️", audios: ["olho.ogg", "palavra_olho.ogg"],     imgs: ["olho.png", "olho.jpg"],     falaEnfase: "Óóó... olho!",   destaqueCapa: false, curiosidade: "Olho começa com O e nos ajuda a enxergar o mundo!" },
+                { palavra: "ovelha", slug: "ovelha", icone: "🐑", audios: ["ovelha.ogg", "palavra_ovelha.ogg"], imgs: ["ovelha.png", "ovelha.jpg"], falaEnfase: "Óóó... ovelha!", destaqueCapa: false, curiosidade: "Ovelha começa com O e tem lã bem fofinha!" },
+                { palavra: "ônibus", slug: "onibus", icone: "🚌", audios: ["onibus.ogg", "palavra_onibus.ogg"], imgs: ["onibus.png", "onibus.jpg"], falaEnfase: "Óóó... ônibus!", destaqueCapa: false, curiosidade: "Ônibus começa com O e leva muita gente pela cidade!" },
+                { palavra: "orelha", slug: "orelha", icone: "👂", audios: ["orelha.ogg", "palavra_orelha.ogg"], imgs: ["orelha.png", "orelha.jpg"], falaEnfase: "Óóó... orelha!", destaqueCapa: false, curiosidade: "Orelha começa com O e escuta todos os sons!" }
+            ],
+            "U": [
+                { palavra: "unicórnio", slug: "unicornio", icone: "🦄", audios: ["unicornio.ogg", "palavra_unicornio.ogg"], imgs: ["unicornio.png", "unicornio.jpg"], falaEnfase: "Úúú... unicórnio!", destaqueCapa: true,  curiosidade: "Unicórnio começa com U e é um cavalinho mágico!" },
+                { palavra: "uva",       slug: "uva",       icone: "🍇", audios: ["uva.ogg", "palavra_uva.ogg"],             imgs: ["uva.png", "uva.jpg"],             falaEnfase: "Úúú... uva!",       destaqueCapa: false, curiosidade: "Uva começa com U e dá em cachos bem docinhos!" },
+                { palavra: "urso",      slug: "urso",      icone: "🐻", audios: ["urso.ogg", "palavra_urso.ogg"],           imgs: ["urso.png", "urso.jpg"],           falaEnfase: "Úúú... urso!",      destaqueCapa: false, curiosidade: "Urso começa com U e adora dormir no inverno!" },
+                { palavra: "unha",      slug: "unha",      icone: "💅", audios: ["unha.ogg", "palavra_unha.ogg"],           imgs: ["unha.png", "unha.jpg"],           falaEnfase: "Úúú... unha!",      destaqueCapa: false, curiosidade: "Unha começa com U e fica na pontinha dos dedos!" },
+                { palavra: "umbigo",    slug: "umbigo",    icone: "👕", audios: ["umbigo.ogg", "palavra_umbigo.ogg"],       imgs: ["umbigo.png", "umbigo.jpg"],       falaEnfase: "Úúú... umbigo!",    destaqueCapa: false, curiosidade: "Umbigo começa com U e fica bem no meio da barriga!" }
+            ]
+        };
+
+        const FIGURINHAS_PALAVRINHAS_LISTA = PALAVRINHAS.map(p => ({
+            palavra: p.texto,
+            slug: p.slug,
+            vogal: "PALAVRINHAS",
+            vogalBadge: p.texto.toUpperCase(),
+            icone: p.icone,
+            audios: p.audios,
+            imgs: p.imgs,
+            falaEnfase: p.fala,
+            destaqueCapa: p.texto === "au-au",
+            curiosidade: p.curiosidade
+        }));
+
+        const TODAS_FIGURINHAS = [
+            ...VOGAIS.flatMap(v =>
+                CONJUNTO_PALAVRAS_VOGAIS[v].map(item => ({
+                    ...item,
+                    vogal: v,
+                    vogalBadge: v
+                }))
+            ),
+            ...FIGURINHAS_PALAVRINHAS_LISTA
+        ].map((item, index) => ({
+            ...item,
+            numero: String(index + 1).padStart(2, "0")
+        }));
+
+        const CORES_BALAO = [
+            "radial-gradient(circle at 30% 30%, #ff8a80, #e53935)",
+            "radial-gradient(circle at 30% 30%, #82b1ff, #1e88e5)",
+            "radial-gradient(circle at 30% 30%, #ffe57f, #fbc02d)",
+            "radial-gradient(circle at 30% 30%, #ea80fc, #8e24aa)",
+            "radial-gradient(circle at 30% 30%, #ff9e80, #f4511e)",
+            "radial-gradient(circle at 30% 30%, #80deea, #00acc1)",
+            "radial-gradient(circle at 30% 30%, #f48fb1, #d81b60)"
+        ];
+
+        const STORAGE_PERFIS_KEY = "parque_vogais_perfis_v3";
+        const URL_VOLTAR_VOGAIS = "https://letramento-vogais.vercel.app/vogais.html";
+
+        /* ===== SISTEMA DE ÁUDIO HÍBRIDO (.OGG / .MP3 DO REPOSITÓRIO + WEB AUDIO / TTS COM PRIORIDADE GOOGLE) ===== */
+        const cacheAudioRepo = new Map();
+        let audioFalaEmExecucao = null;
+        let vozPreferidaGoogle = null;
+
+        function atualizarVozPreferida() {
+            if (!window.speechSynthesis) return null;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return null;
+
+            // 1º Prioridade máxima: voz do Google em português do Brasil
+            let escolhida = voices.find(v =>
+                v.lang.toLowerCase().includes('pt-br') &&
+                v.name.toLowerCase().includes('google')
+            );
+
+            // 2º Qualquer voz do Google em português
+            if (!escolhida) {
+                escolhida = voices.find(v =>
+                    v.lang.toLowerCase().startsWith('pt') &&
+                    v.name.toLowerCase().includes('google')
+                );
+            }
+
+            // 3º Vozes naturais/online da Microsoft (caso o navegador não tenha voz do Google)
+            if (!escolhida) {
+                escolhida = voices.find(v =>
+                    v.lang.toLowerCase().includes('pt-br') &&
+                    (v.name.toLowerCase().includes('natural') ||
+                     v.name.toLowerCase().includes('online') ||
+                     v.name.toLowerCase().includes('francisca') ||
+                     v.name.toLowerCase().includes('thalita') ||
+                     v.name.toLowerCase().includes('antonio'))
+                );
+            }
+
+            // 4º Qualquer outra voz pt-BR
+            if (!escolhida) {
+                escolhida = voices.find(v => v.lang.toLowerCase().includes('pt-br'));
+            }
+
+            vozPreferidaGoogle = escolhida || null;
+            return vozPreferidaGoogle;
+        }
+
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = atualizarVozPreferida;
+        }
+
+        function pararFalaAtual() {
+            if (audioFalaEmExecucao) {
+                try {
+                    audioFalaEmExecucao.pause();
+                    audioFalaEmExecucao.currentTime = 0;
+                } catch (e) {}
+                audioFalaEmExecucao = null;
+            }
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function reproduzirAudioCandidatos(chaveCache, listaCandidatos, fallbackFn, isFalaPrincipal = true) {
+            if (!audioEnabled) return;
+            if (isFalaPrincipal) pararFalaAtual();
+
+            const tentarIndice = (idx) => {
+                if (idx >= listaCandidatos.length) {
+                    cacheAudioRepo.set(chaveCache, null);
+                    if (fallbackFn) fallbackFn();
+                    return;
+                }
+
+                const url = listaCandidatos[idx];
+                const audio = new Audio(url);
+                audio.preload = "auto";
+
+                let tratado = false;
+                const onSucesso = () => {
+                    if (tratado) return;
+                    tratado = true;
+                    cacheAudioRepo.set(chaveCache, url);
+                    if (isFalaPrincipal) audioFalaEmExecucao = audio;
+                };
+
+                const onFalha = () => {
+                    if (tratado) return;
+                    tratado = true;
+                    tentarIndice(idx + 1);
+                };
+
+                audio.addEventListener("playing", onSucesso, { once: true });
+                audio.addEventListener("error", onFalha, { once: true });
+
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(onSucesso).catch(onFalha);
+                }
+            };
+
+            if (cacheAudioRepo.has(chaveCache)) {
+                const urlSalva = cacheAudioRepo.get(chaveCache);
+                if (urlSalva) {
+                    const audio = new Audio(urlSalva);
+                    if (isFalaPrincipal) audioFalaEmExecucao = audio;
+                    audio.play().catch(() => {
+                        if (fallbackFn) fallbackFn();
+                    });
+                } else if (fallbackFn) {
+                    fallbackFn();
+                }
+                return;
+            }
+
+            tentarIndice(0);
+        }
+
+        function falarVozTTS(texto) {
+            if (!window.speechSynthesis || !audioEnabled) return;
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(texto);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.05;
+
+            const voz = vozPreferidaGoogle || atualizarVozPreferida();
+            if (voz) {
+                utterance.voice = voz;
+                utterance.lang = voz.lang;
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function obterPronunciaVogalTTS(vogal) {
+            const mapa = { "A": "á", "E": "é", "I": "i", "O": "ó", "U": "u" };
+            return mapa[vogal.toUpperCase()] || vogal;
+        }
+
+        function tocarPronunciaVogal(vogal) {
+            const v = vogal.toUpperCase();
+            const min = v.toLowerCase();
+            reproduzirAudioCandidatos(
+                `vogal_${v}`,
+                [`vogal_${min}.ogg`, `${min}.ogg`],
+                () => falarVozTTS(obterPronunciaVogalTTS(v)),
+                true
+            );
+        }
+
+        function tocarPronunciaItem(itemObj) {
+            if (faseAtual === 1) {
+                tocarPronunciaVogal(itemObj.texto);
+                return;
+            }
+            if (faseAtual === 2) {
+                reproduzirAudioCandidatos(
+                    `palavrinha_${itemObj.slug}`,
+                    itemObj.audios || [`palavra_${itemObj.slug}.ogg`],
+                    () => falarVozTTS(itemObj.fala),
+                    true
+                );
+                return;
+            }
+            reproduzirAudioCandidatos(
+                `palavra_${itemObj.slug}`,
+                itemObj.audios || [`${itemObj.slug}.ogg`, `palavra_${itemObj.slug}.ogg`],
+                () => falarVozTTS(itemObj.falaEnfase || itemObj.texto),
+                true
+            );
+        }
+
+        function tocarPronunciaFigurinha(figObj) {
+            reproduzirAudioCandidatos(
+                `fig_${figObj.slug}`,
+                figObj.audios || [`${figObj.slug}.ogg`, `palavra_${figObj.slug}.ogg`],
+                () => falarVozTTS(figObj.falaEnfase),
+                true
+            );
+        }
+
+        /* ===== SINTETIZADOR DE MOEDAS, ERRO (NÃO ESTOURA) E SALVA DE PALMAS ===== */
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function tocarSomMoedaSintetizado(combo = 1, isDourado = false) {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                const now = ctx.currentTime;
+                const pitchShift = isDourado ? 1.12 : Math.min(1 + (combo - 1) * 0.04, 1.32);
+
+                const moedasQtd = isDourado ? 3 : 1;
+                for (let m = 0; m < moedasQtd; m++) {
+                    const inicio = now + m * 0.09;
+
+                    const osc1 = ctx.createOscillator();
+                    const gain1 = ctx.createGain();
+                    osc1.type = "sine";
+                    osc1.frequency.setValueAtTime(987.77 * pitchShift, inicio);
+                    gain1.gain.setValueAtTime(0.22, inicio);
+                    gain1.gain.exponentialRampToValueAtTime(0.01, inicio + 0.075);
+                    osc1.connect(gain1);
+                    gain1.connect(ctx.destination);
+                    osc1.start(inicio);
+                    osc1.stop(inicio + 0.08);
+
+                    const osc2 = ctx.createOscillator();
+                    const gain2 = ctx.createGain();
+                    osc2.type = "triangle";
+                    osc2.frequency.setValueAtTime(1318.51 * pitchShift, inicio + 0.07);
+                    gain2.gain.setValueAtTime(0.24, inicio + 0.07);
+                    gain2.gain.exponentialRampToValueAtTime(0.001, inicio + 0.34);
+                    osc2.connect(gain2);
+                    gain2.connect(ctx.destination);
+                    osc2.start(inicio + 0.07);
+                    osc2.stop(inicio + 0.36);
+                }
+            } catch (e) {}
+        }
+
+        // Sinalização sonora de "NÃO É ESSA" (sem som de estouro de balão)
+        function tocarSomErroNao() {
+            if (!audioEnabled) return;
+            reproduzirAudioCandidatos("sfx_erro", ["erro.ogg"], () => {
+                try {
+                    const ctx = getAudioCtx();
+                    const now = ctx.currentTime;
+
+                    // Dois tons curtos descendentes ("bóp-bóp" de aviso suave)
+                    const notas = [
+                        { freq: 310, inicio: 0.0,  dur: 0.14 },
+                        { freq: 215, inicio: 0.15, dur: 0.22 }
+                    ];
+
+                    notas.forEach(n => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(n.freq, now + n.inicio);
+                        osc.frequency.linearRampToValueAtTime(n.freq * 0.85, now + n.inicio + n.dur);
+                        gain.gain.setValueAtTime(0.22, now + n.inicio);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + n.inicio + n.dur);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + n.inicio);
+                        osc.stop(now + n.inicio + n.dur + 0.02);
+                    });
+                } catch (e) {}
+            }, false);
+        }
+
+        function tocarSomEstouro(acerto, combo = 1, isDourado = false) {
+            if (!audioEnabled) return;
+            if (!acerto) {
+                tocarSomErroNao();
+                return;
+            }
+            try {
+                const ctx = getAudioCtx();
+                const now = ctx.currentTime;
+
+                // Pop do balão (apenas quando acerta e estoura)
+                const bufferSize = ctx.sampleRate * 0.07;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.014));
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 950;
+
+                const gainNoise = ctx.createGain();
+                gainNoise.gain.setValueAtTime(0.35, now);
+                gainNoise.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+
+                noise.connect(filter);
+                filter.connect(gainNoise);
+                gainNoise.connect(ctx.destination);
+                noise.start(now);
+
+                tocarSomMoedaSintetizado(combo, isDourado);
+                if (isDourado) {
+                    reproduzirAudioCandidatos("sfx_magico", ["som_magico.mp3", "acerto.ogg"], null, false);
+                } else {
+                    reproduzirAudioCandidatos("sfx_acerto", ["acerto.ogg"], null, false);
+                }
+            } catch (e) {}
+        }
+
+        function tocarTickTempo() {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } catch (e) {}
+        }
+
+        function tocarSalvaDePalmasVitoriosas() {
+            if (!audioEnabled) return;
+            reproduzirAudioCandidatos("sfx_aplausos", ["aplausos.ogg"], null, false);
+            reproduzirAudioCandidatos("sfx_comemorando", ["criancas-comemorando.mp3", "fim_jogo.ogg"], null, false);
+        }
+
+        function falarInstrucaoAtual() {
+            const nivelObj = obterNivelObj();
+            if (faseAtual === 1) {
+                const vogal = VOGAIS[indiceAlvo];
+                falarVozTTS(`Nível ${nivelObj.nome}! Estoure a letra`);
+                setTimeout(() => {
+                    if (jogoAtivo) tocarPronunciaVogal(vogal);
+                }, 1350);
+            } else if (faseAtual === 2) {
+                const obj = PALAVRINHAS[indiceAlvo];
+                falarVozTTS(`Nível ${nivelObj.nome}! Estoure a palavrinha`);
+                setTimeout(() => {
+                    if (jogoAtivo) tocarPronunciaItem(obj);
+                }, 1550);
+            } else {
+                const vogal = VOGAIS[indiceAlvo];
+                falarVozTTS(`Nível ${nivelObj.nome}! Estoure palavras que começam com`);
+                setTimeout(() => {
+                    if (jogoAtivo) tocarPronunciaVogal(vogal);
+                }, 1850);
+            }
+        }
+
+        function falarDicaBoquinha() {
+            const vogalRef = obterVogalReferenciaAtual();
+            const dica = DICAS_BOQUINHA[vogalRef];
+            if (dica) {
+                falarVozTTS(dica.fala);
+                setTimeout(() => tocarPronunciaVogal(vogalRef), 1900);
+            }
+        }
+
+        /* ===== ESTADO DO JOGO ===== */
+        let nomeJogador = "Explorador(a)";
+        let audioEnabled = true;
+        let jogoAtivo = false;
+        let jogoPausado = false;
+
+        let nivelAtual = 1;
+        let faseAtual = 1;
+        let indiceAlvo = 0;
+
+        let tempoConfigurado = 30;
+        let tempoRestante = 30;
+        let moedasRodada = 0;
+        let moedasTotais = 0;
+        let acertosRodada = 0;
+        let errosRodada = 0;
+        let comboAtual = 0;
+        let maiorComboRodada = 0;
+        let balaoDouradoJaGeradoNaRodada = false;
+        let ultimaFigurinhaConquistada = null;
+
+        let figurinhasDesbloqueadas = new Set();
+        let filtroAlbumAtual = "TODOS";
+        let filaPalavrasRodada = [];
+        let intervaloGerador = null;
+        let intervaloTimer = null;
+        let timerAplausos = null;
+        let laneAtual = 0;
+
+        const ceuBaloes = document.getElementById("ceuBaloes");
+        const elLetraAlvo = document.getElementById("letraAlvo");
+        const elTextoComando = document.getElementById("textoComando");
+        const modalInicio = document.getElementById("modal-inicio");
+        const modalAplausos = document.getElementById("modal-aplausos");
+        const modalRodada = document.getElementById("modal-rodada");
+        const modalSeletor = document.getElementById("modal-seletor");
+        const modalAlbum = document.getElementById("modal-album");
+
+        /* ===== GERENCIAMENTO DE PERFIS DE JOGADORES NO MESMO APARELHO ===== */
+        function normalizarChaveJogador(nome) {
+            return nome.trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function carregarTodosPerfis() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_PERFIS_KEY) || "{}");
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function obterPerfilJogador(nome) {
+            const chave = normalizarChaveJogador(nome);
+            if (!chave) return null;
+            const perfis = carregarTodosPerfis();
+            return perfis[chave] || null;
+        }
+
+        function salvarProgressoJogador(nome, nivelSalvar, faseSalvar, indiceSalvar) {
+            const chave = normalizarChaveJogador(nome);
+            if (!chave) return;
+            const perfis = carregarTodosPerfis();
+            perfis[chave] = {
+                nomeExibicao: nome.trim(),
+                nivelAtual: nivelSalvar,
+                faseAtual: faseSalvar,
+                indiceAlvo: indiceSalvar,
+                moedasTotais: moedasTotais,
+                figurinhas: Array.from(figurinhasDesbloqueadas),
+                atualizadoEm: Date.now()
+            };
+            try {
+                localStorage.setItem(STORAGE_PERFIS_KEY, JSON.stringify(perfis));
+            } catch (e) {}
+        }
+
+        function calcularProximoEstado(niv, fas, idx) {
+            let proxNiv = niv;
+            let proxFas = fas;
+            let proxIdx = idx + 1;
+
+            if (proxFas === 1 && proxIdx >= VOGAIS.length) {
+                proxFas = 2;
+                proxIdx = 0;
+            } else if (proxFas === 2 && proxIdx >= PALAVRINHAS.length) {
+                proxFas = 3;
+                proxIdx = 0;
+            } else if (proxFas === 3 && proxIdx >= VOGAIS.length) {
+                if (proxNiv < NIVEIS_DIFICULDADE.length) {
+                    proxNiv++;
+                } else {
+                    proxNiv = 1;
+                }
+                proxFas = 1;
+                proxIdx = 0;
+            }
+
+            return { nivel: proxNiv, fase: proxFas, indice: proxIdx };
+        }
+
+        function descreverEtapa(niv, fas, idx) {
+            const nivelObj = NIVEIS_DIFICULDADE.find(n => n.id === niv) || NIVEIS_DIFICULDADE[0];
+            const modoRef = nivelObj.modo === "mista" ? "maiusc-forma" : nivelObj.modo;
+            if (fas === 1) {
+                const letra = formatarTextoGrafia(VOGAIS[idx] || "A", modoRef);
+                return `${nivelObj.icone} ${nivelObj.nome} • Vogais • Letra "${letra}"`;
+            }
+            if (fas === 2) {
+                const pal = formatarTextoGrafia((PALAVRINHAS[idx] || PALAVRINHAS[0]).texto, modoRef);
+                return `${nivelObj.icone} ${nivelObj.nome} • Palavrinhas • "${pal}"`;
+            }
+            const letraIni = formatarTextoGrafia(VOGAIS[idx] || "A", modoRef);
+            return `${nivelObj.icone} ${nivelObj.nome} • Iniciais • Letra "${letraIni}"`;
+        }
+
+        function atualizarPreviewJogadorTelaInicial() {
+            const input = document.getElementById("inputNomeJogador");
+            const preview = document.getElementById("statusJogadorPreview");
+            const btnComecar = document.getElementById("btnComecarPartida");
+            const digitado = input.value.trim();
+
+            if (!digitado) {
+                preview.className = "status-jogador-preview";
+                preview.innerText = "✨ Digite seu nome para iniciar na Fase Muito Fácil (Letra A)!";
+                btnComecar.innerText = "▶️ Começar Partida!";
+                return;
+            }
+
+            const perfil = obterPerfilJogador(digitado);
+            if (perfil) {
+                const resumo = descreverEtapa(perfil.nivelAtual, perfil.faseAtual, perfil.indiceAlvo);
+                preview.className = "status-jogador-preview retornando";
+                preview.innerHTML = `👋 Olá de novo, <strong>${perfil.nomeExibicao}</strong>!<br>Continuar de: <strong>${resumo}</strong> • 🪙 ${perfil.moedasTotais || 0} moedas`;
+                btnComecar.innerText = `▶️ Continuar (${perfil.nomeExibicao})`;
+            } else {
+                preview.className = "status-jogador-preview";
+                preview.innerHTML = `🆕 Novo(a) jogador(a): <strong>${digitado}</strong><br>Iniciará em: 🟢 Muito Fácil • Vogais • Letra "A"`;
+                btnComecar.innerText = "▶️ Começar Partida!";
+            }
+        }
+
+        function renderizarChipsJogadoresSalvos() {
+            const container = document.getElementById("jogadoresSalvosLista");
+            container.innerHTML = "";
+            const perfis = Object.values(carregarTodosPerfis())
+                .sort((a, b) => (b.atualizadoEm || 0) - (a.atualizadoEm || 0))
+                .slice(0, 6);
+
+            perfis.forEach(p => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "chip-jogador-salvo";
+                const letraAlvoResumo = p.faseAtual === 2
+                    ? (PALAVRINHAS[p.indiceAlvo]?.texto || "ai")
+                    : (VOGAIS[p.indiceAlvo] || "A");
+                chip.innerText = `🧑‍🎓 ${p.nomeExibicao} (${letraAlvoResumo})`;
+                chip.title = `Selecionar ${p.nomeExibicao}`;
+                chip.onclick = () => {
+                    document.getElementById("inputNomeJogador").value = p.nomeExibicao;
+                    atualizarPreviewJogadorTelaInicial();
+                };
+                container.appendChild(chip);
+            });
+        }
+
+        document.getElementById("inputNomeJogador").addEventListener("input", atualizarPreviewJogadorTelaInicial);
+        document.getElementById("inputNomeJogador").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") comecarJogo();
+        });
+
+        /* ===== ÁLBUM DE FIGURINHAS ESTILO COPA (FRENTE E VERSO) ===== */
+        function atualizarContadorAlbum() {
+            document.getElementById("contadorAlbumTop").innerText = figurinhasDesbloqueadas.size;
+            const elFiltroTodos = document.getElementById("qtdFiltroTodos");
+            if (elFiltroTodos) elFiltroTodos.innerText = figurinhasDesbloqueadas.size;
+        }
+
+        function desbloquearProximaFigurinha(vogalPreferencial) {
+            const candidatasPreferenciais = TODAS_FIGURINHAS.filter(
+                f => f.vogal === vogalPreferencial && !figurinhasDesbloqueadas.has(f.palavra)
+            );
+            const candidatasGerais = TODAS_FIGURINHAS.filter(
+                f => !figurinhasDesbloqueadas.has(f.palavra)
+            );
+            const pool = candidatasPreferenciais.length > 0 ? candidatasPreferenciais : candidatasGerais;
+            if (pool.length === 0) return null;
+
+            const capaPreferencial = pool.find(f => f.destaqueCapa);
+            const escolhida = capaPreferencial || pool[Math.floor(Math.random() * pool.length)];
+
+            figurinhasDesbloqueadas.add(escolhida.palavra);
+            atualizarContadorAlbum();
+            return escolhida;
+        }
+
+        function carregarImagemComFallback(imgEl, listaCandidatos, fallbackContainer) {
+            let idx = 0;
+            const tentar = () => {
+                if (idx >= listaCandidatos.length) {
+                    imgEl.style.display = "none";
+                    if (fallbackContainer) fallbackContainer.style.display = "block";
+                    return;
+                }
+                imgEl.src = listaCandidatos[idx++];
+            };
+            imgEl.onerror = tentar;
+            tentar();
+        }
+
+        function filtrarAlbum(filtro) {
+            filtroAlbumAtual = filtro;
+            document.querySelectorAll(".album-filtro-btn").forEach(btn => {
+                btn.classList.toggle("ativo", btn.dataset.filtro === filtro);
+            });
+            renderizarGradeAlbum(null);
+        }
+
+        function abrirAlbum(palavraDestaque = null) {
+            jogoPausado = true;
+            document.getElementById("albumNomeJogador").innerText = nomeJogador;
+            atualizarContadorAlbum();
+
+            if (palavraDestaque) {
+                filtroAlbumAtual = "TODOS";
+                document.querySelectorAll(".album-filtro-btn").forEach(btn => {
+                    btn.classList.toggle("ativo", btn.dataset.filtro === "TODOS");
+                });
+            }
+
+            renderizarGradeAlbum(palavraDestaque);
+            modalAlbum.style.display = "flex";
+        }
+
+        function abrirAlbumDaNovaFigurinha() {
+            const destaque = ultimaFigurinhaConquistada ? ultimaFigurinhaConquistada.palavra : null;
+            abrirAlbum(destaque);
+        }
+
+        function renderizarGradeAlbum(palavraDestaque) {
+            const grid = document.getElementById("albumGrid");
+            grid.innerHTML = "";
+
+            const listaFiltrada = filtroAlbumAtual === "TODOS"
+                ? TODAS_FIGURINHAS
+                : TODAS_FIGURINHAS.filter(f => f.vogal === filtroAlbumAtual);
+
+            listaFiltrada.forEach(item => {
+                const desbloqueada = figurinhasDesbloqueadas.has(item.palavra);
+                const wrapper = document.createElement("div");
+                const isDestaque = palavraDestaque && item.palavra === palavraDestaque;
+
+                wrapper.className = "copa-card-wrapper" +
+                    (desbloqueada ? "" : " bloqueada") +
+                    (isDestaque ? " recem-conquistada" : "");
+
+                if (desbloqueada) {
+                    const bastao = formatarTextoGrafia(item.palavra, "maiusc-forma");
+                    const imprensa = formatarTextoGrafia(item.palavra, "minusc-forma");
+                    const cursivaMai = formatarTextoGrafia(item.palavra, "maiusc-cursiva");
+                    const cursivaMin = formatarTextoGrafia(item.palavra, "minusc-cursiva");
+
+                    const primeiraLetra = bastao.charAt(0);
+                    const restante = bastao.slice(1);
+                    const estrelasRaridade = item.destaqueCapa ? "👑⭐⭐⭐" : "⭐⭐";
+
+                    wrapper.innerHTML = `
+                        <div class="copa-card-inner">
+                            <!-- FRENTE DA FIGURINHA ESTILO COPA -->
+                            <div class="copa-card-face copa-card-front">
+                                <div class="copa-front-topo">
+                                    <span class="copa-numero">Nº ${item.numero}</span>
+                                    <span class="copa-estrelas">${estrelasRaridade}</span>
+                                    <span class="copa-vogal-emblema">${item.vogalBadge}</span>
+                                </div>
+                                <div class="copa-moldura-imagem">
+                                    <img alt="${bastao}">
+                                    <span class="copa-emoji-fallback" style="display: none;">${item.icone}</span>
+                                </div>
+                                <div class="copa-front-rodape">
+                                    <div class="copa-nome-carta"><span class="letra-destaque">${primeiraLetra}</span>${restante}</div>
+                                    <div class="copa-dica-virar">🔄 Toque para ver o verso</div>
+                                </div>
+                            </div>
+
+                            <!-- VERSO OFICIAL DA FIGURINHA -->
+                            <div class="copa-card-face copa-card-back">
+                                <div class="copa-back-selo">🏆 ÁLBUM PARQUE DAS VOGAIS • Nº ${item.numero}</div>
+                                <div class="copa-back-grafias">
+                                    <div class="copa-back-grafias-titulo">4 Formas de Escrita:</div>
+                                    <div class="grafia-linha-bastao">${bastao}</div>
+                                    <div class="grafia-linha-imprensa">${imprensa}</div>
+                                    <div class="grafia-linha-cursiva">${cursivaMai} • ${cursivaMin}</div>
+                                </div>
+                                <div class="copa-back-dica">${item.curiosidade}</div>
+                                <button type="button" class="btn-ouvir-verso">🔊 Ouvir Som</button>
+                            </div>
+                        </div>
+                    `;
+
+                    const imgEl = wrapper.querySelector("img");
+                    const fallbackEl = wrapper.querySelector(".copa-emoji-fallback");
+                    carregarImagemComFallback(imgEl, item.imgs, fallbackEl);
+
+                    wrapper.onclick = () => {
+                        wrapper.classList.toggle("virada");
+                        tocarPronunciaFigurinha(item);
+                    };
+
+                    const btnOuvir = wrapper.querySelector(".btn-ouvir-verso");
+                    btnOuvir.onclick = (e) => {
+                        e.stopPropagation();
+                        tocarPronunciaFigurinha(item);
+                    };
+
+                    if (isDestaque) {
+                        setTimeout(() => {
+                            wrapper.scrollIntoView({ behavior: "smooth", block: "center" });
+                            tocarPronunciaFigurinha(item);
+                        }, 250);
+                    }
+                } else {
+                    wrapper.innerHTML = `
+                        <div class="copa-card-inner">
+                            <div class="copa-card-face copa-card-locked">
+                                <span class="locked-numero">FIGURINHA Nº ${item.numero}</span>
+                                <div style="font-size: 44px; opacity: 0.45;">🔒</div>
+                                <div style="font-size: 13.5px; font-weight: 800; color: #fff59d;">
+                                    ${item.vogal === "PALAVRINHAS" ? `Palavrinha "${item.vogalBadge}"` : `Vogal ${item.vogal}`}
+                                </div>
+                                <div style="font-size: 11px;">Vença etapas para colar aqui!</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                grid.appendChild(wrapper);
+            });
+        }
+
+        function fecharAlbum() {
+            modalAlbum.style.display = "none";
+            if (modalRodada.style.display !== "flex") {
+                jogoPausado = false;
+            }
+        }
+
+        /* ===== PERSISTÊNCIA DE RECORDES E RANKING ===== */
+        function obterChaveRecorde() {
+            const alvo = obterAlvoTextoPrincipal();
+            return `parque_vogais_moedas_n${nivelAtual}_f${faseAtual}_${alvo}_${tempoConfigurado}s`;
+        }
+
+        function salvarRecordeSeMaior(moedas) {
+            try {
+                const atual = Number(localStorage.getItem(obterChaveRecorde()) || 0);
+                if (moedas > atual && moedas > 0) {
+                    localStorage.setItem(obterChaveRecorde(), String(moedas));
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function registrarNoRanking(nome, cofreTotal, nomeNivel) {
+            if (cofreTotal <= 0) return obterRanking();
+            let ranking = obterRanking();
+            const existenteIdx = ranking.findIndex(r => r.nome.toLowerCase() === nome.toLowerCase());
+            if (existenteIdx >= 0) {
+                if (cofreTotal >= ranking[existenteIdx].moedas) {
+                    ranking[existenteIdx] = { nome, moedas: cofreTotal, nivel: nomeNivel };
+                }
+            } else {
+                ranking.push({ nome, moedas: cofreTotal, nivel: nomeNivel });
+            }
+            ranking.sort((a, b) => b.moedas - a.moedas);
+            ranking = ranking.slice(0, 5);
+            try {
+                localStorage.setItem("parque_vogais_ranking_moedas_top5", JSON.stringify(ranking));
+            } catch (e) {}
+            return ranking;
+        }
+
+        function obterRanking() {
+            try {
+                return JSON.parse(localStorage.getItem("parque_vogais_ranking_moedas_top5") || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        /* ===== CONFIGURAÇÃO DO TEMPO E NÍVEL ===== */
+        function definirTempoRodada(segundos) {
+            tempoConfigurado = segundos;
+            document.querySelectorAll('.tempo-btn').forEach(btn => {
+                btn.classList.toggle('ativo', Number(btn.dataset.tempo) === segundos);
+            });
+        }
+
+        function obterNivelObj() {
+            return NIVEIS_DIFICULDADE.find(n => n.id === nivelAtual) || NIVEIS_DIFICULDADE[0];
+        }
+
+        function obterModoGrafiaAtual() {
+            const nivelObj = obterNivelObj();
+            if (nivelObj.modo === "mista") {
+                return MODOS_GRAFIA_LISTA[Math.floor(Math.random() * MODOS_GRAFIA_LISTA.length)];
+            }
+            return nivelObj.modo;
+        }
+
+        /* ===== FORMATAÇÃO DAS 4 GRAFIAS ===== */
+        function formatarTextoGrafia(texto, modo) {
+            if (modo === 'maiusc-forma') return texto.toUpperCase();
+            if (modo === 'minusc-forma') return texto.toLowerCase();
+            if (modo === 'minusc-cursiva') return texto.toLowerCase();
+            if (modo === 'maiusc-cursiva') {
+                return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
+            }
+            return texto;
+        }
+
+        function gerarHTMLCartao(itemObj, isFase3, modoEspecifico, isDourado) {
+            const formatado = formatarTextoGrafia(itemObj.texto, modoEspecifico);
+            const estrelaPrefix = isDourado ? "🌟 " : "";
+            if (!isFase3) return estrelaPrefix + formatado;
+            const primeiraLetra = formatado.charAt(0);
+            const restante = formatado.slice(1);
+            return `
+                <span class="icone-palavra">
+                    ${isDourado ? "🎁" : `<img class="img-balao-mini" alt="${formatado}"><span class="emoji-balao-fb" style="display:none;">${itemObj.icone}</span>`}
+                </span>
+                <span><span class="vogal-inicial-destaque">${primeiraLetra}</span>${restante}</span>
+            `;
+        }
+
+        /* ===== CONTROLE DE INÍCIO, SAÍDA E NAVEGAÇÃO ===== */
+        function comecarJogo() {
+            const inputNome = document.getElementById("inputNomeJogador").value.trim();
+            nomeJogador = inputNome || "Explorador(a)";
+
+            const perfilExistente = inputNome ? obterPerfilJogador(inputNome) : null;
+            if (perfilExistente) {
+                nomeJogador = perfilExistente.nomeExibicao;
+                nivelAtual = perfilExistente.nivelAtual || 1;
+                faseAtual = perfilExistente.faseAtual || 1;
+                indiceAlvo = perfilExistente.indiceAlvo || 0;
+                moedasTotais = perfilExistente.moedasTotais || 0;
+                figurinhasDesbloqueadas = new Set(perfilExistente.figurinhas || []);
+            } else {
+                nivelAtual = 1;
+                faseAtual = 1;
+                indiceAlvo = 0;
+                moedasTotais = 0;
+                figurinhasDesbloqueadas = new Set();
+                if (inputNome) {
+                    salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+                }
+            }
+
+            atualizarContadorAlbum();
+            document.getElementById("hudNomeJogador").innerText = nomeJogador;
+            modalInicio.style.display = "none";
+            getAudioCtx();
+            reproduzirAudioCandidatos("sfx_inicio", ["inicio.ogg"], null, false);
+            iniciarRodada();
+        }
+
+        function sairParaTelaInicial() {
+            jogoAtivo = false;
+            jogoPausado = false;
+            clearInterval(intervaloGerador);
+            clearInterval(intervaloTimer);
+            clearTimeout(timerAplausos);
+            pararFalaAtual();
+
+            ceuBaloes.innerHTML = "";
+            modalAplausos.style.display = "none";
+            modalRodada.style.display = "none";
+            modalSeletor.style.display = "none";
+            modalAlbum.style.display = "none";
+
+            document.getElementById("inputNomeJogador").value = "";
+            atualizarPreviewJogadorTelaInicial();
+            renderizarChipsJogadoresSalvos();
+            modalInicio.style.display = "flex";
+        }
+
+        function voltarParaPaginaVogais(e) {
+            if (e) e.preventDefault();
+            if (typeof confetti !== 'undefined') {
+                confetti({ particleCount: 70, spread: 70, origin: { y: 0.3 } });
+            }
+            if (document.fullscreenElement) {
+                const separador = URL_VOLTAR_VOGAIS.includes('?') ? '&' : '?';
+                sessionStorage.setItem('parent_fullscreen_request', 'true');
+                window.location.href = URL_VOLTAR_VOGAIS + separador + 'fullscreen=force';
+            } else {
+                window.location.href = URL_VOLTAR_VOGAIS;
+            }
+        }
+        document.getElementById('btnVoltarVogaisInicio').addEventListener('click', voltarParaPaginaVogais);
+        document.getElementById('btnVoltarDourado').addEventListener('click', voltarParaPaginaVogais);
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen().catch(() => {});
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById("btn-audio").innerText = audioEnabled ? "🔊" : "🔇";
+            if (!audioEnabled) {
+                pararFalaAtual();
+            } else {
+                reproduzirAudioCandidatos("sfx_sons_ativados", ["sons_ativados.ogg"], null, false);
+                if (jogoAtivo) setTimeout(() => falarInstrucaoAtual(), 900);
+            }
+        }
+
+        function irParaNivel(numNivel) {
+            nivelAtual = numNivel;
+            faseAtual = 1;
+            indiceAlvo = 0;
+            salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+            iniciarRodada();
+        }
+
+        function irParaFase(numFase) {
+            faseAtual = numFase;
+            indiceAlvo = 0;
+            salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+            iniciarRodada();
+        }
+
+        /* ===== LÓGICA DAS RODADAS CRONOMETRADAS ===== */
+        function obterAlvoTextoPrincipal() {
+            if (faseAtual === 1) return VOGAIS[indiceAlvo];
+            if (faseAtual === 2) return PALAVRINHAS[indiceAlvo].texto;
+            return VOGAIS[indiceAlvo];
+        }
+
+        function obterVogalReferenciaAtual() {
+            if (faseAtual === 1) return VOGAIS[indiceAlvo];
+            if (faseAtual === 2) return PALAVRINHAS[indiceAlvo].vogalRef;
+            return VOGAIS[indiceAlvo];
+        }
+
+        function obterNomeDesafioAtual() {
+            const nivelObj = obterNivelObj();
+            const modoRef = nivelObj.modo === "mista" ? "maiusc-forma" : nivelObj.modo;
+            const textoFormatado = formatarTextoGrafia(obterAlvoTextoPrincipal(), modoRef);
+            const etapaNome = faseAtual === 1
+                ? `Letra "${textoFormatado}"`
+                : faseAtual === 2
+                    ? `Palavrinha "${textoFormatado}"`
+                    : `Palavras com "${textoFormatado}"`;
+            return `${nivelObj.icone} ${nivelObj.nome} • ${etapaNome}`;
+        }
+
+        function atualizarExibicaoAlvo() {
+            const raw = obterAlvoTextoPrincipal();
+            const nivelObj = obterNivelObj();
+            const modoExibicaoAlvo = nivelObj.modo === "mista" ? "maiusc-forma" : nivelObj.modo;
+
+            if (faseAtual === 1) {
+                elTextoComando.innerText = nivelObj.modo === "mista"
+                    ? "👑 Mistura! Estoure a letra"
+                    : "🎈 Estoure a letra";
+            } else if (faseAtual === 2) {
+                elTextoComando.innerText = "💬 Estoure a palavrinha";
+            } else {
+                elTextoComando.innerText = "📖 Palavras com";
+            }
+
+            elLetraAlvo.innerText = nivelObj.modo === "mista"
+                ? `${raw.toUpperCase()} • ${raw.toLowerCase()}`
+                : formatarTextoGrafia(raw, modoExibicaoAlvo);
+            elLetraAlvo.className = 'modo-' + modoExibicaoAlvo;
+
+            const vogalRef = obterVogalReferenciaAtual();
+            const dica = DICAS_BOQUINHA[vogalRef];
+            document.getElementById("boquinhaIcone").innerText = dica.icone;
+            document.getElementById("boquinhaTexto").innerText = dica.texto;
+
+            document.querySelectorAll('.nivel-tab').forEach(tab => {
+                tab.classList.toggle('ativa', Number(tab.dataset.nivel) === nivelAtual);
+            });
+            document.querySelectorAll('.fase-tab').forEach(tab => {
+                tab.classList.toggle('ativa', Number(tab.dataset.fase) === faseAtual);
+            });
+        }
+
+        function atualizarHUDTimer() {
+            const timerPill = document.getElementById("timerPill");
+            const timerTexto = document.getElementById("timerTexto");
+            const timerBarra = document.getElementById("timerBarra");
+
+            timerTexto.innerText = `${tempoRestante}s`;
+            const percentual = Math.min(100, Math.max(0, (tempoRestante / tempoConfigurado) * 100));
+            timerBarra.style.width = `${percentual}%`;
+
+            timerPill.classList.remove("aviso-tempo", "tempo-critico");
+            if (tempoRestante <= 5) {
+                timerPill.classList.add("tempo-critico");
+            } else if (tempoRestante <= 10) {
+                timerPill.classList.add("aviso-tempo");
+            }
+        }
+
+        function atualizarHUDPlacar(animarMoedas = false) {
+            const moedasPill = document.getElementById("moedasPill");
+            const comboBadge = document.getElementById("comboBadge");
+
+            document.getElementById("moedasRodadaTexto").innerText = `${moedasRodada} ${moedasRodada === 1 ? 'moeda' : 'moedas'}`;
+            document.getElementById("moedasTotaisTexto").innerText = `${moedasTotais} 🪙`;
+
+            if (comboAtual >= 2) {
+                comboBadge.innerText = `🔥 ${comboAtual}x`;
+                comboBadge.classList.add("visivel");
+            } else {
+                comboBadge.classList.remove("visivel");
+            }
+
+            if (animarMoedas) {
+                moedasPill.classList.remove("bump");
+                void moedasPill.offsetWidth;
+                moedasPill.classList.add("bump");
+                setTimeout(() => moedasPill.classList.remove("bump"), 220);
+            }
+        }
+
+        function prepararFilaPalavrasFase3(vogalAlvo) {
+            const lista = [...CONJUNTO_PALAVRAS_VOGAIS[vogalAlvo]];
+            lista.sort(() => Math.random() - 0.5);
+            const principalIdx = lista.findIndex(item => item.destaqueCapa);
+            if (principalIdx >= 0) {
+                const [principal] = lista.splice(principalIdx, 1);
+                lista.push(principal);
+            }
+            filaPalavrasRodada = lista;
+        }
+
+        function obterProximaPalavraAlvoFase3(vogalAlvo) {
+            if (filaPalavrasRodada.length === 0) {
+                prepararFilaPalavrasFase3(vogalAlvo);
+            }
+            return filaPalavrasRodada.pop();
+        }
+
+        function iniciarRodada() {
+            clearInterval(intervaloGerador);
+            clearInterval(intervaloTimer);
+            clearTimeout(timerAplausos);
+
+            modalAplausos.style.display = "none";
+            modalRodada.style.display = "none";
+            ceuBaloes.innerHTML = "";
+
+            moedasRodada = 0;
+            acertosRodada = 0;
+            errosRodada = 0;
+            comboAtual = 0;
+            maiorComboRodada = 0;
+            balaoDouradoJaGeradoNaRodada = false;
+            tempoRestante = tempoConfigurado;
+            jogoAtivo = true;
+            jogoPausado = false;
+
+            if (faseAtual === 3) {
+                prepararFilaPalavrasFase3(VOGAIS[indiceAlvo]);
+            }
+
+            atualizarExibicaoAlvo();
+            atualizarHUDTimer();
+            atualizarHUDPlacar();
+
+            gerarOndaInicial();
+
+            intervaloGerador = setInterval(() => {
+                if (!jogoAtivo || jogoPausado) return;
+                const baloesAtivos = ceuBaloes.querySelectorAll('.balao-container:not(.estourando)').length;
+                const maxTela = window.innerWidth < 768 ? 6 : 9;
+                if (baloesAtivos < maxTela) {
+                    const alvosNaTela = Array.from(ceuBaloes.querySelectorAll('.balao-container:not(.estourando)'))
+                        .filter(b => b.dataset.isAlvo === "true").length;
+                    const forcarAlvo = alvosNaTela < 3 || Math.random() < 0.58;
+
+                    const gerarDourado = forcarAlvo && !balaoDouradoJaGeradoNaRodada && tempoRestante <= Math.floor(tempoConfigurado * 0.65);
+                    if (gerarDourado) balaoDouradoJaGeradoNaRodada = true;
+
+                    criarBalao(forcarAlvo, gerarDourado);
+                }
+            }, 850);
+
+            intervaloTimer = setInterval(() => {
+                if (!jogoAtivo || jogoPausado) return;
+                tempoRestante--;
+                atualizarHUDTimer();
+
+                if (tempoRestante > 0 && tempoRestante <= 5) {
+                    tocarTickTempo();
+                }
+
+                if (tempoRestante <= 0) {
+                    encerrarRodadaPorTempo();
+                }
+            }, 1000);
+
+            setTimeout(() => falarInstrucaoAtual(), 200);
+        }
+
+        function gerarOndaInicial() {
+            const qtdInicial = window.innerWidth < 768 ? 5 : 7;
+            const lista = [true, true, true, true, false, false, false].slice(0, qtdInicial);
+            lista.sort(() => Math.random() - 0.5);
+
+            lista.forEach((isAlvo, idx) => {
+                setTimeout(() => {
+                    if (jogoAtivo) criarBalao(isAlvo, false);
+                }, idx * 280);
+            });
+        }
+
+        function sortearItemBalao(isAlvo) {
+            if (faseAtual === 1) {
+                const vogalCerta = VOGAIS[indiceAlvo];
+                if (isAlvo) return { texto: vogalCerta, vogalInicial: vogalCerta };
+                const outras = VOGAIS.filter(v => v !== vogalCerta);
+                const sorteada = outras[Math.floor(Math.random() * outras.length)];
+                return { texto: sorteada, vogalInicial: sorteada };
+            }
+
+            if (faseAtual === 2) {
+                const alvoObj = PALAVRINHAS[indiceAlvo];
+                if (isAlvo) return { texto: alvoObj.texto, slug: alvoObj.slug, audios: alvoObj.audios, fala: alvoObj.fala };
+                const outras = PALAVRINHAS.filter(p => p.texto !== alvoObj.texto);
+                const sorteada = outras[Math.floor(Math.random() * outras.length)];
+                return { texto: sorteada.texto, slug: sorteada.slug, audios: sorteada.audios, fala: sorteada.fala };
+            }
+
+            const vogalCerta = VOGAIS[indiceAlvo];
+            if (isAlvo) {
+                const item = obterProximaPalavraAlvoFase3(vogalCerta);
+                return {
+                    texto: item.palavra,
+                    slug: item.slug,
+                    icone: item.icone,
+                    audios: item.audios,
+                    imgs: item.imgs,
+                    falaEnfase: item.falaEnfase,
+                    vogalInicial: vogalCerta
+                };
+            } else {
+                const outrasVogais = VOGAIS.filter(v => v !== vogalCerta);
+                const vogalErrada = outrasVogais[Math.floor(Math.random() * outrasVogais.length)];
+                const listaErrada = CONJUNTO_PALAVRAS_VOGAIS[vogalErrada];
+                const item = listaErrada[Math.floor(Math.random() * listaErrada.length)];
+                return {
+                    texto: item.palavra,
+                    slug: item.slug,
+                    icone: item.icone,
+                    audios: item.audios,
+                    imgs: item.imgs,
+                    falaEnfase: item.falaEnfase,
+                    vogalInicial: vogalErrada
+                };
+            }
+        }
+
+        function criarBalao(isAlvo, isDourado = false) {
+            const itemObj = sortearItemBalao(isAlvo);
+            const isFase3 = faseAtual === 3;
+            const modoDoBalao = obterModoGrafiaAtual();
+
+            const container = document.createElement("div");
+            container.className = "balao-container" + (isDourado ? " balao-dourado" : "");
+            container.dataset.isAlvo = isAlvo ? "true" : "false";
+
+            const numFaixas = window.innerWidth < 768 ? 4 : 6;
+            laneAtual = (laneAtual + 1 + Math.floor(Math.random() * 2)) % numFaixas;
+            const larguraFaixa = 82 / numFaixas;
+            const posLeft = 6 + (laneAtual * larguraFaixa) + (Math.random() * (larguraFaixa * 0.45));
+            container.style.left = Math.min(Math.max(posLeft, 5), 84) + "%";
+
+            const duracao = (Math.random() * 3.5) + 8.8;
+            container.style.animationDuration = duracao + "s";
+
+            const cor = CORES_BALAO[Math.floor(Math.random() * CORES_BALAO.length)];
+            const conteudoCartao = gerarHTMLCartao(itemObj, isFase3, modoDoBalao, isDourado);
+
+            container.innerHTML = `
+                <div class="balao-balanco">
+                    <div class="balao-corpo" style="background: ${cor};"></div>
+                    <div class="balao-no" style="background: ${cor};"></div>
+                    <div class="balao-barbante"></div>
+                    <div class="quadrado-letra ${isFase3 ? 'cartao-palavra' : ''} modo-${modoDoBalao}">
+                        ${conteudoCartao}
+                    </div>
+                </div>
+            `;
+
+            if (isFase3 && !isDourado && itemObj.imgs) {
+                const imgMini = container.querySelector(".img-balao-mini");
+                const emojiFb = container.querySelector(".emoji-balao-fb");
+                if (imgMini) carregarImagemComFallback(imgMini, itemObj.imgs, emojiFb);
+            }
+
+            const aoEstourar = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!jogoAtivo || jogoPausado || container.classList.contains("estourando")) return;
+
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+                if (isAlvo) {
+                    tratarAcerto(container, itemObj, clientX, clientY, isDourado);
+                } else {
+                    tratarErro(container, itemObj, clientX, clientY, modoDoBalao);
+                }
+            };
+
+            container.addEventListener("click", aoEstourar);
+            container.addEventListener("touchstart", aoEstourar, { passive: false });
+            container.addEventListener("animationend", () => container.remove());
+
+            ceuBaloes.appendChild(container);
+        }
+
+        function tratarAcerto(balaoEl, itemObj, x, y, isDourado) {
+            acertosRodada++;
+            comboAtual++;
+            if (comboAtual > maiorComboRodada) maiorComboRodada = comboAtual;
+
+            if ((faseAtual === 2 || faseAtual === 3) && itemObj.texto) {
+                if (!figurinhasDesbloqueadas.has(itemObj.texto)) {
+                    figurinhasDesbloqueadas.add(itemObj.texto);
+                    atualizarContadorAlbum();
+                }
+            }
+
+            let moedasGanhas = 10 + Math.min((comboAtual - 1) * 2, 10);
+            if (isDourado) {
+                moedasGanhas += 15;
+                tempoRestante = Math.min(tempoConfigurado + 15, tempoRestante + 5);
+                atualizarHUDTimer();
+                const novaFig = desbloquearProximaFigurinha(obterVogalReferenciaAtual());
+                if (novaFig) {
+                    mostrarFeedback(`🎁 Balão Dourado! +25 🪙, +5s e Figurinha "${novaFig.palavra}"!`, true);
+                } else {
+                    mostrarFeedback(`🎁 Balão Dourado! +${moedasGanhas} 🪙 e +5 segundos!`, true);
+                }
+            }
+
+            moedasRodada += moedasGanhas;
+            moedasTotais += moedasGanhas;
+
+            tocarSomEstouro(true, comboAtual, isDourado);
+            atualizarHUDPlacar(true);
+
+            const rect = balaoEl.getBoundingClientRect();
+            const posX = x || rect.left + 40;
+            const posY = y || rect.top + 40;
+
+            balaoEl.style.animation = "none";
+            balaoEl.style.transform = "none";
+            balaoEl.style.top = rect.top + "px";
+            balaoEl.style.left = rect.left + "px";
+            balaoEl.classList.add("estourando");
+            setTimeout(() => balaoEl.remove(), 520);
+
+            const textoPopup = isDourado
+                ? `+${moedasGanhas} 🪙 +5s`
+                : comboAtual >= 2 ? `+${moedasGanhas} 🪙🔥` : `+${moedasGanhas} 🪙`;
+            mostrarPontoFlutuante(posX, posY, textoPopup, isDourado ? "bonus" : "positivo");
+
+            if (typeof confetti !== 'undefined') {
+                confetti({
+                    particleCount: isDourado ? 45 : 18,
+                    spread: isDourado ? 75 : 50,
+                    origin: {
+                        x: posX / window.innerWidth,
+                        y: posY / window.innerHeight
+                    }
+                });
+            }
+
+            tocarPronunciaItem(itemObj);
+        }
+
+        function tratarErro(balaoEl, itemErradoObj, x, y, modoDoBalao) {
+            errosRodada++;
+            comboAtual = 0;
+            const penalidade = Math.min(5, moedasRodada);
+            moedasRodada = Math.max(0, moedasRodada - 5);
+            moedasTotais = Math.max(0, moedasTotais - penalidade);
+
+            // Apenas sinalização sonora de "não é essa" (sem estourar o balão)
+            tocarSomEstouro(false);
+            atualizarHUDPlacar(false);
+
+            const rect = balaoEl.getBoundingClientRect();
+            mostrarPontoFlutuante(x || rect.left + 40, y || rect.top + 40, "-5 🪙", "negativo");
+
+            // Aplica a balançada no elemento interno (.balao-balanco) para não interromper a subida do balão
+            const balancoEl = balaoEl.querySelector(".balao-balanco");
+            if (balancoEl) {
+                balancoEl.classList.remove("erro-anim");
+                void balancoEl.offsetWidth; // Reinicia a animação caso toque novamente
+                balancoEl.classList.add("erro-anim");
+                setTimeout(() => balancoEl.classList.remove("erro-anim"), 560);
+            }
+
+            const textoErrado = formatarTextoGrafia(itemErradoObj.texto, modoDoBalao);
+            const modoRef = obterNivelObj().modo === "mista" ? "maiusc-forma" : obterNivelObj().modo;
+            const alvoTexto = formatarTextoGrafia(obterAlvoTextoPrincipal(), modoRef);
+
+            if (faseAtual === 3) {
+                mostrarFeedback(`Ops! "${textoErrado}" começa com "${formatarTextoGrafia(itemErradoObj.vogalInicial, modoDoBalao)}" (-5 🪙)`, false);
+            } else {
+                mostrarFeedback(`Ops! Esse é "${textoErrado}". Procure "${alvoTexto}" (-5 🪙)`, false);
+            }
+        }
+
+        /* ===== ENCERRAMENTO DA RODADA: SALVA DE PALMAS -> SCORE ===== */
+        function encerrarRodadaPorTempo() {
+            jogoAtivo = false;
+            clearInterval(intervaloGerador);
+            clearInterval(intervaloTimer);
+
+            const nivelObj = obterNivelObj();
+            const bateuRecorde = salvarRecordeSeMaior(moedasRodada);
+            const rankingAtualizado = registrarNoRanking(nomeJogador, moedasTotais, nivelObj.nome);
+
+            ultimaFigurinhaConquistada = null;
+            if (moedasRodada >= 20) {
+                ultimaFigurinhaConquistada = desbloquearProximaFigurinha(obterVogalReferenciaAtual());
+            }
+
+            const proximoEstado = calcularProximoEstado(nivelAtual, faseAtual, indiceAlvo);
+            salvarProgressoJogador(nomeJogador, proximoEstado.nivel, proximoEstado.fase, proximoEstado.indice);
+
+            prepararModalScore(bateuRecorde, rankingAtualizado, ultimaFigurinhaConquistada, proximoEstado);
+
+            if (moedasRodada > 0 || acertosRodada > 0) {
+                document.getElementById("aplausosTitulo").innerText = `PARABÉNS, ${nomeJogador.toUpperCase()}!`;
+                document.getElementById("aplausosSubtitulo").innerText =
+                    `Salva de palmas! Você conquistou ${moedasRodada} moedas nesta etapa!`;
+                modalAplausos.style.display = "flex";
+
+                tocarSalvaDePalmasVitoriosas();
+                falarVozTTS(`Parabéns, ${nomeJogador}! Uma salva de palmas pela sua vitória!`);
+
+                if (typeof confetti !== 'undefined') {
+                    confetti({ particleCount: 140, spread: 95, origin: { y: 0.45 } });
+                }
+
+                timerAplausos = setTimeout(() => {
+                    modalAplausos.style.display = "none";
+                    modalRodada.style.display = "flex";
+                }, 2600);
+            } else {
+                modalRodada.style.display = "flex";
+                falarVozTTS(`Tempo esgotado, ${nomeJogador}! Vamos tentar novamente!`);
+            }
+        }
+
+        function pularParaScore() {
+            clearTimeout(timerAplausos);
+            modalAplausos.style.display = "none";
+            modalRodada.style.display = "flex";
+        }
+
+        function prepararModalScore(bateuRecorde, rankingAtualizado, novaFigurinhaConquistada, proximoEstado) {
+            const nivelObj = obterNivelObj();
+            const fatorTempo = tempoConfigurado / 30;
+            let estrelas = "⭐";
+            if (moedasRodada >= Math.round(110 * fatorTempo)) estrelas = "⭐⭐⭐";
+            else if (moedasRodada >= Math.round(55 * fatorTempo)) estrelas = "⭐⭐";
+
+            const totalTentativas = acertosRodada + errosRodada;
+            const precisao = totalTentativas > 0 ? Math.round((acertosRodada / totalTentativas) * 100) : 100;
+
+            const isFimNivelAtual = (faseAtual === 3 && indiceAlvo >= VOGAIS.length - 1);
+            const isFimJogoCompleto = (nivelAtual === 5 && isFimNivelAtual);
+
+            document.getElementById("rodada-icone").innerText = isFimJogoCompleto ? "👑🏆🎉" : isFimNivelAtual ? "🎖️🚀" : "🪙🎉";
+            document.getElementById("rodada-titulo").innerText = isFimJogoCompleto
+                ? "Você é Grande Mestre!"
+                : isFimNivelAtual
+                    ? `Nível ${nivelObj.nome} Concluído!`
+                    : "Etapa Concluída!";
+
+            document.getElementById("res-banner-jogador").innerText =
+                `🧑‍🎓 ${nomeJogador} • ${moedasRodada} 🪙 na etapa (Cofre: ${moedasTotais} 🪙)`;
+
+            document.getElementById("rodada-subtitulo").innerText = `Concluído: ${obterNomeDesafioAtual()} • ${tempoConfigurado}s`;
+            document.getElementById("res-proximo-passo-salvo").innerText =
+                `💾 Próxima etapa salva para ${nomeJogador}: ${descreverEtapa(proximoEstado.nivel, proximoEstado.fase, proximoEstado.indice)}`;
+
+            document.getElementById("rodada-estrelas").innerText = estrelas;
+            document.getElementById("rodada-novo-recorde").style.display = bateuRecorde ? "inline-block" : "none";
+
+            const btnFig = document.getElementById("rodada-figurinha-nova");
+            if (novaFigurinhaConquistada) {
+                btnFig.innerText = `📒 NOVA FIGURINHA Nº ${novaFigurinhaConquistada.numero}: ${novaFigurinhaConquistada.palavra.toUpperCase()}! Toque para abrir o Álbum ➔`;
+                btnFig.style.display = "inline-flex";
+            } else {
+                btnFig.style.display = "none";
+            }
+
+            document.getElementById("res-moedas").innerText = `${moedasRodada} 🪙`;
+            document.getElementById("res-total").innerText = `${moedasTotais} 🪙`;
+            document.getElementById("res-precisao").innerText = `${precisao}%`;
+            document.getElementById("res-combo").innerText = `${maiorComboRodada}x`;
+
+            const listaRanking = document.getElementById("listaRankingTop5");
+            listaRanking.innerHTML = "";
+            const medalhas = ["🥇", "🥈", "🥉", "4º", "5º"];
+            if (rankingAtualizado.length === 0) {
+                listaRanking.innerHTML = `<div class="ranking-linha">Junte moedas para entrar no pódio!</div>`;
+            } else {
+                rankingAtualizado.forEach((item, idx) => {
+                    const row = document.createElement("div");
+                    const isAtual = item.nome.toLowerCase() === nomeJogador.toLowerCase();
+                    row.className = "ranking-linha" + (isAtual ? " destaque-atual" : "");
+                    row.innerHTML = `
+                        <span>${medalhas[idx] || "•"} <strong>${item.nome}</strong> <small>(${item.nivel})</small></span>
+                        <span><strong>${item.moedas} 🪙</strong></span>
+                    `;
+                    listaRanking.appendChild(row);
+                });
+            }
+
+            const btnProximo = document.getElementById("btnProximoDesafio");
+            if (isFimJogoCompleto) {
+                btnProximo.innerText = "🔄 Reiniciar do Nível 1";
+            } else if (isFimNivelAtual) {
+                const proxNivel = NIVEIS_DIFICULDADE[nivelAtual];
+                btnProximo.innerText = `🚀 Ir para ${proxNivel.icone} ${proxNivel.nome}`;
+            } else {
+                btnProximo.innerText = "➡️ Próximo Desafio";
+            }
+        }
+
+        function repetirRodadaAtual() {
+            salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+            iniciarRodada();
+        }
+
+        function avancarProximoDesafio() {
+            const proximo = calcularProximoEstado(nivelAtual, faseAtual, indiceAlvo);
+            nivelAtual = proximo.nivel;
+            faseAtual = proximo.fase;
+            indiceAlvo = proximo.indice;
+            salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+            iniciarRodada();
+        }
+
+        /* ===== FEEDBACK VISUAL ===== */
+        function mostrarPontoFlutuante(x, y, texto, tipo) {
+            const el = document.createElement("div");
+            el.className = `ponto-flutuante ${tipo}`;
+            el.innerText = texto;
+            el.style.left = (x - 32) + "px";
+            el.style.top = (y - 24) + "px";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+        }
+
+        function mostrarFeedback(texto, isAcerto) {
+            document.querySelectorAll('.feedback-correto').forEach(el => el.remove());
+            const div = document.createElement("div");
+            div.className = "feedback-correto";
+            div.style.background = isAcerto ? "rgba(46, 125, 50, 0.95)" : "rgba(211, 47, 47, 0.95)";
+            div.innerText = texto;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 1100);
+        }
+
+        /* ===== MODAL SELETOR RÁPIDO ===== */
+        function abrirSeletor() {
+            jogoPausado = true;
+
+            const gridNiveis = document.getElementById("gridNiveis");
+            const gridVogais = document.getElementById("gridVogais");
+            const gridPalavras = document.getElementById("gridPalavras");
+            const gridIniciais = document.getElementById("gridIniciais");
+            gridNiveis.innerHTML = "";
+            gridVogais.innerHTML = "";
+            gridPalavras.innerHTML = "";
+            gridIniciais.innerHTML = "";
+
+            NIVEIS_DIFICULDADE.forEach(niv => {
+                const btn = document.createElement("button");
+                btn.className = "opcao-btn";
+                btn.style.fontSize = "15px";
+                btn.innerText = `${niv.icone} ${niv.rotuloCurto}`;
+                btn.onclick = () => {
+                    nivelAtual = niv.id;
+                    salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+                    modalSeletor.style.display = "none";
+                    iniciarRodada();
+                };
+                gridNiveis.appendChild(btn);
+            });
+
+            const modoRef = obterNivelObj().modo === "mista" ? "maiusc-forma" : obterNivelObj().modo;
+
+            VOGAIS.forEach((v, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "opcao-btn";
+                btn.innerText = formatarTextoGrafia(v, modoRef);
+                btn.onclick = () => {
+                    faseAtual = 1;
+                    indiceAlvo = idx;
+                    salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+                    modalSeletor.style.display = "none";
+                    iniciarRodada();
+                };
+                gridVogais.appendChild(btn);
+            });
+
+            PALAVRINHAS.forEach((p, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "opcao-btn";
+                btn.style.fontSize = "18px";
+                btn.innerText = formatarTextoGrafia(p.texto, modoRef);
+                btn.onclick = () => {
+                    faseAtual = 2;
+                    indiceAlvo = idx;
+                    salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+                    modalSeletor.style.display = "none";
+                    iniciarRodada();
+                };
+                gridPalavras.appendChild(btn);
+            });
+
+            VOGAIS.forEach((v, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "opcao-btn";
+                btn.style.fontSize = "18px";
+                const exemplo = CONJUNTO_PALAVRAS_VOGAIS[v][0];
+                btn.innerText = `${exemplo.icone} ${formatarTextoGrafia(v, modoRef)}`;
+                btn.onclick = () => {
+                    faseAtual = 3;
+                    indiceAlvo = idx;
+                    salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+                    modalSeletor.style.display = "none";
+                    iniciarRodada();
+                };
+                gridIniciais.appendChild(btn);
+            });
+
+            modalSeletor.style.display = "flex";
+        }
+
+        function fecharSeletor() {
+            modalSeletor.style.display = "none";
+            jogoPausado = false;
+        }
+
+        /* ===== CURSOR DE AGULHA NO DESKTOP ===== */
+        const cursorAgulha = document.getElementById("cursorAgulha");
+        let mouseX = -100, mouseY = -100, furando = false, framePendente = false;
+
+        function atualizarPosicaoAgulha() {
+            const offset = furando ? 12 : 6;
+            const escala = furando ? " scale(0.88)" : "";
+            cursorAgulha.style.transform = `translate3d(${mouseX - offset}px, ${mouseY - offset}px, 0)${escala}`;
+            framePendente = false;
+        }
+
+        document.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!framePendente) {
+                framePendente = true;
+                requestAnimationFrame(atualizarPosicaoAgulha);
+            }
+        }, { passive: true });
+
+        document.addEventListener("mousedown", () => {
+            furando = true;
+            atualizarPosicaoAgulha();
+        });
+
+        document.addEventListener("mouseup", () => {
+            furando = false;
+            atualizarPosicaoAgulha();
+        });
+
+        document.addEventListener("mouseleave", () => {
+            cursorAgulha.style.display = "none";
+        });
+
+        document.addEventListener("mouseenter", () => {
+            cursorAgulha.style.display = "block";
+        });
+
+        /* ===== REPETIR COMANDO AO CLICAR NA BARRA ===== */
+        document.getElementById("btnRepetirComando").addEventListener("click", () => {
+            elLetraAlvo.classList.add("pulsando");
+            setTimeout(() => elLetraAlvo.classList.remove("pulsando"), 300);
+            falarInstrucaoAtual();
+        });
+
+        window.onload = () => {
+            if (window.speechSynthesis) {
+                window.speechSynthesis.getVoices();
+                atualizarVozPreferida();
+            }
+            renderizarChipsJogadoresSalvos();
+            atualizarPreviewJogadorTelaInicial();
+        };
+    </script>
+</body>
+</html>
