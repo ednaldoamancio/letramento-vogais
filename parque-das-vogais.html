@@ -816,7 +816,7 @@
         }
 
         #modal-aplausos {
-            z-index: 2100;
+            z-index: 2200;
             background: radial-gradient(circle at center, rgba(46, 125, 50, 0.97) 0%, rgba(12, 45, 20, 0.98) 100%);
         }
 
@@ -2556,19 +2556,19 @@
                 falarVozTTS(`Nível ${nivelObj.nome}! Estoure a letra`);
                 timerSequenciaFala = setTimeout(() => {
                     if (jogoAtivo) tocarPronunciaVogal(vogal);
-                }, 2100);
+                }, 2200);
             } else if (faseAtual === 2) {
                 const obj = PALAVRINHAS[indiceAlvo];
                 falarVozTTS(`Nível ${nivelObj.nome}! Estoure a palavrinha`);
                 timerSequenciaFala = setTimeout(() => {
                     if (jogoAtivo) tocarPronunciaItem(obj);
-                }, 2100);
+                }, 2200);
             } else {
                 const vogal = VOGAIS[indiceAlvo];
                 falarVozTTS(`Nível ${nivelObj.nome}! Estoure palavras que começam com`);
                 timerSequenciaFala = setTimeout(() => {
                     if (jogoAtivo) tocarPronunciaVogal(vogal);
-                }, 2100);
+                }, 2200);
             }
         }
 
