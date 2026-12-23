@@ -8,10 +8,33 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Playwrite+BR:wght@200;400&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const CAPA_ALBUM_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 156">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#2e7d32"/><stop offset="100%" stop-color="#0d3b13"/></linearGradient></defs>' +
+            '<rect x="4" y="4" width="112" height="148" rx="14" fill="url(#g)" stroke="#ffd700" stroke-width="6"/>' +
+            '<rect x="14" y="14" width="92" height="128" rx="8" fill="none" stroke="#ffe082" stroke-width="2" stroke-dasharray="6 4"/>' +
+            '<text x="60" y="54" text-anchor="middle" font-size="13" font-family="Arial,sans-serif" font-weight="bold" fill="#ffd700">ÁLBUM DAS</text>' +
+            '<text x="60" y="75" text-anchor="middle" font-size="16" font-family="Arial,sans-serif" font-weight="bold" fill="#ffffff">VOGAIS</text>' +
+            '<text x="60" y="116" text-anchor="middle" font-size="38">🏆</text>' +
+            '</svg>'
+        );
+        function tratarErroCapaAlbum(imgEl) {
+            const tentativa = Number(imgEl.dataset.tentativa || 0);
+            if (tentativa === 0) {
+                imgEl.dataset.tentativa = "1";
+                imgEl.src = "album.jpg";
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = CAPA_ALBUM_FALLBACK_SVG;
+            }
+        }
+    </script>
     <style>
 :root { --primary: #2e7d32; --primary-light: #4caf50; --secondary: #ffca28; --accent: #d84315; --sky-top: #dceeff; --sky-mid: #eef6ff; --sky-bottom: #f8fcff; --text-light: #ffffff; --cursive-school: 'Playwrite BR', 'Comic Neue', cursive; }
 * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 88%); color: var(--text-light); width: 100vw; height: 100vh; overflow: hidden; position: fixed; cursor: none; }
+body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 88%); color: var(--text-light); width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; position: fixed; cursor: none; }
 .cenario-parque { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .sol { position: absolute; top: 98px; right: 4%; width: 78px; height: 78px; background: radial-gradient(circle, #ffe082 28%, #ffca28 65%, rgba(255, 202, 40, 0) 76%); border-radius: 50%; will-change: transform; animation: pulsarSol 4s ease-in-out infinite alternate; }
 @keyframes pulsarSol { 0% { transform: scale3d(1, 1, 1); } 100% { transform: scale3d(1.08, 1.08, 1); } }
@@ -32,9 +55,9 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
 .icon-btn { background: rgba(255, 255, 255, 0.18); border: 2px solid var(--secondary); color: white; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 17px; display: flex; justify-content: center; align-items: center; transition: transform 0.2s, background 0.2s; }
 .icon-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.06); }
 .icon-btn:active { transform: scale(0.95); }
-.btn-album { background: linear-gradient(135deg, #ffd700, #ff8f00); border: 2px solid #fff8e1; color: #261600; font-family: inherit; font-size: 13px; font-weight: 900; padding: 6px 12px; border-radius: 30px; cursor: pointer; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 10px rgba(255, 215, 0, 0.45); transition: transform 0.2s; white-space: nowrap; }
+.btn-album { background: linear-gradient(135deg, #ffd700, #ff8f00); border: 2px solid #fff8e1; color: #261600; font-family: inherit; font-size: 13px; font-weight: 900; padding: 4px 12px 4px 6px; border-radius: 30px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(255, 215, 0, 0.45); transition: transform 0.2s; white-space: nowrap; }
 .btn-album:hover { transform: scale(1.05); }
-.album-mini-capa { width: 22px; height: 28px; object-fit: cover; border-radius: 4px; border: 1px solid #fff8e1; flex-shrink: 0; }
+.album-mini-capa { width: 26px; height: 32px; object-fit: cover; border-radius: 4px; border: 1px solid #fff8e1; flex-shrink: 0; }
 .btn-dourado { font-family: 'Comic Neue', sans-serif; padding: 6px 13px; border-radius: 40px; font-weight: 800; font-size: 0.85rem; background: linear-gradient(135deg, #f5b042, #ffd700, #f5a623); border: 2px solid #fff2b5; color: #3a2a1a; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; box-shadow: 0 0 12px rgba(255, 215, 0, 0.6); animation: brilhoDourado 1.5s ease-in-out infinite alternate; white-space: nowrap; }
 @keyframes brilhoDourado { 0% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.4); } 100% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.95); } }
 .btn-dourado:hover { transform: scale(1.05); }
@@ -80,6 +103,8 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
 @keyframes popBadge { 0% { transform: scale(0.5); } 100% { transform: scale(1); } }
 .total-pill { border-color: #f9a825; color: #1b5e20; }
 .ceu-baloes { position: absolute; inset: 0; z-index: 15; overflow: hidden; pointer-events: auto; }
+.ceu-baloes.jogo-pausado .balao-container,
+.ceu-baloes.jogo-pausado .balao-balanco { animation-play-state: paused !important; }
 .balao-container { position: absolute; top: 100%; display: flex; flex-direction: column; align-items: center; cursor: pointer; pointer-events: auto; will-change: transform; animation: subirBalao linear forwards; }
 @keyframes subirBalao { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(0, calc(-100vh - 280px), 0); } }
 .balao-balanco { display: flex; flex-direction: column; align-items: center; will-change: transform; animation: balancarBrisa 3.2s ease-in-out infinite alternate; }
@@ -105,17 +130,27 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
 .estourando .quadrado-letra { animation: celebrarQuadrado 0.55s ease-out forwards; border-color: #4caf50; background: #e8f5e9; }
 @keyframes estourarPop { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.7; } 100% { transform: scale(0.1); opacity: 0; } }
 @keyframes celebrarQuadrado { 0% { transform: scale(1) translateY(0); opacity: 1; } 60% { transform: scale(1.22) translateY(-25px); opacity: 1; } 100% { transform: scale(0.8) translateY(-55px); opacity: 0; } }
-.erro-anim { animation: balaoTremer 0.4s ease; }
+.erro-anim .balao-corpo, .erro-anim .quadrado-letra { animation: balaoTremer 0.4s ease; }
 @keyframes balaoTremer { 20% { transform: translateX(-10px) rotate(-6deg); } 50% { transform: translateX(10px) rotate(6deg); } 80% { transform: translateX(-6px) rotate(-3deg); } 100% { transform: translateX(0); } }
-.feedback-correto { position: fixed; bottom: 13%; left: 50%; transform: translateX(-50%); padding: 8px 20px; border-radius: 40px; font-size: 15.5px; font-weight: 800; color: #fff; z-index: 250; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); animation: fadeUp 1.05s ease-out forwards; pointer-events: none; white-space: nowrap; }
+.feedback-correto { position: fixed; bottom: 13%; left: 50%; transform: translateX(-50%); padding: 8px 20px; border-radius: 40px; font-size: 15.5px; font-weight: 800; color: #fff; z-index: 250; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); animation: fadeUp 1.05s ease-out forwards; pointer-events: none; white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; }
 @keyframes fadeUp { 0% { opacity: 0; transform: translateX(-50%) translateY(18px); } 20% { opacity: 1; transform: translateX(-50%) translateY(0); } 80% { opacity: 1; transform: translateX(-50%) translateY(0); } 100% { opacity: 0; transform: translateX(-50%) translateY(-30px); } }
 .ponto-flutuante { position: fixed; font-size: 25px; font-weight: 900; pointer-events: none; z-index: 265; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); animation: subirPonto 0.9s ease-out forwards; white-space: nowrap; }
 .ponto-flutuante.positivo { color: #ffd700; }
 .ponto-flutuante.bonus { color: #00e5ff; font-size: 27px; }
 .ponto-flutuante.negativo { color: #ff5252; }
 @keyframes subirPonto { 0% { transform: scale(0.5) translateY(0); opacity: 1; } 40% { transform: scale(1.25) translateY(-28px); opacity: 1; } 100% { transform: scale(1) translateY(-75px); opacity: 0; } }
-#modal-inicio, #modal-festa, #modal-rodada, #modal-seletor, #modal-album { position: fixed; inset: 0; background: rgba(15, 55, 25, 0.97); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; cursor: auto; overflow-y: auto; }
-#modal-festa, #modal-rodada, #modal-seletor, #modal-album { display: none; }
+#modal-inicio, #modal-festa, #modal-rodada, #modal-seletor, #modal-album { position: fixed; inset: 0; background: rgba(15, 55, 25, 0.97); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; padding: 16px; cursor: auto; overflow-y: auto; }
+#modal-inicio { padding-top: 60px; }
+#modal-festa { display: none; z-index: 2200; gap: 8px; }
+#modal-rodada, #modal-seletor, #modal-album { display: none; }
+#modal-seletor, #modal-album { justify-content: flex-start; padding-top: 24px; }
+.album-grande { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px auto; background: none; border: 0; cursor: pointer; color: #ffeb3b; font: 900 17px "Comic Neue", sans-serif; flex-shrink: 0; }
+.album-grande img { width: min(62vw, 250px); max-height: 38vh; object-fit: contain; border-radius: 14px; filter: drop-shadow(0 0 18px #ffd700); transition: transform .2s; }
+.album-grande:hover img, .album-grande:focus-visible img { transform: scale(1.05) rotate(-2deg); }
+#modal-festa .album-grande img { max-height: 24vh; }
+#modal-festa .figurinha-grande-card { height: min(300px, 40vh); flex-shrink: 0; align-items: center; font-family: inherit; }
+#modal-festa .figurinha-grande-img { align-self: stretch; min-height: 0; }
+#seloNovaAlbum { display: none; }
 .revelacao-titulo { font-size: clamp(24px, 4.5vw, 30px); font-weight: 900; color: #ffeb3b; text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4); }
 .revelacao-subtitulo { font-size: 15px; color: #e1f5fe; font-weight: 700; }
 .figurinha-grande-card { width: 245px; height: 335px; border-radius: 20px; background: linear-gradient(160deg, #fffde7, #ffe082); border: 5px solid #ffb300; color: #1b5e20; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 235, 59, 0.5); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; animation: surgirFigurinhaGrande 0.55s cubic-bezier(0.2, 1.3, 0.4, 1); }
@@ -123,7 +158,6 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
 .figurinha-grande-img { flex: 1; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 12px; margin: 6px 0; padding: 8px; overflow: hidden; }
 .figurinha-grande-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .figurinha-grande-emoji { font-size: 86px; }
-#modal-seletor, #modal-album { justify-content: flex-start; padding-top: 24px; }
 .inicio-topo-barra { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
 .icone-vitoria { font-size: 56px; margin-bottom: 4px; animation: float 2s ease-in-out infinite; }
 @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
@@ -146,7 +180,7 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
 .tempo-btn.ativo { background: linear-gradient(135deg, #ff8f00, #ef6c00); border-color: var(--secondary); box-shadow: 0 0 12px rgba(255, 202, 40, 0.65); transform: scale(1.05); }
 .btn-comecar { margin-top: 14px; background: linear-gradient(135deg, #43a047, #2e7d32); border: 4px solid var(--secondary); color: #fff; font-family: inherit; font-size: 20px; font-weight: 800; padding: 12px 32px; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); transition: transform 0.2s; }
 .btn-comecar:hover { transform: scale(1.06); }
-.placar-card { background: rgba(255, 255, 255, 0.12); border: 3px solid var(--secondary); border-radius: 28px; padding: 16px 20px; max-width: 560px; width: 100%; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); }
+.placar-card { background: rgba(255, 255, 255, 0.12); border: 3px solid var(--secondary); border-radius: 28px; padding: 16px 20px; max-width: 560px; width: 100%; margin: 0 auto; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); }
 .banner-jogador-score { background: linear-gradient(135deg, #1565c0, #0d47a1); border: 2px solid #90caf9; border-radius: 18px; padding: 8px 14px; margin: 6px 0 8px; font-size: 18px; font-weight: 800; color: #ffffff; }
 .proximo-passo-aviso { font-size: 13.5px; font-weight: 800; color: #fff59d; background: rgba(0, 0, 0, 0.28); padding: 5px 12px; border-radius: 14px; margin-bottom: 8px; }
 .estrelas-resultado { font-size: 36px; letter-spacing: 6px; margin: 2px 0 6px; }
@@ -213,23 +247,13 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
 .opcao-btn { background: linear-gradient(135deg, #388e3c, #1b5e20); border: 3px solid var(--secondary); border-radius: 18px; padding: 8px 15px; color: white; font-family: inherit; font-size: 18px; font-weight: 800; cursor: pointer; min-width: 68px; transition: transform 0.2s; }
 .opcao-btn:hover { transform: scale(1.06); background: linear-gradient(135deg, #ff8f00, #ef6c00); }
 .fechar-btn { margin: 18px 0 16px; background: #455a64; border: 2px solid #cfd8dc; color: white; padding: 10px 28px; border-radius: 30px; font-size: 17px; font-weight: bold; cursor: pointer; font-family: inherit; }
-@media (max-width: 760px) { .game-header { gap: 4px; padding: 4px 6px; border-bottom-width: 2px; } .top-bar { gap: 4px; } .btn-dourado { padding: 5px 9px; font-size: 0.76rem; border-width: 1.5px; } .icon-btn { width: 29px; height: 29px; font-size: 13px; border-width: 1.5px; } .btn-album { font-size: 11px; padding: 3px 8px 3px 4px; border-width: 1.5px; } .niveis-barra, .fases-barra { padding: 2px 4px; gap: 3px; } .nivel-tab, .fase-tab { font-size: 9.5px; padding: 3px 6px; } .game-info-container { padding-top: 4px; gap: 4px; } .instrucao { font-size: 12px; padding: 4px 11px; gap: 6px; border-width: 2px; } #letraAlvo { font-size: 18px; min-width: 34px; padding: 1px 9px; border-width: 2px; } .dica-boquinha { font-size: 11px; padding: 3px 10px; border-width: 1.5px; } .hud-gamificado { gap: 4px; } .hud-pill { font-size: 11.5px; padding: 3px 8px; border-width: 2px; } .timer-pill { min-width: 76px; } .sol { width: 44px; height: 44px; top: 105px; right: 3%; } }
-#modal-festa { z-index: 2200; gap: 8px; justify-content: safe center; }
-.album-grande { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px auto; background: none; border: 0; cursor: pointer; color: #ffeb3b; font: 900 17px "Comic Neue", sans-serif; flex-shrink: 0; }
-.album-grande img { width: min(62vw, 250px); max-height: 38vh; object-fit: contain; border-radius: 14px; filter: drop-shadow(0 0 18px #ffd700); transition: transform .2s; }
-.album-grande:hover img, .album-grande:focus-visible img { transform: scale(1.05) rotate(-2deg); }
-#modal-festa .album-grande img { max-height: 24vh; }
-#modal-festa .figurinha-grande-card { height: min(300px, 40vh); flex-shrink: 0; align-items: center; font-family: inherit; }
-#modal-festa .figurinha-grande-img { align-self: stretch; min-height: 0; }
-#seloNovaAlbum { display: none; }
-#modal-inicio { justify-content: safe center; padding-top: 60px; }
-.album-mini-capa { width: 40px; height: 50px; }
+@media (max-width: 760px) { .game-header { gap: 4px; padding: 4px 6px; border-bottom-width: 2px; } .top-bar { gap: 4px; } .btn-dourado { padding: 5px 9px; font-size: 0.76rem; border-width: 1.5px; } .icon-btn { width: 29px; height: 29px; font-size: 13px; border-width: 1.5px; } .btn-album { font-size: 11px; padding: 3px 8px 3px 4px; border-width: 1.5px; gap: 4px; } .album-mini-capa { width: 20px; height: 25px; } .niveis-barra, .fases-barra { padding: 2px 4px; gap: 3px; } .nivel-tab, .fase-tab { font-size: 9.5px; padding: 3px 6px; } .game-info-container { padding-top: 4px; gap: 4px; } .instrucao { font-size: 12px; padding: 4px 11px; gap: 6px; border-width: 2px; } #letraAlvo { font-size: 18px; min-width: 34px; padding: 1px 9px; border-width: 2px; } .dica-boquinha { font-size: 11px; padding: 3px 10px; border-width: 1.5px; } .hud-gamificado { gap: 4px; } .hud-pill { font-size: 11.5px; padding: 3px 8px; border-width: 2px; } .timer-pill { min-width: 76px; } .sol { width: 44px; height: 44px; top: 105px; right: 3%; } }
 </style>
 </head>
 <body>
     <div class="cenario-parque">
         <div class="sol"></div>
-<svg width="0" height="0"><path id="nuvem" d="M45 75 H160 C178 75 190 63 190 48 C190 34 179 23 165 22 C161 9 148 2 134 5 C124 -2 108 -2 98 7 C86 3 72 8 66 19 C50 18 35 28 32 43 C20 46 12 56 14 66 C16 72 28 75 45 75 Z" fill="#fff" stroke="#c5def5" stroke-width="2.5"/></svg>
+        <svg width="0" height="0"><path id="nuvem" d="M45 75 H160 C178 75 190 63 190 48 C190 34 179 23 165 22 C161 9 148 2 134 5 C124 -2 108 -2 98 7 C86 3 72 8 66 19 C50 18 35 28 32 43 C20 46 12 56 14 66 C16 72 28 75 45 75 Z" fill="#fff" stroke="#c5def5" stroke-width="2.5"/></svg>
         <svg class="nuvem-svg nuvem-1" viewBox="0 0 200 90"><use href="#nuvem"/></svg>
         <svg class="nuvem-svg nuvem-2" viewBox="0 0 200 90"><use href="#nuvem"/></svg>
         <svg class="nuvem-svg nuvem-3" viewBox="0 0 200 90"><use href="#nuvem"/></svg>
@@ -256,7 +280,7 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
             </a>
         </div>
         <div class="vitoria-texto">🎈 Parque das Vogais</div>
-        <button type="button" class="album-grande" onclick="abrirAlbumDoInicio()" title="Ver meu álbum"><img src="album.png" onerror="this.onerror=null;this.src='album.jpg'" alt="Meu álbum"><span>Complete o seu álbum!</span></button>
+        <button type="button" class="album-grande" onclick="abrirAlbumDoInicio()" title="Ver meu álbum"><img src="album.png" onerror="tratarErroCapaAlbum(this)" alt="Meu álbum"><span>Complete o seu álbum!</span></button>
         <div class="nome-jogador-box">
             <label for="inputNomeJogador" class="nome-jogador-label">Qual é o seu nome?</label>
             <input type="text" id="inputNomeJogador" class="nome-jogador-input" placeholder="Digite seu nome aqui..." maxlength="22" autocomplete="off">
@@ -277,7 +301,7 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
                 <button class="icon-btn" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
                 <button class="icon-btn" onclick="abrirSeletor()" title="Escolher Nível, Fase ou Tempo">🎯</button>
                 <button class="btn-album" onclick="abrirAlbum()" title="Abrir meu Álbum de Figurinhas">
-                    <img src="album.png" onerror="this.onerror=null; this.src='album.jpg';" alt="Álbum" class="album-mini-capa">
+                    <img src="album.png" onerror="tratarErroCapaAlbum(this)" alt="Álbum" class="album-mini-capa">
                     <span>Álbum (<span id="contadorAlbumTop">0</span>/34)</span>
                 </button>
             </div>
@@ -332,16 +356,16 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
         <div class="ceu-baloes" id="ceuBaloes"></div>
     </div>
     <div id="modal-festa">
-  <div class="revelacao-titulo" id="festaTitulo"></div>
-  <div class="revelacao-subtitulo" id="festaSub"></div>
-  <button type="button" class="figurinha-grande-card" id="festaFig" title="Toque para ouvir">
-    <span class="copa-numero" id="festaNumero"></span>
-    <span class="figurinha-grande-img"><img id="festaImg" alt=""><span id="festaEmoji" class="figurinha-grande-emoji"></span></span>
-    <span class="copa-nome-carta" id="festaNome"></span>
-  </button>
-  <button type="button" class="album-grande" onclick="abrirAlbumDaFesta()"><img src="album.png" onerror="this.onerror=null;this.src='album.jpg'" alt="Abrir meu álbum"><span class="album-progresso"></span></button>
-  <button type="button" class="btn-proximo" onclick="fecharFesta()">➡️ Ver placar</button>
-</div>
+        <div class="revelacao-titulo" id="festaTitulo"></div>
+        <div class="revelacao-subtitulo" id="festaSub"></div>
+        <button type="button" class="figurinha-grande-card" id="festaFig" title="Toque para ouvir">
+            <span class="copa-numero" id="festaNumero"></span>
+            <span class="figurinha-grande-img"><img id="festaImg" alt=""><span id="festaEmoji" class="figurinha-grande-emoji"></span></span>
+            <span class="copa-nome-carta" id="festaNome"></span>
+        </button>
+        <button type="button" class="album-grande" onclick="abrirAlbumDaFesta()"><img src="album.png" onerror="tratarErroCapaAlbum(this)" alt="Abrir meu álbum"><span class="album-progresso"></span></button>
+        <button type="button" class="btn-proximo" onclick="fecharFesta()">➡️ Ver placar</button>
+    </div>
     <div id="modal-rodada">
         <div class="placar-card">
             <div class="icone-vitoria" id="rodada-icone" style="font-size: 46px;">🪙🎉</div>
@@ -361,11 +385,11 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
             </div>
             <div>
                 <button type="button" class="album-grande" onclick="abrirAlbumDaNovaFigurinha()">
-  <img src="album.png" onerror="this.onerror=null;this.src='album.jpg'" alt="Meu Álbum">
-  <span class="selo-nova-album" id="seloNovaAlbum">NOVA!</span>
-  <span id="btnAlbumScoreTitulo"></span>
-  <span id="btnAlbumScoreSub"></span>
-</button>
+                    <img src="album.png" onerror="tratarErroCapaAlbum(this)" alt="Meu Álbum">
+                    <span class="selo-nova-album" id="seloNovaAlbum">NOVA!</span>
+                    <span id="btnAlbumScoreTitulo"></span>
+                    <span id="btnAlbumScoreSub"></span>
+                </button>
             </div>
             <div class="placar-grid">
                 <div class="placar-item">
@@ -399,7 +423,7 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
     <div id="modal-album">
         <div class="album-header-box">
             <div class="album-header-topo">
-                <img src="album.png" onerror="this.onerror=null; this.src='album.jpg';" alt="Capa do Álbum" class="album-header-capa">
+                <img src="album.png" onerror="tratarErroCapaAlbum(this)" alt="Capa do Álbum" class="album-header-capa">
                 <div>
                     <div class="vitoria-texto" style="font-size: 24px;">Álbum de <span id="albumNomeJogador">Jogador(a)</span></div>
                     <p style="font-size: 14px; color: #e8f5e9; margin-top: 4px;">
@@ -439,7 +463,7 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
         <div class="grid-opcoes" id="gridPalavras"></div>
         <div class="seletor-secao">Etapa 3 — Palavras que começam com Vogais</div>
         <div class="grid-opcoes" id="gridIniciais"></div>
-        <button class="fechar-btn" onclick="fecharSeletor()">❌ Voltar ao Jogo</button>
+        <button class="fechar-btn" id="btnFecharSeletor" onclick="fecharSeletor()">❌ Voltar ao Jogo</button>
     </div>
     <script>
         function escaparHTML(texto) {
@@ -478,25 +502,29 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
             { texto: "au-au", slug: "auau",      fala: "au au", vogalRef: "A", icone: "🐶", audios: ["palavra_auau.ogg", "auau.ogg"],            imgs: ["imagem_auau.jpg", "auau.png"],    curiosidade: "A + U = AU! É o som do cachorrinho latindo!" }
         ];
         const PALAVRAS = {
-  A: "avião:✈️:voa bem alto nas nuvens|abelha:🐝:produz um mel docinho|arco-íris:🌈:tem sete cores lindas|armário:🗄️:guarda roupas e brinquedos|amigo:🤝:brinca junto com a gente",
-  E: "elefante:🐘:tem uma tromba comprida|estrela:⭐:brilha forte no céu à noite|escola:🏫:é lugar de aprender e brincar|escova:🪥:deixa os dentinhos limpos|escudo:🛡️:protege os heróis",
-  I: "iguana:🦎:adora tomar sol nas árvores|ilha:🏝️:é cercada de água por todo lado|ioiô:🪀:sobe e desce na cordinha|igreja:⛪:tem um sino que toca|irmão:👦:é nosso parceiro de aventuras",
-  O: "ovo:🥚:tem o formato redondinho igual à letra O|olho:👁️:nos ajuda a enxergar o mundo|ovelha:🐑:tem lã bem fofinha|ônibus:🚌:leva muita gente pela cidade|orelha:👂:escuta todos os sons",
-  U: "unicórnio:🦄:é um cavalinho mágico|uva:🍇:dá em cachos bem docinhos|urso:🐻:adora dormir no inverno|unha:💅:fica na pontinha dos dedos|umbigo:👕:fica bem no meio da barriga"
-};
-const ARQUIVOS = {
-  "arco-iris": { audios: ["arco-iris.ogg", "arcoiris.ogg"], imgs: ["arco-iris.png", "arcoiris.png"] },
-  ilha: { imgs: ["ilha.jpg", "ilha.png"] },
-  ioio: { audios: ["palavra_ioio.ogg", "ioio.ogg"], imgs: ["imagem_ioio.jpg", "ioio.png"] }
-};
-const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map(([v, lista]) => [v, lista.split("|").map((linha, i) => {
-  const [palavra, icone, frase] = linha.split(":");
-  const slug = palavra.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  return { palavra, slug, icone, destaqueCapa: i === 0,
-    audios: [`${slug}.ogg`, `palavra_${slug}.ogg`], imgs: [`${slug}.png`, `${slug}.jpg`], ...ARQUIVOS[slug],
-    falaEnfase: `Letra ${{ E: "ê", O: "ô" }[v] || v}, ${palavra}`,
-    curiosidade: `${palavra[0].toUpperCase() + palavra.slice(1)} começa com ${v} e ${frase}!` };
-})]));
+            A: "avião:✈️:voa bem alto nas nuvens|abelha:🐝:produz um mel docinho|arco-íris:🌈:tem sete cores lindas|armário:🗄️:guarda roupas e brinquedos|amigo:🤝:brinca junto com a gente",
+            E: "elefante:🐘:tem uma tromba comprida|estrela:⭐:brilha forte no céu à noite|escola:🏫:é lugar de aprender e brincar|escova:🪥:deixa os dentinhos limpos|escudo:🛡️:protege os heróis",
+            I: "iguana:🦎:adora tomar sol nas árvores|ilha:🏝️:é cercada de água por todo lado|ioiô:🪀:sobe e desce na cordinha|igreja:⛪:tem um sino que toca|irmão:👦:é nosso parceiro de aventuras",
+            O: "ovo:🥚:tem o formato redondinho igual à letra O|olho:👁️:nos ajuda a enxergar o mundo|ovelha:🐑:tem lã bem fofinha|ônibus:🚌:leva muita gente pela cidade|orelha:👂:escuta todos os sons",
+            U: "unicórnio:🦄:é um cavalinho mágico|uva:🍇:dá em cachos bem docinhos|urso:🐻:adora dormir no inverno|unha:💅:fica na pontinha dos dedos|umbigo:👕:fica bem no meio da barriga"
+        };
+        const ARQUIVOS = {
+            "arco-iris": { audios: ["arco-iris.ogg", "arcoiris.ogg"], imgs: ["arco-iris.png", "arcoiris.png"] },
+            ilha: { imgs: ["ilha.jpg", "ilha.png"] },
+            ioio: { audios: ["palavra_ioio.ogg", "ioio.ogg"], imgs: ["imagem_ioio.jpg", "ioio.png"] }
+        };
+        const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map(([v, lista]) => [v, lista.split("|").map((linha, i) => {
+            const [palavra, icone, frase] = linha.split(":");
+            const slug = palavra.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            return {
+                palavra, slug, icone, destaqueCapa: i === 0,
+                audios: [`${slug}.ogg`, `palavra_${slug}.ogg`],
+                imgs: [`${slug}.png`, `${slug}.jpg`],
+                ...ARQUIVOS[slug],
+                falaEnfase: `Letra ${{ E: "ê", O: "ô" }[v] || v}, ${palavra}`,
+                curiosidade: `${palavra[0].toUpperCase() + palavra.slice(1)} começa com ${v} e ${frase}!`
+            };
+        })]));
         const FIGURINHAS_PALAVRINHAS_LISTA = PALAVRINHAS.map(p => ({
             palavra: p.texto,
             slug: p.slug,
@@ -529,6 +557,11 @@ const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map
         const cacheAudioRepo = new Map();
         let audioFalaEmExecucao = null;
         let timerSequenciaFala = null;
+        let sequenciaFalaId = 0;
+        let utteranceAtual = null;
+        let sonsFesta = [];
+        let festaSomCancelado = false;
+
         function limparTextoParaTTS(texto) {
             const mapaIsolado = { "á": "A", "à": "A", "â": "A", "ã": "A", "é": "E", "ê": "E", "í": "I", "ó": "O", "ô": "O", "õ": "O", "ú": "U" };
             const limpo = String(texto).trim();
@@ -537,7 +570,11 @@ const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map
             return limpo.replace(/\bau-au\b/gi, "au au");
         }
         function pararFalaAtual() {
-            sonsFesta.forEach(a => a.pause());
+            sequenciaFalaId++;
+            festaSomCancelado = true;
+            sonsFesta.forEach(a => {
+                try { a.pause(); a.currentTime = 0; } catch (e) {}
+            });
             if (timerSequenciaFala) { clearTimeout(timerSequenciaFala); timerSequenciaFala = null; }
             if (audioFalaEmExecucao) {
                 try {
@@ -546,39 +583,109 @@ const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map
                 } catch (e) {}
                 audioFalaEmExecucao = null;
             }
-            if (window.speechSynthesis) { window.speechSynthesis.cancel(); }
+            if (window.speechSynthesis) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            utteranceAtual = null;
         }
         function reproduzirAudioCandidatos(chaveCache, listaCandidatos, fallbackFn, isFalaPrincipal = true) {
             if (!audioEnabled) return;
             if (isFalaPrincipal) pararFalaAtual();
-            const tentarIndice = (idx) => {
-                if (idx >= listaCandidatos.length) { cacheAudioRepo.set(chaveCache, null); if (fallbackFn) fallbackFn(); return; }
-                const url = listaCandidatos[idx];
-                const audio = new Audio(url);
-                audio.preload = "auto";
-                let tratado = false;
-                const onSucesso = () => { if (tratado) return; tratado = true; cacheAudioRepo.set(chaveCache, url); if (isFalaPrincipal) audioFalaEmExecucao = audio; };
-                const onFalha = () => { if (tratado) return; tratado = true; tentarIndice(idx + 1); };
-                audio.addEventListener("playing", onSucesso, { once: true });
-                audio.addEventListener("error", onFalha, { once: true });
-                const playPromise = audio.play();
-                if (playPromise !== undefined) { playPromise.then(onSucesso).catch(onFalha); }
-            };
+            const meuToken = sequenciaFalaId;
+            const aindaValido = () => !isFalaPrincipal || meuToken === sequenciaFalaId;
+
             if (cacheAudioRepo.has(chaveCache)) {
                 const urlSalva = cacheAudioRepo.get(chaveCache);
                 if (urlSalva) {
                     const audio = new Audio(urlSalva);
                     if (isFalaPrincipal) audioFalaEmExecucao = audio;
-                    audio.play().catch(() => { if (fallbackFn) fallbackFn(); });
-                } else if (fallbackFn) { fallbackFn(); }
+                    let falhou = false;
+                    const tratarFalha = (err) => {
+                        if (falhou) return;
+                        falhou = true;
+                        if (isFalaPrincipal && audioFalaEmExecucao === audio) audioFalaEmExecucao = null;
+                        if (!aindaValido()) return;
+                        if (err && err.name === "AbortError") return;
+                        if (fallbackFn) fallbackFn();
+                    };
+                    audio.addEventListener("error", () => tratarFalha(null), { once: true });
+                    audio.addEventListener("ended", () => {
+                        if (isFalaPrincipal && audioFalaEmExecucao === audio) audioFalaEmExecucao = null;
+                    }, { once: true });
+                    const playPromise = audio.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch((err) => tratarFalha(err));
+                    }
+                } else if (aindaValido() && fallbackFn) {
+                    fallbackFn();
+                }
                 return;
             }
+
+            let errosDeArquivo = 0;
+            const tentarIndice = (idx) => {
+                if (!aindaValido()) return;
+                if (idx >= listaCandidatos.length) {
+                    if (errosDeArquivo >= listaCandidatos.length) {
+                        cacheAudioRepo.set(chaveCache, null);
+                    }
+                    if (aindaValido() && fallbackFn) fallbackFn();
+                    return;
+                }
+                const url = listaCandidatos[idx];
+                const audio = new Audio(url);
+                audio.preload = "auto";
+                if (isFalaPrincipal) audioFalaEmExecucao = audio;
+                let tratado = false;
+
+                const onSucesso = () => {
+                    if (tratado) return;
+                    tratado = true;
+                    cacheAudioRepo.set(chaveCache, url);
+                    if (!aindaValido()) {
+                        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+                        if (audioFalaEmExecucao === audio) audioFalaEmExecucao = null;
+                    }
+                };
+                const onFalha = (isErroArquivo, err) => {
+                    if (tratado) return;
+                    tratado = true;
+                    if (isFalaPrincipal && audioFalaEmExecucao === audio) audioFalaEmExecucao = null;
+                    if (!aindaValido()) return;
+                    if (err && err.name === "AbortError") return;
+                    if (isErroArquivo) {
+                        errosDeArquivo++;
+                        tentarIndice(idx + 1);
+                    } else if (fallbackFn) {
+                        fallbackFn();
+                    }
+                };
+
+                audio.addEventListener("playing", onSucesso, { once: true });
+                audio.addEventListener("ended", () => {
+                    if (isFalaPrincipal && audioFalaEmExecucao === audio) audioFalaEmExecucao = null;
+                }, { once: true });
+                audio.addEventListener("error", () => onFalha(true, null), { once: true });
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(onSucesso).catch((err) => {
+                        const isErroReal = err && err.name === "NotSupportedError";
+                        onFalha(isErroReal, err);
+                    });
+                }
+            };
             tentarIndice(0);
         }
-        function falarVozTTS(texto) {
-            if (!window.speechSynthesis || !audioEnabled) return;
-            window.speechSynthesis.cancel();
+        function falarVozTTS(texto, aoTerminar = null) {
+            if (!audioEnabled) return;
+            if (!window.speechSynthesis) {
+                if (aoTerminar) aoTerminar();
+                return;
+            }
+            const meuToken = ++sequenciaFalaId;
+            try { window.speechSynthesis.cancel(); } catch (e) {}
             const utterance = new SpeechSynthesisUtterance(limparTextoParaTTS(texto));
+            utteranceAtual = utterance;
             utterance.lang = 'pt-BR';
             utterance.rate = 0.96;
             utterance.pitch = 1.05;
@@ -593,11 +700,25 @@ const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map
             }
             if (!ptBrVoice) { ptBrVoice = voices.find(v => v.lang.toLowerCase().includes('pt-br')); }
             if (ptBrVoice) { utterance.voice = ptBrVoice; utterance.lang = ptBrVoice.lang; }
+            if (aoTerminar) {
+                let finalizado = false;
+                const concluir = () => {
+                    if (finalizado) return;
+                    finalizado = true;
+                    if (utteranceAtual === utterance) utteranceAtual = null;
+                    if (meuToken === sequenciaFalaId && audioEnabled) aoTerminar();
+                };
+                utterance.onend = concluir;
+                utterance.onerror = (ev) => {
+                    if (utteranceAtual === utterance) utteranceAtual = null;
+                    if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+                    concluir();
+                };
+            } else {
+                utterance.onend = () => { if (utteranceAtual === utterance) utteranceAtual = null; };
+                utterance.onerror = () => { if (utteranceAtual === utterance) utteranceAtual = null; };
+            }
             window.speechSynthesis.speak(utterance);
-        }
-        function obterPronunciaVogalTTS(vogal) {
-            const mapa = { "A": "A", "E": "E", "I": "I", "O": "O", "U": "U" };
-            return mapa[String(vogal).toUpperCase()] || limparTextoParaTTS(vogal);
         }
         function tocarPronunciaVogal(vogal) {
             const v = vogal.toUpperCase();
@@ -605,7 +726,7 @@ const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map
             reproduzirAudioCandidatos(
                 `vogal_${v}`,
                 [`vogal_${min}.ogg`, `${min}.ogg`],
-                () => falarVozTTS(obterPronunciaVogalTTS(v)),
+                () => falarVozTTS(limparTextoParaTTS(v)),
                 true
             );
         }
@@ -644,65 +765,106 @@ const CONJUNTO_PALAVRAS_VOGAIS = Object.fromEntries(Object.entries(PALAVRAS).map
             return audioCtx;
         }
         function tom(tipo, freq, atraso, dur, vol, freqFim) {
-  const ctx = getAudioCtx(), t = ctx.currentTime + atraso, osc = ctx.createOscillator(), g = ctx.createGain();
-  osc.type = tipo;
-  osc.frequency.setValueAtTime(freq, t);
-  if (freqFim) osc.frequency.linearRampToValueAtTime(freqFim, t + dur);
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  osc.connect(g).connect(ctx.destination);
-  osc.start(t);
-  osc.stop(t + dur + 0.01);
-}
-function tocarSomEstouro(acerto, combo = 1, isDourado = false) {
-  if (!audioEnabled) return;
-  try {
-    const ctx = getAudioCtx(), taxa = ctx.sampleRate;
-    const buffer = ctx.createBuffer(1, taxa * 0.07, taxa);
-    buffer.getChannelData(0).forEach((_, i, d) => d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (taxa * 0.014)));
-    const ruido = ctx.createBufferSource(), filtro = ctx.createBiquadFilter(), g = ctx.createGain();
-    ruido.buffer = buffer;
-    filtro.type = "bandpass";
-    filtro.frequency.value = 950;
-    g.gain.value = 0.35;
-    ruido.connect(filtro).connect(g).connect(ctx.destination);
-    ruido.start();
-    if (!acerto) return reproduzirAudioCandidatos("sfx_erro", ["erro.ogg"], () => tom("sawtooth", 210, 0, 0.24, 0.15, 140), false);
-    const p = isDourado ? 1.12 : Math.min(1 + (combo - 1) * 0.04, 1.32);
-    for (let m = 0; m < (isDourado ? 3 : 1); m++) { tom("sine", 987.77 * p, m * 0.09, 0.075, 0.22); tom("triangle", 1318.51 * p, m * 0.09 + 0.07, 0.27, 0.24); }
-    reproduzirAudioCandidatos(isDourado ? "sfx_magico" : "sfx_acerto", isDourado ? ["som_magico.mp3", "acerto.ogg"] : ["acerto.ogg"], null, false);
-  } catch (e) {}
-}
-function tocarTickTempo() { if (audioEnabled) try { tom("sine", 880, 0, 0.09, 0.12); } catch (e) {} }
-let sonsFesta = [];
-function tocarComemoracao() {
-  if (!audioEnabled) return;
-  sonsFesta = ["aplausos.ogg", "criancas-comemorando.mp3"].map(src => new Audio(src));
-  sonsFesta.forEach(a => a.play().catch(() => {}));
-}
+            const ctx = getAudioCtx(), t = ctx.currentTime + atraso, osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = tipo;
+            osc.frequency.setValueAtTime(freq, t);
+            if (freqFim) osc.frequency.linearRampToValueAtTime(freqFim, t + dur);
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.01);
+        }
+        function tocarSomEstouro(acerto, combo = 1, isDourado = false) {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioCtx(), taxa = ctx.sampleRate;
+                const buffer = ctx.createBuffer(1, taxa * 0.07, taxa);
+                buffer.getChannelData(0).forEach((_, i, d) => d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (taxa * 0.014)));
+                const ruido = ctx.createBufferSource(), filtro = ctx.createBiquadFilter(), g = ctx.createGain();
+                ruido.buffer = buffer;
+                filtro.type = "bandpass";
+                filtro.frequency.value = 950;
+                g.gain.value = 0.35;
+                ruido.connect(filtro).connect(g).connect(ctx.destination);
+                ruido.start();
+                if (!acerto) return reproduzirAudioCandidatos("sfx_erro", ["erro.ogg"], () => tom("sawtooth", 210, 0, 0.24, 0.15, 140), false);
+                const p = isDourado ? 1.12 : Math.min(1 + (combo - 1) * 0.04, 1.32);
+                for (let m = 0; m < (isDourado ? 3 : 1); m++) {
+                    tom("sine", 987.77 * p, m * 0.09, 0.075, 0.22);
+                    tom("triangle", 1318.51 * p, m * 0.09 + 0.07, 0.27, 0.24);
+                }
+                reproduzirAudioCandidatos(isDourado ? "sfx_magico" : "sfx_acerto", isDourado ? ["som_magico.mp3", "acerto.ogg"] : ["acerto.ogg"], null, false);
+            } catch (e) {}
+        }
+        function tocarTickTempo() { if (audioEnabled) try { tom("sine", 880, 0, 0.09, 0.12); } catch (e) {} }
+        function tocarFanfarraWebAudio() {
+            if (!audioEnabled || festaSomCancelado) return;
+            try {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tom("triangle", f, i * 0.1, 0.32, 0.16));
+                tom("sine", 1046.5, 0.45, 0.5, 0.18);
+            } catch (e) {}
+        }
+        function tocarComemoracao() {
+            if (!audioEnabled) return;
+            festaSomCancelado = false;
+            const arquivos = ["aplausos.ogg", "criancas-comemorando.mp3"];
+            let algumTocou = false;
+            let falhas = 0;
+            sonsFesta = arquivos.map(src => {
+                const a = new Audio(src);
+                let falhou = false;
+                const registrarFalha = () => {
+                    if (falhou) return;
+                    falhou = true;
+                    falhas++;
+                    if (falhas === arquivos.length && !algumTocou && audioEnabled && !festaSomCancelado) {
+                        tocarFanfarraWebAudio();
+                    }
+                };
+                a.addEventListener("error", registrarFalha, { once: true });
+                const playPromise = a.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => { algumTocou = true; }).catch(registrarFalha);
+                }
+                return a;
+            });
+        }
         function falarInstrucaoAtual() {
+            if (!audioEnabled || !jogoAtivo || jogoPausado) return;
             pararFalaAtual();
             if (faseAtual === 1) {
                 const vogal = VOGAIS[indiceAlvo];
-                falarVozTTS(`Estoure a letra`);
-                timerSequenciaFala = setTimeout(() => { if (jogoAtivo) tocarPronunciaVogal(vogal); }, 2200);
+                falarVozTTS("Estoure a letra", () => {
+                    if (audioEnabled && jogoAtivo && !jogoPausado) tocarPronunciaVogal(vogal);
+                });
             } else if (faseAtual === 2) {
                 const obj = PALAVRINHAS[indiceAlvo];
-                falarVozTTS(`Estoure a palavrinha`);
-                timerSequenciaFala = setTimeout(() => { if (jogoAtivo) tocarPronunciaItem(obj); }, 2200);
+                falarVozTTS("Estoure a palavrinha", () => {
+                    if (audioEnabled && jogoAtivo && !jogoPausado) tocarPronunciaItem(obj);
+                });
             } else {
                 const vogal = VOGAIS[indiceAlvo];
-                falarVozTTS(`Estoure palavras que começam com`);
-                timerSequenciaFala = setTimeout(() => { if (jogoAtivo) tocarPronunciaVogal(vogal); }, 2200);
+                falarVozTTS("Estoure palavras que começam com", () => {
+                    if (audioEnabled && jogoAtivo && !jogoPausado) tocarPronunciaVogal(vogal);
+                });
             }
         }
         function falarDicaBoquinha() {
+            if (!audioEnabled || !jogoAtivo || jogoPausado) return;
             pararFalaAtual();
             const vogalRef = obterVogalReferenciaAtual();
             const dica = DICAS_BOQUINHA[vogalRef];
-            if (dica) { falarVozTTS(dica.fala); timerSequenciaFala = setTimeout(() => { tocarPronunciaVogal(vogalRef); }, 2200); }
+            if (dica) {
+                falarVozTTS(dica.fala, () => {
+                    if (audioEnabled && jogoAtivo && !jogoPausado) tocarPronunciaVogal(vogalRef);
+                });
+            }
         }
         let nomeJogador = "Explorador(a)";
+        let jogadorSessaoAtiva = false;
+        let estadoSalvoPosRodada = null;
+        let reiniciarAoFecharSeletor = false;
         let audioEnabled = true;
         let jogoAtivo = false;
         let jogoPausado = false;
@@ -724,7 +886,9 @@ function tocarComemoracao() {
         let filaPalavrasRodada = [];
         let intervaloGerador = null;
         let intervaloTimer = null;
-                let laneAtual = 0;
+        let timersOndaInicial = [];
+        let laneAtual = 0;
+
         const $ = id => document.getElementById(id);
         const festejar = opcoes => typeof confetti !== "undefined" && confetti(opcoes);
         const ceuBaloes = document.getElementById("ceuBaloes");
@@ -735,7 +899,19 @@ function tocarComemoracao() {
         const modalRodada = document.getElementById("modal-rodada");
         const modalSeletor = document.getElementById("modal-seletor");
         const modalAlbum = document.getElementById("modal-album");
-        function normalizarChaveJogador(nome) { return nome.trim().toLowerCase().replace(/\s+/g, " "); }
+
+        function definirPausa(pausado) {
+            jogoPausado = pausado;
+            ceuBaloes.classList.toggle("jogo-pausado", pausado);
+        }
+        function limparTimersOndaInicial() {
+            timersOndaInicial.forEach(id => clearTimeout(id));
+            timersOndaInicial = [];
+        }
+        function obterEstadoParaSalvarAoSair() {
+            return estadoSalvoPosRodada || { nivel: nivelAtual, fase: faseAtual, indice: indiceAlvo };
+        }
+        function normalizarChaveJogador(nome) { return String(nome || "").trim().toLowerCase().replace(/\s+/g, " "); }
         function carregarTodosPerfis() { try { return JSON.parse(localStorage.getItem(STORAGE_PERFIS_KEY) || "{}"); } catch (e) { return {}; } }
         function obterPerfilJogador(nome) {
             const chave = normalizarChaveJogador(nome);
@@ -748,7 +924,7 @@ function tocarComemoracao() {
             if (!chave) return;
             const perfis = carregarTodosPerfis();
             perfis[chave] = {
-                nomeExibicao: nome.trim(),
+                nomeExibicao: String(nome).trim(),
                 nivelAtual: nivelSalvar,
                 faseAtual: faseSalvar,
                 indiceAlvo: indiceSalvar,
@@ -756,7 +932,8 @@ function tocarComemoracao() {
                 figurinhas: Array.from(figurinhasDesbloqueadas),
                 atualizadoEm: Date.now()
             };
-            try { localStorage.setItem(STORAGE_PERFIS_KEY, JSON.stringify(perfis)); } catch (e) {} }
+            try { localStorage.setItem(STORAGE_PERFIS_KEY, JSON.stringify(perfis)); } catch (e) {}
+        }
         function calcularProximoEstado(niv, fas, idx) {
             let proxNiv = niv;
             let proxFas = fas;
@@ -829,20 +1006,27 @@ function tocarComemoracao() {
                 const qtdFigs = (p.figurinhas || []).length;
                 chip.innerText = `🧑‍🎓 ${p.nomeExibicao} (${qtdFigs}/34)`;
                 chip.title = `Selecionar ${p.nomeExibicao}`;
-                chip.onclick = () => { document.getElementById("inputNomeJogador").value = p.nomeExibicao; atualizarPreviewJogadorTelaInicial(); };
+                chip.onclick = () => {
+                    document.getElementById("inputNomeJogador").value = p.nomeExibicao;
+                    atualizarPreviewJogadorTelaInicial();
+                };
                 container.appendChild(chip);
             });
         }
         document.getElementById("inputNomeJogador").addEventListener("input", atualizarPreviewJogadorTelaInicial);
         document.getElementById("inputNomeJogador").addEventListener("keydown", (e) => { if (e.key === "Enter") comecarJogo(); });
-function atualizarContadorAlbum() {
-  const n = figurinhasDesbloqueadas.size;
-  $("contadorAlbumTop").innerText = $("qtdFiltroTodos").innerText = n;
-  document.querySelectorAll(".album-progresso").forEach(el => el.innerText = `📒 ${n} de 34 figurinhas`);
-}
-        function desbloquearProximaFigurinha(vogalPreferencial) {
-            const candidatasPreferenciais = TODAS_FIGURINHAS.filter( f => f.vogal === vogalPreferencial && !figurinhasDesbloqueadas.has(f.palavra) );
-            const candidatasGerais = TODAS_FIGURINHAS.filter( f => !figurinhasDesbloqueadas.has(f.palavra) );
+
+        function atualizarContadorAlbum() {
+            const n = figurinhasDesbloqueadas.size;
+            $("contadorAlbumTop").innerText = $("qtdFiltroTodos").innerText = n;
+            document.querySelectorAll(".album-progresso").forEach(el => el.innerText = `📒 ${n} de 34 figurinhas`);
+        }
+        function obterCategoriaFigurinhaAtual() {
+            return faseAtual === 2 ? "PALAVRINHAS" : obterVogalReferenciaAtual();
+        }
+        function desbloquearProximaFigurinha(categoriaPreferencial) {
+            const candidatasPreferenciais = TODAS_FIGURINHAS.filter(f => f.vogal === categoriaPreferencial && !figurinhasDesbloqueadas.has(f.palavra));
+            const candidatasGerais = TODAS_FIGURINHAS.filter(f => !figurinhasDesbloqueadas.has(f.palavra));
             const pool = candidatasPreferenciais.length > 0 ? candidatasPreferenciais : candidatasGerais;
             if (pool.length === 0) return null;
             const capaPreferencial = pool.find(f => f.destaqueCapa);
@@ -875,7 +1059,8 @@ function atualizarContadorAlbum() {
             renderizarGradeAlbum(null);
         }
         function abrirAlbum(palavraDestaque = null) {
-            jogoPausado = true;
+            if (jogoAtivo) pararFalaAtual();
+            definirPausa(true);
             document.getElementById("albumNomeJogador").innerText = nomeJogador;
             atualizarContadorAlbum();
             if (palavraDestaque) {
@@ -887,25 +1072,35 @@ function atualizarContadorAlbum() {
             renderizarGradeAlbum(palavraDestaque);
             modalAlbum.style.display = "flex";
         }
-        function abrirAlbumDaNovaFigurinha() { const destaque = ultimaFigurinhaConquistada ? ultimaFigurinhaConquistada.palavra : null; abrirAlbum(destaque); }
-function exibirFesta(fig) {
-  $("festaTitulo").innerText = `🎉 Parabéns, ${nomeJogador}!`;
-  $("festaSub").innerText = fig ? "Você ganhou esta figurinha!" : "Muito bem! Continue para ganhar figurinhas.";
-  $("festaFig").style.display = fig ? "flex" : "none";
-  if (fig) {
-    $("festaNumero").innerText = `Nº ${fig.numero}`;
-    $("festaNome").innerText = fig.palavra.toUpperCase();
-    $("festaEmoji").innerText = fig.icone;
-    carregarImagemComFallback($("festaImg"), fig.imgs, $("festaEmoji"));
-    $("festaFig").onclick = () => tocarPronunciaFigurinha(fig);
-  }
-  atualizarContadorAlbum();
-  modalFesta.style.display = "flex";
-  tocarComemoracao();
-  festejar({ particleCount: 140, spread: 95, origin: { y: 0.45 } });
-}
-function fecharFesta() { sonsFesta.forEach(a => a.pause()); modalFesta.style.display = "none"; modalRodada.style.display = "flex"; }
-function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
+        function abrirAlbumDaNovaFigurinha() {
+            const destaque = ultimaFigurinhaConquistada ? ultimaFigurinhaConquistada.palavra : null;
+            abrirAlbum(destaque);
+        }
+        function exibirFesta(fig) {
+            $("festaTitulo").innerText = `🎉 Parabéns, ${nomeJogador}!`;
+            $("festaSub").innerText = fig ? "Você ganhou esta figurinha!" : "Muito bem! Continue para ganhar figurinhas.";
+            $("festaFig").style.display = fig ? "flex" : "none";
+            if (fig) {
+                $("festaNumero").innerText = `Nº ${fig.numero}`;
+                $("festaNome").innerText = fig.palavra.toUpperCase();
+                $("festaEmoji").innerText = fig.icone;
+                carregarImagemComFallback($("festaImg"), fig.imgs, $("festaEmoji"));
+                $("festaFig").onclick = () => tocarPronunciaFigurinha(fig);
+            }
+            atualizarContadorAlbum();
+            modalFesta.style.display = "flex";
+            tocarComemoracao();
+            festejar({ particleCount: 140, spread: 95, origin: { y: 0.45 } });
+        }
+        function fecharFesta() {
+            festaSomCancelado = true;
+            sonsFesta.forEach(a => {
+                try { a.pause(); a.currentTime = 0; } catch (e) {}
+            });
+            modalFesta.style.display = "none";
+            modalRodada.style.display = "flex";
+        }
+        function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
         function renderizarGradeAlbum(palavraDestaque) {
             const grid = document.getElementById("albumGrid");
             grid.innerHTML = "";
@@ -983,8 +1178,13 @@ function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
         }
         function fecharAlbum() {
             modalAlbum.style.display = "none";
-            if (modalRodada.style.display !== "flex" && modalFesta.style.display !== "flex") {
-                jogoPausado = false;
+            if (
+                modalRodada.style.display !== "flex" &&
+                modalFesta.style.display !== "flex" &&
+                modalSeletor.style.display !== "flex" &&
+                modalInicio.style.display !== "flex"
+            ) {
+                definirPausa(false);
             }
         }
         function obterChaveRecorde() {
@@ -1001,10 +1201,16 @@ function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
         function registrarNoRanking(nome, cofreTotal, nomeNivel) {
             if (cofreTotal <= 0) return obterRanking();
             let ranking = obterRanking();
-            const existenteIdx = ranking.findIndex(r => r.nome.toLowerCase() === nome.toLowerCase());
+            const chaveNome = normalizarChaveJogador(nome);
+            const nomeLimpo = String(nome).trim();
+            const existenteIdx = ranking.findIndex(r => normalizarChaveJogador(r.nome) === chaveNome);
             if (existenteIdx >= 0) {
-                if (cofreTotal >= ranking[existenteIdx].moedas) { ranking[existenteIdx] = { nome, moedas: cofreTotal, nivel: nomeNivel }; }
-            } else { ranking.push({ nome, moedas: cofreTotal, nivel: nomeNivel }); }
+                if (cofreTotal >= ranking[existenteIdx].moedas) {
+                    ranking[existenteIdx] = { nome: nomeLimpo, moedas: cofreTotal, nivel: nomeNivel };
+                }
+            } else {
+                ranking.push({ nome: nomeLimpo, moedas: cofreTotal, nivel: nomeNivel });
+            }
             ranking.sort((a, b) => b.moedas - a.moedas);
             ranking = ranking.slice(0, 5);
             try {
@@ -1014,10 +1220,15 @@ function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
         }
         function obterRanking() { try { return JSON.parse(localStorage.getItem("parque_vogais_ranking_moedas_top5") || "[]"); } catch (e) { return []; } }
         function definirTempoRodada(segundos) {
+            const mudou = tempoConfigurado !== segundos;
             tempoConfigurado = segundos;
             document.querySelectorAll('.tempo-btn').forEach(btn => {
                 btn.classList.toggle('ativo', Number(btn.dataset.tempo) === segundos);
             });
+            if (mudou && jogoAtivo && modalSeletor.style.display === "flex") {
+                reiniciarAoFecharSeletor = true;
+                $("btnFecharSeletor").innerText = "🔄 Aplicar Tempo e Reiniciar";
+            }
         }
         function obterNivelObj() { return NIVEIS_DIFICULDADE.find(n => n.id === nivelAtual) || NIVEIS_DIFICULDADE[0]; }
         function obterModoGrafiaAtual() {
@@ -1068,16 +1279,30 @@ function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
             }
             atualizarContadorAlbum();
             document.getElementById("hudNomeJogador").innerText = nomeJogador;
-            }
-        function comecarJogo() { carregarJogador(); modalInicio.style.display = "none"; getAudioCtx(); iniciarRodada(); }
+        }
+        function comecarJogo() {
+            carregarJogador();
+            jogadorSessaoAtiva = true;
+            estadoSalvoPosRodada = null;
+            modalInicio.style.display = "none";
+            getAudioCtx();
+            iniciarRodada();
+        }
         function abrirAlbumDoInicio() { carregarJogador(); abrirAlbum(); }
         function sairParaTelaInicial() {
-            if (jogoAtivo || figurinhasDesbloqueadas.size > 0 || moedasTotais > 0) { salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo); }
+            if (jogadorSessaoAtiva && (jogoAtivo || estadoSalvoPosRodada || figurinhasDesbloqueadas.size > 0 || moedasTotais > 0)) {
+                const estado = obterEstadoParaSalvarAoSair();
+                salvarProgressoJogador(nomeJogador, estado.nivel, estado.fase, estado.indice);
+            }
             jogoAtivo = false;
-            jogoPausado = false;
+            jogadorSessaoAtiva = false;
+            estadoSalvoPosRodada = null;
+            reiniciarAoFecharSeletor = false;
+            definirPausa(false);
             clearInterval(intervaloGerador);
             clearInterval(intervaloTimer);
-                        pararFalaAtual();
+            limparTimersOndaInicial();
+            pararFalaAtual();
             ceuBaloes.innerHTML = "";
             modalFesta.style.display = "none";
             modalRodada.style.display = "none";
@@ -1090,7 +1315,10 @@ function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
         }
         function voltarParaPaginaVogais(e) {
             if (e) e.preventDefault();
-            if (jogoAtivo || figurinhasDesbloqueadas.size > 0 || moedasTotais > 0) { salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo); }
+            if (jogadorSessaoAtiva && (jogoAtivo || estadoSalvoPosRodada || figurinhasDesbloqueadas.size > 0 || moedasTotais > 0)) {
+                const estado = obterEstadoParaSalvarAoSair();
+                salvarProgressoJogador(nomeJogador, estado.nivel, estado.fase, estado.indice);
+            }
             festejar({ particleCount: 70, spread: 70, origin: { y: 0.3 } });
             if (document.fullscreenElement) {
                 const separador = URL_VOLTAR_VOGAIS.includes('?') ? '&' : '?';
@@ -1113,17 +1341,23 @@ function abrirAlbumDaFesta() { fecharFesta(); abrirAlbumDaNovaFigurinha(); }
                 pararFalaAtual();
             } else {
                 reproduzirAudioCandidatos("sfx_sons_ativados", ["sons_ativados.ogg"], null, false);
-                if (jogoAtivo) setTimeout(() => falarInstrucaoAtual(), 900);
+                if (jogoAtivo && !jogoPausado) {
+                    if (timerSequenciaFala) clearTimeout(timerSequenciaFala);
+                    timerSequenciaFala = setTimeout(() => {
+                        if (audioEnabled && jogoAtivo && !jogoPausado) falarInstrucaoAtual();
+                    }, 900);
+                }
             }
         }
-function irPara(nivel, fase, indice) {
-  [nivelAtual, faseAtual, indiceAlvo] = [nivel, fase, indice];
-  salvarProgressoJogador(nomeJogador, nivel, fase, indice);
-  modalSeletor.style.display = "none";
-  iniciarRodada();
-}
-const irParaNivel = n => irPara(n, 1, 0);
-const irParaFase = f => irPara(nivelAtual, f, 0);
+        function irPara(nivel, fase, indice) {
+            [nivelAtual, faseAtual, indiceAlvo] = [nivel, fase, indice];
+            reiniciarAoFecharSeletor = false;
+            salvarProgressoJogador(nomeJogador, nivel, fase, indice);
+            modalSeletor.style.display = "none";
+            iniciarRodada();
+        }
+        const irParaNivel = n => irPara(n, 1, 0);
+        const irParaFase = f => irPara(nivelAtual, f, 0);
         function obterAlvoTextoPrincipal() {
             if (faseAtual === 1) return VOGAIS[indiceAlvo];
             if (faseAtual === 2) return PALAVRINHAS[indiceAlvo].texto;
@@ -1155,7 +1389,9 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
                     : "🎈 Estoure a letra";
             } else if (faseAtual === 2) {
                 elTextoComando.innerText = "💬 Estoure a palavrinha";
-            } else { elTextoComando.innerText = "📖 Palavras com"; }
+            } else {
+                elTextoComando.innerText = "📖 Palavras com";
+            }
             elLetraAlvo.innerText = nivelObj.modo === "mista"
                 ? `${raw.toUpperCase()} • ${raw.toLowerCase()}`
                 : formatarTextoGrafia(raw, modoExibicaoAlvo);
@@ -1175,7 +1411,9 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
             const percentual = Math.min(100, Math.max(0, (tempoRestante / tempoConfigurado) * 100));
             timerBarra.style.width = `${percentual}%`;
             timerPill.classList.remove("aviso-tempo", "tempo-critico");
-            if (tempoRestante <= 5) { timerPill.classList.add("tempo-critico"); } else if (tempoRestante <= 10) { timerPill.classList.add("aviso-tempo"); } }
+            if (tempoRestante <= 5) { timerPill.classList.add("tempo-critico"); }
+            else if (tempoRestante <= 10) { timerPill.classList.add("aviso-tempo"); }
+        }
         function atualizarHUDPlacar(animarMoedas = false) {
             const moedasPill = document.getElementById("moedasPill");
             const comboBadge = document.getElementById("comboBadge");
@@ -1184,7 +1422,9 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
             if (comboAtual >= 2) {
                 comboBadge.innerText = `🔥 ${comboAtual}x`;
                 comboBadge.classList.add("visivel");
-            } else { comboBadge.classList.remove("visivel"); }
+            } else {
+                comboBadge.classList.remove("visivel");
+            }
             if (animarMoedas) {
                 moedasPill.classList.remove("bump");
                 void moedasPill.offsetWidth;
@@ -1208,6 +1448,10 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
         function iniciarRodada() {
             clearInterval(intervaloGerador);
             clearInterval(intervaloTimer);
+            limparTimersOndaInicial();
+            pararFalaAtual();
+            estadoSalvoPosRodada = null;
+            reiniciarAoFecharSeletor = false;
             modalFesta.style.display = "none";
             modalRodada.style.display = "none";
             ceuBaloes.innerHTML = "";
@@ -1219,7 +1463,7 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
             balaoDouradoJaGeradoNaRodada = false;
             tempoRestante = tempoConfigurado;
             jogoAtivo = true;
-            jogoPausado = false;
+            definirPausa(false);
             if (faseAtual === 3) { prepararFilaPalavrasFase3(VOGAIS[indiceAlvo]); }
             atualizarExibicaoAlvo();
             atualizarHUDTimer();
@@ -1245,13 +1489,21 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
                 if (tempoRestante > 0 && tempoRestante <= 5) { tocarTickTempo(); }
                 if (tempoRestante <= 0) { encerrarRodadaPorTempo(); }
             }, 1000);
-            setTimeout(() => falarInstrucaoAtual(), 200);
+            timerSequenciaFala = setTimeout(() => {
+                if (audioEnabled && jogoAtivo && !jogoPausado) falarInstrucaoAtual();
+            }, 200);
         }
         function gerarOndaInicial() {
+            limparTimersOndaInicial();
             const qtdInicial = window.innerWidth < 768 ? 5 : 7;
             const lista = [true, true, true, true, false, false, false].slice(0, qtdInicial);
             lista.sort(() => Math.random() - 0.5);
-            lista.forEach((isAlvo, idx) => { setTimeout(() => { if (jogoAtivo) criarBalao(isAlvo, false); }, idx * 280); });
+            lista.forEach((isAlvo, idx) => {
+                const tid = setTimeout(() => {
+                    if (jogoAtivo && !jogoPausado) criarBalao(isAlvo, false);
+                }, idx * 280);
+                timersOndaInicial.push(tid);
+            });
         }
         function sortearItemBalao(isAlvo) {
             if (faseAtual === 1) {
@@ -1333,10 +1585,14 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
                 if (!jogoAtivo || jogoPausado || container.classList.contains("estourando")) return;
                 const clientX = e.touches ? e.touches[0].clientX : e.clientX;
                 const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                if (isAlvo) { tratarAcerto(container, itemObj, clientX, clientY, isDourado); } else { tratarErro(container, itemObj, clientX, clientY, modoDoBalao); } };
+                if (isAlvo) { tratarAcerto(container, itemObj, clientX, clientY, isDourado); }
+                else { tratarErro(container, itemObj, clientX, clientY, modoDoBalao); }
+            };
             container.addEventListener("click", aoEstourar);
             container.addEventListener("touchstart", aoEstourar, { passive: false });
-            container.addEventListener("animationend", () => container.remove());
+            container.addEventListener("animationend", (e) => {
+                if (e.animationName === "subirBalao") container.remove();
+            });
             ceuBaloes.appendChild(container);
         }
         function tratarAcerto(balaoEl, itemObj, x, y, isDourado) {
@@ -1355,9 +1611,9 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
                 moedasGanhas += 15;
                 tempoRestante = Math.min(tempoConfigurado + 15, tempoRestante + 5);
                 atualizarHUDTimer();
-                const novaFig = desbloquearProximaFigurinha(obterVogalReferenciaAtual());
+                const novaFig = desbloquearProximaFigurinha(obterCategoriaFigurinhaAtual());
                 if (novaFig) {
-                    mostrarFeedback(`🎁 Balão Dourado! +25 🪙, +5s e Figurinha "${novaFig.palavra}"!`, true);
+                    mostrarFeedback(`🎁 Balão Dourado! +${moedasGanhas} 🪙, +5s e Figurinha "${novaFig.palavra}"!`, true);
                 } else {
                     mostrarFeedback(`🎁 Balão Dourado! +${moedasGanhas} 🪙 e +5 segundos!`, true);
                 }
@@ -1380,10 +1636,10 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
                 : comboAtual >= 2 ? `+${moedasGanhas} 🪙🔥` : `+${moedasGanhas} 🪙`;
             mostrarPontoFlutuante(posX, posY, textoPopup, isDourado ? "bonus" : "positivo");
             festejar({
-                    particleCount: isDourado ? 45 : 18,
-                    spread: isDourado ? 75 : 50,
-                    origin: { x: posX / window.innerWidth, y: posY / window.innerHeight }
-                });
+                particleCount: isDourado ? 45 : 18,
+                spread: isDourado ? 75 : 50,
+                origin: { x: posX / window.innerWidth, y: posY / window.innerHeight }
+            });
             tocarPronunciaItem(itemObj);
         }
         function tratarErro(balaoEl, itemErradoObj, x, y, modoDoBalao) {
@@ -1396,6 +1652,8 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
             atualizarHUDPlacar(false);
             const rect = balaoEl.getBoundingClientRect();
             mostrarPontoFlutuante(x || rect.left + 40, y || rect.top + 40, "-5 🪙", "negativo");
+            balaoEl.classList.remove("erro-anim");
+            void balaoEl.offsetWidth;
             balaoEl.classList.add("erro-anim");
             setTimeout(() => balaoEl.classList.remove("erro-anim"), 420);
             const textoErrado = formatarTextoGrafia(itemErradoObj.texto, modoDoBalao);
@@ -1409,41 +1667,52 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
         }
         function encerrarRodadaPorTempo() {
             jogoAtivo = false;
+            definirPausa(false);
             clearInterval(intervaloGerador);
             clearInterval(intervaloTimer);
+            limparTimersOndaInicial();
             const nivelObj = obterNivelObj();
             const bateuRecorde = salvarRecordeSeMaior(moedasRodada);
             const rankingAtualizado = registrarNoRanking(nomeJogador, moedasTotais, nivelObj.nome);
             ultimaFigurinhaConquistada = null;
-            if (moedasRodada >= 20) { ultimaFigurinhaConquistada = desbloquearProximaFigurinha(obterVogalReferenciaAtual()); }
-            const proximoEstado = calcularProximoEstado(nivelAtual, faseAtual, indiceAlvo);
+            if (moedasRodada >= 20) {
+                ultimaFigurinhaConquistada = desbloquearProximaFigurinha(obterCategoriaFigurinhaAtual());
+            }
+            const etapaSuperada = acertosRodada > 0;
+            const proximoEstado = etapaSuperada
+                ? calcularProximoEstado(nivelAtual, faseAtual, indiceAlvo)
+                : { nivel: nivelAtual, fase: faseAtual, indice: indiceAlvo };
+            estadoSalvoPosRodada = proximoEstado;
             salvarProgressoJogador(nomeJogador, proximoEstado.nivel, proximoEstado.fase, proximoEstado.indice);
-            prepararModalScore(bateuRecorde, rankingAtualizado, ultimaFigurinhaConquistada, proximoEstado);
+            prepararModalScore(bateuRecorde, rankingAtualizado, ultimaFigurinhaConquistada, proximoEstado, etapaSuperada);
             pararFalaAtual();
-            if (moedasRodada > 0 || acertosRodada > 0) exibirFesta(ultimaFigurinhaConquistada);
+            if (etapaSuperada) exibirFesta(ultimaFigurinhaConquistada);
             else modalRodada.style.display = "flex";
         }
-        function prepararModalScore(bateuRecorde, rankingAtualizado, novaFigurinhaConquistada, proximoEstado) {
+        function prepararModalScore(bateuRecorde, rankingAtualizado, novaFigurinhaConquistada, proximoEstado, etapaSuperada) {
             const nivelObj = obterNivelObj();
             const fatorTempo = tempoConfigurado / 30;
-            let estrelas = "⭐";
+            let estrelas = etapaSuperada ? "⭐" : "💪";
             if (moedasRodada >= Math.round(110 * fatorTempo)) estrelas = "⭐⭐⭐";
             else if (moedasRodada >= Math.round(55 * fatorTempo)) estrelas = "⭐⭐";
             const totalTentativas = acertosRodada + errosRodada;
-            const precisao = totalTentativas > 0 ? Math.round((acertosRodada / totalTentativas) * 100) : 100;
-            const isFimNivelAtual = (faseAtual === 3 && indiceAlvo >= VOGAIS.length - 1);
+            const precisao = totalTentativas > 0 ? Math.round((acertosRodada / totalTentativas) * 100) : 0;
+            const isFimNivelAtual = etapaSuperada && (faseAtual === 3 && indiceAlvo >= VOGAIS.length - 1);
             const isFimJogoCompleto = (nivelAtual === 5 && isFimNivelAtual);
-            document.getElementById("rodada-icone").innerText = isFimJogoCompleto ? "👑🏆🎉" : isFimNivelAtual ? "🎖️🚀" : "🪙🎉";
-            document.getElementById("rodada-titulo").innerText = isFimJogoCompleto
-                ? "Você é Grande Mestre!"
-                : isFimNivelAtual
-                    ? `Nível ${nivelObj.nome} Concluído!`
-                    : "Etapa Concluída!";
+            document.getElementById("rodada-icone").innerText = !etapaSuperada ? "⏱️💪" : isFimJogoCompleto ? "👑🏆🎉" : isFimNivelAtual ? "🎖️🚀" : "🪙🎉";
+            document.getElementById("rodada-titulo").innerText = !etapaSuperada
+                ? "Quase lá! Tente de novo"
+                : isFimJogoCompleto
+                    ? "Você é Grande Mestre!"
+                    : isFimNivelAtual
+                        ? `Nível ${nivelObj.nome} Concluído!`
+                        : "Etapa Concluída!";
             document.getElementById("res-banner-jogador").innerText =
                 `🧑‍🎓 ${nomeJogador} • ${moedasRodada} 🪙 na etapa (Cofre: ${moedasTotais} 🪙)`;
-            document.getElementById("rodada-subtitulo").innerText = `Concluído: ${obterNomeDesafioAtual()} • ${tempoConfigurado}s`;
-            document.getElementById("res-proximo-passo-salvo").innerText =
-                `💾 Próxima etapa salva para ${nomeJogador}: ${descreverEtapa(proximoEstado.nivel, proximoEstado.fase, proximoEstado.indice)}`;
+            document.getElementById("rodada-subtitulo").innerText = `${etapaSuperada ? "Concluído" : "Tentativa"}: ${obterNomeDesafioAtual()} • ${tempoConfigurado}s`;
+            document.getElementById("res-proximo-passo-salvo").innerText = etapaSuperada
+                ? `💾 Próxima etapa salva para ${nomeJogador}: ${descreverEtapa(proximoEstado.nivel, proximoEstado.fase, proximoEstado.indice)}`
+                : `💾 Etapa mantida para ${nomeJogador}: ${descreverEtapa(proximoEstado.nivel, proximoEstado.fase, proximoEstado.indice)} (acerte ao menos 1 balão para avançar!)`;
             document.getElementById("rodada-estrelas").innerText = estrelas;
             document.getElementById("rodada-novo-recorde").style.display = bateuRecorde ? "inline-block" : "none";
             document.getElementById("btnAlbumScoreTitulo").innerText = `Álbum de ${nomeJogador} (${figurinhasDesbloqueadas.size}/34)`;
@@ -1461,9 +1730,10 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
             if (rankingAtualizado.length === 0) {
                 listaRanking.innerHTML = `<div class="ranking-linha">Junte moedas para entrar no pódio!</div>`;
             } else {
+                const chaveAtual = normalizarChaveJogador(nomeJogador);
                 rankingAtualizado.forEach((item, idx) => {
                     const row = document.createElement("div");
-                    const isAtual = item.nome.toLowerCase() === nomeJogador.toLowerCase();
+                    const isAtual = normalizarChaveJogador(item.nome) === chaveAtual;
                     row.className = "ranking-linha" + (isAtual ? " destaque-atual" : "");
                     row.innerHTML = `
                         <span>${medalhas[idx] || "•"} <strong>${escaparHTML(item.nome)}</strong> <small>(${escaparHTML(item.nivel)})</small></span>
@@ -1478,9 +1748,14 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
             } else if (isFimNivelAtual) {
                 const proxNivel = NIVEIS_DIFICULDADE[nivelAtual];
                 btnProximo.innerText = `🚀 Ir para ${proxNivel.icone} ${proxNivel.nome}`;
-            } else { btnProximo.innerText = "➡️ Próximo Desafio"; }
+            } else {
+                btnProximo.innerText = "➡️ Próximo Desafio";
+            }
         }
-        function repetirRodadaAtual() { salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo); iniciarRodada(); }
+        function repetirRodadaAtual() {
+            salvarProgressoJogador(nomeJogador, nivelAtual, faseAtual, indiceAlvo);
+            iniciarRodada();
+        }
         function avancarProximoDesafio() {
             const proximo = calcularProximoEstado(nivelAtual, faseAtual, indiceAlvo);
             nivelAtual = proximo.nivel;
@@ -1507,24 +1782,38 @@ const irParaFase = f => irPara(nivelAtual, f, 0);
             document.body.appendChild(div);
             setTimeout(() => div.remove(), 1100);
         }
-function abrirSeletor() {
-  jogoPausado = true;
-  const nivel = obterNivelObj();
-  const modo = nivel.modo === "mista" ? "maiusc-forma" : nivel.modo;
-  const preencher = (id, lista, rotulo, acao) => $(id).replaceChildren(...lista.map((item, i) => {
-    const btn = document.createElement("button");
-    btn.className = "opcao-btn";
-    btn.innerText = rotulo(item);
-    btn.onclick = () => acao(item, i);
-    return btn;
-  }));
-  preencher("gridNiveis", NIVEIS_DIFICULDADE, n => `${n.icone} ${n.rotuloCurto}`, n => irPara(n.id, faseAtual, indiceAlvo));
-  preencher("gridVogais", VOGAIS, v => formatarTextoGrafia(v, modo), (_, i) => irPara(nivelAtual, 1, i));
-  preencher("gridPalavras", PALAVRINHAS, p => formatarTextoGrafia(p.texto, modo), (_, i) => irPara(nivelAtual, 2, i));
-  preencher("gridIniciais", VOGAIS, v => `${CONJUNTO_PALAVRAS_VOGAIS[v][0].icone} ${formatarTextoGrafia(v, modo)}`, (_, i) => irPara(nivelAtual, 3, i));
-  modalSeletor.style.display = "flex";
-}
-        function fecharSeletor() { modalSeletor.style.display = "none"; jogoPausado = false; }
+        function abrirSeletor() {
+            pararFalaAtual();
+            definirPausa(true);
+            reiniciarAoFecharSeletor = false;
+            $("btnFecharSeletor").innerText = "❌ Voltar ao Jogo";
+            document.querySelectorAll('.tempo-btn').forEach(btn => {
+                btn.classList.toggle('ativo', Number(btn.dataset.tempo) === tempoConfigurado);
+            });
+            const nivel = obterNivelObj();
+            const modo = nivel.modo === "mista" ? "maiusc-forma" : nivel.modo;
+            const preencher = (id, lista, rotulo, acao) => $(id).replaceChildren(...lista.map((item, i) => {
+                const btn = document.createElement("button");
+                btn.className = "opcao-btn";
+                btn.innerText = rotulo(item);
+                btn.onclick = () => acao(item, i);
+                return btn;
+            }));
+            preencher("gridNiveis", NIVEIS_DIFICULDADE, n => `${n.icone} ${n.rotuloCurto}`, n => irPara(n.id, faseAtual, indiceAlvo));
+            preencher("gridVogais", VOGAIS, v => formatarTextoGrafia(v, modo), (_, i) => irPara(nivelAtual, 1, i));
+            preencher("gridPalavras", PALAVRINHAS, p => formatarTextoGrafia(p.texto, modo), (_, i) => irPara(nivelAtual, 2, i));
+            preencher("gridIniciais", VOGAIS, v => `${CONJUNTO_PALAVRAS_VOGAIS[v][0].icone} ${formatarTextoGrafia(v, modo)}`, (_, i) => irPara(nivelAtual, 3, i));
+            modalSeletor.style.display = "flex";
+        }
+        function fecharSeletor() {
+            modalSeletor.style.display = "none";
+            if (reiniciarAoFecharSeletor && jogoAtivo) {
+                reiniciarAoFecharSeletor = false;
+                iniciarRodada();
+            } else {
+                definirPausa(false);
+            }
+        }
         const cursorAgulha = document.getElementById("cursorAgulha");
         let mouseX = -100, mouseY = -100, furando = false, framePendente = false;
         function atualizarPosicaoAgulha() {
@@ -1547,7 +1836,16 @@ function abrirSeletor() {
             setTimeout(() => elLetraAlvo.classList.remove("pulsando"), 300);
             falarInstrucaoAtual();
         });
-        window.onload = () => { if (window.speechSynthesis) window.speechSynthesis.getVoices(); renderizarChipsJogadoresSalvos(); atualizarPreviewJogadorTelaInicial(); };
+        window.onload = () => {
+            if (window.speechSynthesis) {
+                window.speechSynthesis.getVoices();
+                if ("onvoiceschanged" in window.speechSynthesis) {
+                    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+                }
+            }
+            renderizarChipsJogadoresSalvos();
+            atualizarPreviewJogadorTelaInicial();
+        };
     </script>
 </body>
 </html>
