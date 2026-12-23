@@ -1289,7 +1289,18 @@ body { font-family: 'Comic Neue', 'Segoe UI', Tahoma, sans-serif; background: li
             getAudioCtx();
             iniciarRodada();
         }
-        function abrirAlbumDoInicio() { carregarJogador(); abrirAlbum(); }
+        function abrirAlbumDoInicio() {
+            const input = $("inputNomeJogador");
+            if (!input.value.trim()) {
+                $("statusJogadorPreview").innerText = "✏️ Escreva seu nome e toque no álbum de novo!";
+                input.scrollIntoView({ behavior: "smooth", block: "center" });
+                input.focus();
+                falarVozTTS("Escreva seu nome para abrir o álbum");
+                return;
+            }
+            carregarJogador();
+            abrirAlbum();
+        }
         function sairParaTelaInicial() {
             if (jogadorSessaoAtiva && (jogoAtivo || estadoSalvoPosRodada || figurinhasDesbloqueadas.size > 0 || moedasTotais > 0)) {
                 const estado = obterEstadoParaSalvarAoSair();
