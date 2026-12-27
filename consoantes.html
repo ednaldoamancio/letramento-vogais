@@ -3,22 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>🎒 Escola das Consoantes · Aventuras Ortográficas ✨</title>
-    <!-- Novas fontes divertidas e arredondadas para crianças -->
+    <title>🎨 Escola das Consoantes · Livro Bobbie Goods ✨</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
+        :root {
+            --azul-claro: #E0F2FE;
+            --azul-medio: #38BDF8;
+            --azul-escuro: #0284C7;
+            --rosa-claro: #FCE7F3;
+            --rosa-medio: #F472B6;
+            --rosa-escuro: #DB2777;
+            --lilas-claro: #F3E8FF;
+            --lilas-medio: #C084FC;
+            --roxo-medio: #9333EA;
+            --roxo-escuro: #6B21A8;
+            --roxo-profundo: #3B0764;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
-        
+
         body {
             min-height: 100vh;
-            /* Fundo alegre e ensolarado (Normal) */
-            background: linear-gradient(145deg, #FFF9C4 0%, #FFCC80 100%);
+            background: linear-gradient(145deg, #E0F2FE 0%, #F3E8FF 48%, #FCE7F3 100%);
             font-family: 'Nunito', sans-serif;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
             position: relative;
             overflow-x: hidden;
             transition: background 0.8s ease;
@@ -37,16 +49,10 @@
             color: #C62828;
             text-shadow: 3px 3px 0 #FFEBEE, 5px 5px 0px rgba(0,0,0,0.12);
         }
-        body.tema-natal .menu-subtitulo {
-            color: #2E7D32;
-        }
+        body.tema-natal .menu-subtitulo { color: #2E7D32; }
         body.tema-natal .question-area {
             background: #1B4332;
             border-color: #B71C1C;
-        }
-        body.tema-natal .palavra-incompleta {
-            border-color: #D4AF37;
-            box-shadow: 0 6px 0 #D4AF37;
         }
         body.tema-natal .btn-tema {
             background: #C62828;
@@ -54,9 +60,7 @@
             box-shadow: 0 4px 0 #8E0000;
             color: #FFFFFF;
         }
-        body.tema-natal .floco-neve {
-            display: block;
-        }
+        body.tema-natal .floco-neve { display: block; }
 
         .floco-neve {
             display: none;
@@ -74,282 +78,544 @@
             0% { transform: translateY(0) rotate(0deg); }
             100% { transform: translateY(115vh) rotate(360deg); }
         }
-        
-        .bg-emoji { position: fixed; font-size: 70px; opacity: 0.35; pointer-events: none; z-index: 0; transition: all 0.5s; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+
+        .bg-emoji { position: fixed; font-size: 70px; opacity: 0.3; pointer-events: none; z-index: 0; transition: all 0.5s; }
         #bg-emoji-esq { bottom: 15px; left: 15px; }
         #bg-emoji-dir { top: 25px; right: 25px; }
-        
-        .flutuante { position: fixed; pointer-events: none; z-index: 1; font-size: 32px; animation: flutuarBrinquedo 10s infinite ease-in-out; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.15)); }
-        @keyframes flutuarBrinquedo { 
-            0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; } 
+
+        .flutuante { position: fixed; pointer-events: none; z-index: 1; font-size: 32px; animation: flutuarBrinquedo 10s infinite ease-in-out; }
+        @keyframes flutuarBrinquedo {
+            0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
             10% { opacity: 0.8; }
-            50% { transform: translateY(-40px) rotate(15deg) scale(1.1); } 
+            50% { transform: translateY(-40px) rotate(15deg) scale(1.1); }
             90% { opacity: 0.8; }
-            100% { transform: translateY(-80px) rotate(-10deg) scale(0.9); opacity: 0; } 
+            100% { transform: translateY(-80px) rotate(-10deg) scale(0.9); opacity: 0; }
         }
-        
+
         .container-principal {
-            max-width: 850px; 
-            width: 100%; 
-            background: #ffffff;
-            border-radius: 35px; 
-            padding: 30px; 
-            box-shadow: 0 15px 0px rgba(0, 0, 0, 0.1), 0 20px 40px rgba(0,0,0,0.1); 
-            border: 6px solid #FF9800;
-            position: relative; 
+            max-width: 920px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 35px;
+            padding: 28px;
+            box-shadow: 0 14px 0px rgba(107, 33, 168, 0.14), 0 20px 42px rgba(107, 33, 168, 0.18);
+            border: 6px solid var(--lilas-medio);
+            position: relative;
             z-index: 10;
             transition: border-color 0.5s, box-shadow 0.5s, background 0.5s;
         }
-        
-        .tela { display: none; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        .tela { display: none; animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .tela.ativa { display: block; }
-        
-        @keyframes popIn { 
-            from { opacity: 0; transform: scale(0.9) translateY(20px); } 
-            to { opacity: 1; transform: scale(1) translateY(0); } 
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.94) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
-        
-        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
-        .botoes-nav { display: flex; gap: 8px; flex-wrap: wrap; }
-        .controles-direita { display: flex; gap: 8px; flex-wrap: wrap; }
-        
-        .btn-geral { 
-            font-family: 'Fredoka', sans-serif; 
-            font-weight: 600; 
-            padding: 10px 16px; 
-            border-radius: 20px; 
-            font-size: 0.95rem; 
-            cursor: pointer; 
-            transition: 0.2s; 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 6px; 
-            text-decoration: none; 
+
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .botoes-nav, .controles-direita { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+        .btn-geral {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            padding: 9px 15px;
+            border-radius: 18px;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
             border: 3px solid;
-            color: #333;
         }
-        .btn-geral:active { transform: translateY(4px); box-shadow: 0 0px 0 transparent !important; }
-        
-        .btn-voltar { background: #E8F5E9; border-color: #4CAF50; box-shadow: 0 4px 0 #4CAF50; color: #2E7D32; }
-        .btn-link-extra { background: #FCE4EC; border-color: #E91E63; box-shadow: 0 4px 0 #E91E63; color: #C2185B; }
-        .btn-acao-jogo { background: #FFF9C4; border-color: #FBC02D; box-shadow: 0 4px 0 #FBC02D; color: #F57F17; }
-        .btn-tema { background: #FFEBEE; border-color: #D32F2F; box-shadow: 0 4px 0 #D32F2F; color: #B71C1C; }
-        .btn-fullscreen { background: #E1F5FE; border-color: #03A9F4; box-shadow: 0 4px 0 #03A9F4; color: #0277BD; }
-        .btn-musica { background: #FFF3E0; border-color: #FF9800; box-shadow: 0 4px 0 #FF9800; color: #E65100; }
-        
-        .menu-titulo { 
-            text-align: center; 
-            font-family: 'Fredoka', sans-serif; 
-            color: #2196F3; 
-            font-size: 2.8rem; 
-            margin-bottom: 5px; 
+        .btn-geral:active { transform: translateY(4px); box-shadow: 0 0 0 transparent !important; }
+
+        .btn-voltar { background: var(--azul-claro); border-color: var(--azul-escuro); box-shadow: 0 4px 0 var(--azul-escuro); color: #0369A1; }
+        .btn-livro { background: var(--rosa-claro); border-color: var(--rosa-escuro); box-shadow: 0 4px 0 var(--rosa-escuro); color: #9D174D; }
+        .btn-acao-jogo { background: var(--lilas-claro); border-color: var(--roxo-medio); box-shadow: 0 4px 0 var(--roxo-medio); color: var(--roxo-escuro); }
+        .btn-tema { background: #F5F3FF; border-color: #7C3AED; box-shadow: 0 4px 0 #7C3AED; color: #5B21B6; }
+        .btn-fullscreen { background: #E0F2FE; border-color: #0284C7; box-shadow: 0 4px 0 #0284C7; color: #075985; }
+        .btn-musica { background: #FDF2F8; border-color: #DB2777; box-shadow: 0 4px 0 #DB2777; color: #9D174D; }
+
+        .menu-titulo {
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            color: var(--roxo-escuro);
+            font-size: 2.5rem;
+            margin-bottom: 6px;
             font-weight: 700;
-            text-shadow: 3px 3px 0 #B3E5FC, 5px 5px 0px rgba(0,0,0,0.1); 
-            transition: color 0.5s, text-shadow 0.5s;
+            text-shadow: 3px 3px 0 #FBCFE8, 5px 5px 0 rgba(56, 189, 248, 0.25);
         }
-        
-        .menu-subtitulo { 
-            text-align: center; 
-            color: #FF4081; 
-            font-family: 'Comic Neue', cursive; 
-            font-size: 1.6rem; 
+        .menu-subtitulo {
+            text-align: center;
+            color: var(--rosa-escuro);
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.35rem;
             font-weight: bold;
-            margin-bottom: 30px; 
-            transition: color 0.5s;
+            margin-bottom: 18px;
         }
-        
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
-        
-        /* ESTILOS DOS CARDS INFANTIS COLORIDOS */
-        .card-aventura { 
-            border-radius: 25px; 
-            padding: 25px 20px; 
-            text-align: center; 
-            cursor: pointer; 
-            transition: 0.3s; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            gap: 12px; 
+
+        /* ===== DESTAQUE DA CAPA DO LIVRO BOBBIE GOODS ===== */
+        #capa-livro-destaque {
+            background: none;
+            border: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 14px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.12rem;
+            color: var(--roxo-escuro);
+        }
+        #capa-livro-destaque img {
+            width: min(68vw, 290px);
+            max-height: 36vh;
+            object-fit: contain;
+            border-radius: 16px;
+            border: 5px solid #FFFFFF;
+            transform: rotate(-3deg);
+            filter: drop-shadow(0 10px 18px rgba(107, 33, 168, 0.35));
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        #capa-livro-destaque:hover img {
+            transform: rotate(0deg) scale(1.05);
+            filter: drop-shadow(0 14px 24px rgba(219, 39, 119, 0.4));
+        }
+
+        #jogador-atual {
+            display: none;
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 800;
+            color: var(--roxo-escuro);
+            font-family: 'Fredoka', sans-serif;
+        }
+        #jogador-atual button {
+            border: 2px solid var(--rosa-escuro);
+            background: #FFFFFF;
+            color: var(--rosa-escuro);
+            border-radius: 10px;
+            padding: 4px 10px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: 6px;
+        }
+
+        /* ===== GRIDS DOS MENUS ===== */
+        .menu-grid-principal {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .menu-grid-exercicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .card-aventura {
+            border-radius: 26px;
+            padding: 24px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
             border: 4px solid transparent;
             background: white;
-            position: relative;
-            overflow: hidden;
         }
-        
-        .card-aventura:hover { transform: translateY(-8px) scale(1.03); }
-        
-        .card-icone { font-size: 4rem; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1)); transition: 0.3s; }
-        .card-aventura:hover .card-icone { transform: scale(1.15) rotate(5deg); }
-        
-        .card-titulo { font-weight: 700; font-size: 1.4rem; font-family: 'Fredoka', sans-serif; }
-        .card-desc { font-size: 1rem; font-weight: 600; font-family: 'Nunito', sans-serif; line-height: 1.3; }
-
-        /* Cores individuais para cada Card */
-        .card-1 { background-color: #FFEBEE; border-color: #FF5252; box-shadow: 0 8px 0 #FF5252; }
-        .card-1 .card-titulo { color: #D32F2F; } .card-1 .card-desc { color: #C62828; }
-        
-        .card-2 { background-color: #E3F2FD; border-color: #2196F3; box-shadow: 0 8px 0 #2196F3; }
-        .card-2 .card-titulo { color: #1976D2; } .card-2 .card-desc { color: #1565C0; }
-
-        .card-3 { background-color: #E8F5E9; border-color: #4CAF50; box-shadow: 0 8px 0 #4CAF50; }
-        .card-3 .card-titulo { color: #388E3C; } .card-3 .card-desc { color: #2E7D32; }
-
-        .card-4 { background-color: #FFF3E0; border-color: #FF9800; box-shadow: 0 8px 0 #FF9800; }
-        .card-4 .card-titulo { color: #F57C00; } .card-4 .card-desc { color: #EF6C00; }
-
-        .card-5 { background-color: #F3E5F5; border-color: #9C27B0; border-style: dashed; box-shadow: 0 8px 0 #9C27B0; }
-        .card-5 .card-titulo { color: #7B1FA2; } .card-5 .card-desc { color: #6A1B9A; }
-
-        .card-6 { background-color: #E8EAF6; border-color: #5C6BC0; border-style: solid; box-shadow: 0 8px 0 #5C6BC0; }
-        .card-6 .card-titulo { color: #3949AB; } .card-6 .card-desc { color: #303F9F; }
-
-        /* AREA DO JOGO */
-        .header-magico { text-align: center; margin-bottom: 20px; }
-        .titulo { font-family: 'Fredoka', sans-serif; font-size: 2rem; color: #FF5722; display: inline-flex; align-items: center; gap: 12px; font-weight: bold;}
-        
-        /* Quadro Negro Escolar */
-        .question-area { 
-            background: #2A5D44;
-            border-radius: 20px; 
-            padding: 30px 15px; 
-            margin: 15px 0; 
-            border: 10px solid #8D6E63;
-            text-align: center; 
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.4), 0 8px 15px rgba(0,0,0,0.1);
-            transition: background 0.5s, border-color 0.5s;
+        .card-aventura:hover { transform: translateY(-7px) scale(1.03); }
+        .card-icone { font-size: 3.8rem; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1)); transition: 0.3s; }
+        .card-aventura:hover .card-icone { transform: scale(1.12) rotate(4deg); }
+        .card-titulo { font-weight: 700; font-size: 1.38rem; font-family: 'Fredoka', sans-serif; }
+        .card-desc { font-size: 0.98rem; font-weight: 700; line-height: 1.35; }
+        .card-badge {
+            margin-top: 4px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.85);
         }
-        
-        .imagem-dica { font-size: 80px; margin-bottom: 15px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3)); }
-        
-        .palavra-incompleta { 
-            font-size: 2.8rem; 
-            font-weight: 700; 
-            letter-spacing: 8px; 
-            background: rgba(255, 255, 255, 0.95); 
-            display: inline-block; 
-            padding: 10px 30px; 
-            border-radius: 25px; 
-            color: #333; 
-            font-family: 'Fredoka', sans-serif; 
-            border: 4px solid #FFC107;
-            box-shadow: 0 6px 0 #FFC107; 
+
+        .card-formar { background: linear-gradient(180deg, #F3E8FF, #E9D5FF); border-color: #9333EA; box-shadow: 0 8px 0 #9333EA; }
+        .card-formar .card-titulo { color: #6B21A8; } .card-formar .card-desc { color: #581C87; }
+
+        .card-escreva { background: linear-gradient(180deg, #FCE7F3, #FBCFE8); border-color: #DB2777; box-shadow: 0 8px 0 #DB2777; }
+        .card-escreva .card-titulo { color: #9D174D; } .card-escreva .card-desc { color: #831843; }
+
+        .card-mn { background: linear-gradient(180deg, #E0F2FE, #BAE6FD); border-color: #0284C7; box-shadow: 0 8px 0 #0284C7; }
+        .card-mn .card-titulo { color: #075985; } .card-mn .card-desc { color: #0369A1; }
+
+        .card-ssc { background: linear-gradient(180deg, #F3E8FF, #E9D5FF); border-color: #7E22CE; box-shadow: 0 8px 0 #7E22CE; }
+        .card-ssc .card-titulo { color: #581C87; } .card-ssc .card-desc { color: #6B21A8; }
+
+        .card-rrr { background: linear-gradient(180deg, #FCE7F3, #F5D0FE); border-color: #C026D3; box-shadow: 0 8px 0 #C026D3; }
+        .card-rrr .card-titulo { color: #86198F; } .card-rrr .card-desc { color: #A21CAF; }
+
+        .card-sz { background: linear-gradient(180deg, #DBEAFE, #C7D2FE); border-color: #4F46E5; box-shadow: 0 8px 0 #4F46E5; }
+        .card-sz .card-titulo { color: #312E81; } .card-sz .card-desc { color: #3730A3; }
+
+        /* ===== ÁREA DO JOGO ===== */
+        .header-magico { text-align: center; margin-bottom: 16px; }
+        .titulo { font-family: 'Fredoka', sans-serif; font-size: 1.95rem; color: var(--roxo-escuro); font-weight: 700; }
+
+        .question-area {
+            background: linear-gradient(145deg, #4C1D95 0%, #6B21A8 100%);
+            border-radius: 24px;
+            padding: 26px 15px;
+            margin: 12px 0;
+            border: 8px solid #C084FC;
+            text-align: center;
+            box-shadow: inset 0 0 22px rgba(0,0,0,0.35), 0 8px 18px rgba(107, 33, 168, 0.25);
+        }
+        .imagem-dica { font-size: 76px; margin-bottom: 12px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3)); }
+        .palavra-incompleta {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            background: rgba(255, 255, 255, 0.96);
+            display: inline-block;
+            padding: 10px 28px;
+            border-radius: 24px;
+            color: var(--roxo-profundo);
+            font-family: 'Fredoka', sans-serif;
+            border: 4px solid #F472B6;
+            box-shadow: 0 6px 0 #DB2777;
             text-transform: uppercase;
         }
-        
-        .dica-texto { 
-            margin-top: 25px; 
-            font-size: 1.2rem; 
-            color: #FFF59D; 
-            font-family: 'Comic Neue', cursive;
+        .dica-texto { margin-top: 20px; font-size: 1.2rem; color: #FDE68A; font-family: 'Comic Neue', cursive; font-weight: bold; }
+
+        .opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 22px 0 18px; }
+        .btn-opcao {
+            background: linear-gradient(180deg, #38BDF8, #0284C7);
+            border: 4px solid #0369A1;
+            min-width: 96px;
+            height: 70px;
+            padding: 0 26px;
+            border-radius: 20px;
+            font-size: 2rem;
             font-weight: bold;
+            font-family: 'Fredoka', sans-serif;
+            color: white;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 8px 0 #075985;
+            text-transform: uppercase;
         }
-        
-        /* Botões Estilo Blocos de Montar */
-        .opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 25px 0 20px; }
-        .btn-opcao { 
-            background: #03A9F4; 
-            border: 4px solid #0277BD; 
-            min-width: 90px; 
-            height: 70px; 
-            padding: 0 25px; 
-            border-radius: 20px; 
-            font-size: 2rem; 
-            font-weight: bold; 
-            font-family: 'Fredoka', sans-serif; 
-            color: white; 
-            cursor: pointer; 
-            transition: 0.1s; 
-            box-shadow: 0 8px 0 #0277BD; 
-            text-transform: uppercase; 
+        .btn-opcao:active { transform: translateY(8px); box-shadow: 0 0 0 #075985; }
+
+        .manual-area { margin: 12px auto 10px; text-align: center; }
+        .manual-input {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.1rem;
+            width: 120px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 22px;
+            border: 4px solid var(--roxo-medio);
+            background: var(--lilas-claro);
+            color: var(--roxo-escuro);
+            font-weight: bold;
+            text-transform: uppercase;
+            outline: none;
+            box-shadow: 0 5px 0 var(--roxo-medio);
         }
-        .btn-opcao:active { transform: translateY(8px); box-shadow: 0 0px 0 #0277BD; }
-        
-        .manual-area { margin: 15px auto 10px; text-align: center; }
-        .manual-input { 
-            font-family: 'Comic Neue', cursive; 
-            font-size: 2.2rem; 
-            width: 120px; 
-            text-align: center; 
-            padding: 5px; 
-            border-radius: 25px; 
-            border: 4px solid #9C27B0; 
-            background: #F3E5F5; 
-            color: #4A148C; 
-            font-weight: bold; 
-            text-transform: uppercase; 
-            outline: none; 
-            box-shadow: 0 5px 0 #9C27B0;
-        }
-        .manual-label { font-size: 1rem; font-weight: bold; color: #555; display: block; margin-bottom: 8px; font-family: 'Fredoka', sans-serif;}
-        
-        .feedback { 
-            font-size: 1.3rem; 
-            text-align: center; 
-            margin: 20px 0; 
-            min-height: 60px; 
-            background: #FFEB3B; 
-            border: 4px solid #FBC02D;
-            box-shadow: 0 5px 0 #FBC02D;
-            border-radius: 25px; 
-            padding: 15px; 
-            color: #3E2723; 
+        .manual-label { font-size: 0.98rem; font-weight: bold; color: #581C87; display: block; margin-bottom: 6px; font-family: 'Fredoka', sans-serif; }
+
+        .feedback {
+            font-size: 1.25rem;
+            text-align: center;
+            margin: 16px 0;
+            min-height: 58px;
+            background: #FCE7F3;
+            border: 4px solid #F472B6;
+            box-shadow: 0 5px 0 #DB2777;
+            border-radius: 22px;
+            padding: 12px;
+            color: #831843;
             font-family: 'Fredoka', sans-serif;
             font-weight: 700;
         }
-        
-        .score-area { display: flex; justify-content: space-around; align-items: center; margin-top: 15px; flex-wrap: wrap; gap: 10px; }
-        .pontos { 
-            background: #4CAF50; 
-            border: 3px solid #388E3C;
-            padding: 8px 20px; 
-            border-radius: 20px; 
-            color: white; 
-            font-weight: bold; 
+
+        .score-area { display: flex; justify-content: space-around; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+        .pontos {
+            background: linear-gradient(180deg, #9333EA, #7E22CE);
+            border: 3px solid #581C87;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.1rem;
-            box-shadow: 0 4px 0 #388E3C;
+            font-size: 1.02rem;
+            box-shadow: 0 4px 0 #581C87;
         }
-        
-        @media (max-width: 600px) {
-            .palavra-incompleta { font-size: 1.8rem; letter-spacing: 4px; padding: 10px 20px; border-width: 3px; }
-            .btn-opcao { font-size: 1.5rem; min-width: 70px; height: 60px; }
-            .menu-titulo { font-size: 2.2rem; }
-            .top-bar { justify-content: center; }
-            .card-icone { font-size: 3.5rem; }
-            .question-area { padding: 20px 10px; border-width: 6px; }
-            .imagem-dica { font-size: 60px; }
-        }
-        
-        .acertou-glow { animation: pularAlegre 0.6s ease-out; background: #69F0AE; border-color: #00E676; box-shadow: 0 6px 0 #00E676;}
-        @keyframes pularAlegre { 
-            0% { transform: scale(1); } 
-            50% { transform: scale(1.1) translateY(-10px); } 
-            100% { transform: scale(1); } 
-        }
-        
+
+        .acertou-glow { animation: pularAlegre 0.6s ease-out; background: #A7F3D0; border-color: #10B981; box-shadow: 0 6px 0 #059669; }
+        @keyframes pularAlegre { 0% { transform: scale(1); } 50% { transform: scale(1.1) translateY(-10px); } 100% { transform: scale(1); } }
         .erro-shake { animation: tremer 0.4s; }
         @keyframes tremer {
-            0% { transform: translateX(0); }
+            0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-10px) rotate(-2deg); }
             50% { transform: translateX(10px) rotate(2deg); }
             75% { transform: translateX(-10px) rotate(-2deg); }
-            100% { transform: translateX(0); }
+        }
+
+        /* ===== MODAL PERFIL / NOME ===== */
+        #modal-nome {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            background: rgba(59, 7, 100, 0.78);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #modal-nome.ativo { display: flex; }
+        .caixa-nome {
+            background: linear-gradient(180deg, #FFFFFF, #F3E8FF);
+            border: 6px solid var(--rosa-medio);
+            border-radius: 24px;
+            padding: 22px;
+            width: min(100%, 390px);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+        .titulo-nome { font-family: 'Fredoka', sans-serif; font-size: 1.45rem; font-weight: 700; color: var(--roxo-escuro); }
+        #campo-nome { font-size: 1.35rem; text-align: center; padding: 10px; border: 3px solid var(--azul-escuro); border-radius: 12px; user-select: text; }
+        #nomes-salvos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        #nomes-salvos button { border: 2px solid var(--roxo-medio); background: #FFF; color: var(--roxo-escuro); border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+        .btn-nome { background: var(--rosa-escuro); color: #FFF; border: 0; border-radius: 12px; padding: 12px; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+        .btn-nome.secundario { background: var(--azul-claro); color: #075985; font-size: 0.95rem; padding: 8px; }
+
+        /* ===== MODAL COMEMORAÇÃO / NOVAS IMAGENS ===== */
+        #modal-novas-imagens {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(59, 7, 100, 0.9);
+            z-index: 15000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 18px;
+            text-align: center;
+        }
+        #modal-novas-imagens.ativo { display: flex; }
+        .nova-img-titulo { font-family: 'Fredoka', sans-serif; font-size: 2rem; font-weight: 700; color: #FDE047; margin-bottom: 12px; }
+        .novas-imagens-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 96vw; }
+        .nova-img-card {
+            background: #FFFFFF;
+            padding: 10px;
+            border-radius: 18px;
+            border: 5px solid var(--rosa-medio);
+            width: min(44vw, 320px);
+            aspect-ratio: 210 / 148;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .nova-img-card img { max-width: 100%; max-height: 82%; object-fit: contain; border-radius: 8px; }
+        .nova-img-info { font-size: 0.95rem; font-weight: 800; color: var(--roxo-escuro); margin-top: 6px; }
+        .btn-fechar-nova {
+            margin-top: 16px;
+            padding: 12px 26px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            background: var(--rosa-escuro);
+            color: #FFF;
+            border: 0;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+
+        /* ===== MODAL LIVRO BOBBIE GOODS (A5 PAISAGEM) ===== */
+        #modal-livro {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(59, 7, 100, 0.94);
+            z-index: 14000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        #modal-livro.ativo { display: flex; }
+        .livro-container {
+            background: #FDF4FF;
+            border: 6px solid var(--lilas-medio);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 1000px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .livro-header {
+            background: linear-gradient(90deg, #6B21A8, #DB2777);
+            color: #FFF;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+        .btn-fechar-livro { background: #FFF; color: #6B21A8; border: 0; border-radius: 8px; padding: 6px 14px; font-weight: 800; cursor: pointer; }
+        .livro-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow: auto;
+            background: radial-gradient(circle, #FFFFFF 0%, #F3E8FF 100%);
+        }
+        /* Folha A5 Paisagem (210mm x 148mm) */
+        .folha-a5 {
+            width: min(100%, 720px);
+            aspect-ratio: 210 / 148;
+            background: #FFFFFF;
+            border: 4px solid var(--azul-medio);
+            border-radius: 12px;
+            box-shadow: 0 10px 24px rgba(107, 33, 168, 0.22);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            position: relative;
+        }
+        .folha-a5 img {
+            max-width: 100%;
+            max-height: calc(100% - 28px);
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .folha-a5-legenda {
+            margin-top: 6px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95rem;
+            color: var(--roxo-escuro);
+            font-weight: 700;
+        }
+        .folha-a5-bloqueada {
+            border-style: dashed;
+            border-color: var(--lilas-medio);
+            background: #FAF5FF;
+            color: var(--roxo-medio);
+            gap: 8px;
+            font-family: 'Fredoka', sans-serif;
+        }
+        .livro-capa-img {
+            max-width: 100%;
+            max-height: 62vh;
+            border-radius: 16px;
+            border: 5px solid var(--rosa-medio);
+            box-shadow: 0 10px 24px rgba(107, 33, 168, 0.28);
+        }
+        .livro-footer {
+            background: #F3E8FF;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-nav-livro {
+            background: var(--roxo-escuro);
+            color: #FFF;
+            border: 0;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .btn-nav-livro.btn-print-dupla { background: var(--azul-escuro); }
+        .btn-nav-livro.btn-print-simples { background: var(--rosa-escuro); }
+        .btn-nav-livro:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* ===== IMPRESSÃO: 2 IMAGENS A5 POR FOLHA A4 ===== */
+        #area-impressao { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 8mm; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { display: block !important; background: #FFF !important; padding: 0 !important; }
+            body > * { display: none !important; }
+            body > #area-impressao { display: flex !important; flex-direction: column; align-items: center; gap: 6mm; }
+            .a4-sheet {
+                width: 194mm;
+                height: 280mm;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                page-break-after: always;
+                box-sizing: border-box;
+                padding: 2mm 0;
+            }
+            .a5-print-box {
+                width: 192mm;
+                height: 136mm;
+                border: 1px dashed #CBD5E1;
+                border-radius: 4mm;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 4mm;
+                page-break-inside: avoid;
+                overflow: hidden;
+            }
+            .a5-print-box img {
+                max-width: 100%;
+                max-height: 122mm;
+                object-fit: contain;
+            }
+            .a5-print-label {
+                margin-top: 2mm;
+                font-family: 'Fredoka', sans-serif;
+                font-size: 10pt;
+                color: #4C1D95;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .palavra-incompleta { font-size: 1.8rem; letter-spacing: 4px; padding: 10px 18px; }
+            .btn-opcao { font-size: 1.5rem; min-width: 72px; height: 60px; }
+            .menu-titulo { font-size: 1.95rem; }
+            .top-bar { justify-content: center; }
         }
     </style>
 </head>
 <body>
-    <!-- Emojis no fundo -->
-    <div id="bg-emoji-esq" class="bg-emoji">🎒</div>
-    <div id="bg-emoji-dir" class="bg-emoji">🚌</div>
+    <div id="bg-emoji-esq" class="bg-emoji">🎨</div>
+    <div id="bg-emoji-dir" class="bg-emoji">🖍️</div>
 
     <div class="container-principal">
         <div class="top-bar">
             <div class="botoes-nav" id="botoesNavTop">
                 <button class="btn-geral btn-voltar" onclick="voltarParaVogais()">⬅ Ilha das Vogais</button>
-                <a href="https://formar-palavras.vercel.app/" target="_blank" class="btn-geral btn-link-extra">🧩 Formar Palavras</a>
+                <button class="btn-geral btn-livro" onclick="abrirLivro()">🎨 Livro Bobbie Goods (<span id="cont-img-topo">0</span>/40)</button>
             </div>
-            <button class="btn-geral btn-acao-jogo" onclick="voltarAoMenu()" id="btnVoltarMenu" style="display: none;">⬅ Trocar Atividade</button>
+            <button class="btn-geral btn-acao-jogo" onclick="voltarParaEscreva()" id="btnVoltarExercicios" style="display: none;">⬅ Trocar Exercício</button>
+            <button class="btn-geral btn-acao-jogo" onclick="voltarAoMenuPrincipal()" id="btnVoltarInicio" style="display: none;">🏠 Início</button>
             <div class="controles-direita">
                 <button class="btn-geral btn-tema" onclick="alternarTema()" id="btnTema">🎄 Modo Natalino</button>
                 <button class="btn-geral btn-fullscreen" onclick="toggleFullscreen()">⛶ Tela Cheia</button>
@@ -357,82 +623,144 @@
             </div>
         </div>
 
+        <!-- ===== MENU INICIAL (APENAS 2 CARDS + CAPA EM DESTAQUE) ===== -->
         <div id="telaMenu" class="tela ativa">
-            <h1 class="menu-titulo" id="tituloMenuPrincipal">🎒 Escola das Consoantes ✏️</h1>
-            <p class="menu-subtitulo" id="subtituloMenuPrincipal">Escolha sua diversão ortográfica!</p>
+            <h1 class="menu-titulo" id="tituloMenuPrincipal">🎨 Escola das Consoantes ✨</h1>
+            <p class="menu-subtitulo" id="subtituloMenuPrincipal">Acerte a grafia correta e ganhe um livro Bobbie Goods para colorir!</p>
 
-            <div class="menu-grid">
-                <!-- 1º Botão: Formar Palavras -->
-                <div class="card-aventura card-5" onclick="window.open('https://formar-palavras.vercel.app/', '_blank')" onmouseenter="lerTexto('Forme palavras e ganhe um álbum de figurinhas!')" onmouseleave="pararLeitura()">
+            <button type="button" id="capa-livro-destaque" onclick="entrarNoLivro()">
+                <img src="bobbie_goods_capa.png" alt="Capa do livro Bobbie Goods para colorir">
+                <span>👆 Toque no seu livro Bobbie Goods (<span id="cont-img-menu">0</span>/40)</span>
+            </button>
+
+            <div id="jogador-atual">
+                <span id="nome-atual"></span>
+                <button type="button" onclick="pedirNome()">🔄 Trocar de criança</button>
+            </div>
+
+            <div class="menu-grid-principal">
+                <div class="card-aventura card-formar" onclick="window.open('https://formar-palavras.vercel.app/', '_blank')" onmouseenter="lerTexto('Formar Palavras. Forme palavras e ganhe um álbum de figurinhas!')" onmouseleave="pararLeitura()">
                     <div class="card-icone">🔠</div>
                     <div class="card-titulo">Formar Palavras</div>
-                    <div class="card-desc">Forme palavras e ganhe um álbum de figurinhas!</div>
+                    <div class="card-desc">Forme palavras e ganhe um álbum de figurinhas</div>
+                    <div class="card-badge">🍓 Álbum Moranguinho</div>
                 </div>
-                <div class="card-aventura card-1" onclick="iniciarAventura('mn')" onmouseenter="lerTexto('Tesouro do M e N. Uso de M antes de P e B.')" onmouseleave="pararLeitura()">
-                    <div class="card-icone">🏴‍☠️</div>
-                    <div class="card-titulo">Tesouro do M e N</div>
-                    <div class="card-desc">Quando uso M ou N?</div>
-                </div>
-                <div class="card-aventura card-2" onclick="iniciarAventura('ssc')" onmouseenter="lerTexto('Espaço Sideral. Descubra quando usar dois S ou C cedilha.')" onmouseleave="pararLeitura()">
-                    <div class="card-icone">🚀</div>
-                    <div class="card-titulo">Espaço Sideral</div>
-                    <div class="card-desc">Quando usar SS ou Ç?</div>
-                </div>
-                <div class="card-aventura card-3" onclick="iniciarAventura('rrr')" onmouseenter="lerTexto('Safári Animal. Entenda a diferença entre o R fraco e o R R forte.')" onmouseleave="pararLeitura()">
-                    <div class="card-icone">🦁</div>
-                    <div class="card-titulo">Safári Animal</div>
-                    <div class="card-desc">O R fraco e o RR forte.</div>
-                </div>
-                <div class="card-aventura card-4" onclick="iniciarAventura('sz')" onmouseenter="lerTexto('Mergulho. Palavras que terminam com a letra S ou a letra Z.')" onmouseleave="pararLeitura()">
-                    <div class="card-icone">🐋</div>
-                    <div class="card-titulo">Mergulho S e Z</div>
-                    <div class="card-desc">Termina com S ou Z?</div>
-                </div>
-                <div class="card-aventura card-6" onclick="window.open('https://alfabeto-mu.vercel.app/alfabeto.html', '_blank')" onmouseenter="lerTexto('Alfabeto Mágico. Descubra as letras e sons!')" onmouseleave="pararLeitura()">
-                    <div class="card-icone">✨</div>
-                    <div class="card-titulo">Alfabeto Mágico</div>
-                    <div class="card-desc">Aprenda o ABC brincando!</div>
+
+                <div class="card-aventura card-escreva" onclick="abrirMenuEscreva()" onmouseenter="lerTexto('Escreva corretamente. Acerte a grafia correta e ganhe um livro Bobbie Goods para colorir!')" onmouseleave="pararLeitura()">
+                    <div class="card-icone">🖍️</div>
+                    <div class="card-titulo">Escreva corretamente</div>
+                    <div class="card-desc">Acerte a grafia correta e ganhe um livro Bobbie Goods para colorir</div>
+                    <div class="card-badge">✨ 200 palavras · 40 desenhos</div>
                 </div>
             </div>
         </div>
 
+        <!-- ===== SUBMENU: ESCREVA CORRETAMENTE (4 CARDS, SEM ALFABETO MÁGICO) ===== -->
+        <div id="telaEscreva" class="tela">
+            <h1 class="menu-titulo">✍️ Escreva Corretamente</h1>
+            <p class="menu-subtitulo">A cada 10 acertos você ganha 2 imagens A5 para colorir e imprimir!</p>
+
+            <div class="menu-grid-exercicios">
+                <div class="card-aventura card-mn" onclick="iniciarAventura('mn')" onmouseenter="lerTexto('Tesouro do M e N. Uso de M antes de P e B.')" onmouseleave="pararLeitura()">
+                    <div class="card-icone">🏴‍☠️</div>
+                    <div class="card-titulo">Tesouro do M e N</div>
+                    <div class="card-desc">Quando uso M ou N?</div>
+                    <div class="card-badge">50 palavras</div>
+                </div>
+                <div class="card-aventura card-ssc" onclick="iniciarAventura('ssc')" onmouseenter="lerTexto('Espaço Sideral. Quando usar SS ou C cedilha.')" onmouseleave="pararLeitura()">
+                    <div class="card-icone">🚀</div>
+                    <div class="card-titulo">Espaço Sideral</div>
+                    <div class="card-desc">Quando usar SS ou Ç?</div>
+                    <div class="card-badge">50 palavras</div>
+                </div>
+                <div class="card-aventura card-rrr" onclick="iniciarAventura('rrr')" onmouseenter="lerTexto('Safári Animal. Diferença entre R fraco e RR forte.')" onmouseleave="pararLeitura()">
+                    <div class="card-icone">🦁</div>
+                    <div class="card-titulo">Safári Animal</div>
+                    <div class="card-desc">O R fraco e o RR forte</div>
+                    <div class="card-badge">50 palavras</div>
+                </div>
+                <div class="card-aventura card-sz" onclick="iniciarAventura('sz')" onmouseenter="lerTexto('Mergulho no S ou Z. Palavras terminadas com S ou Z.')" onmouseleave="pararLeitura()">
+                    <div class="card-icone">🐋</div>
+                    <div class="card-titulo">Mergulho no S ou Z</div>
+                    <div class="card-desc">Termina com S ou Z?</div>
+                    <div class="card-badge">50 palavras</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TELA DE JOGO ===== -->
         <div id="telaJogo" class="tela">
             <div class="header-magico">
                 <div class="titulo" id="tituloJogo">🎒 Atividade ✨</div>
             </div>
-            
+
             <div class="question-area" id="areaPergunta">
                 <div class="imagem-dica" id="imagemDica">🍄</div>
                 <div class="palavra-incompleta" id="palavraDisplay">_ _ _</div>
                 <div class="dica-texto" id="dicaTexto">✨ Qual letra está faltando? ✨</div>
             </div>
-            
+
             <div class="opcoes" id="opcoesContainer"></div>
-            
+
             <div class="manual-area">
                 <div class="manual-label">✍️ Ou digite a resposta aqui no caderno:</div>
                 <input type="text" class="manual-input" id="manualInput" maxlength="2" placeholder="?" autocomplete="off" spellcheck="false" inputmode="none">
             </div>
-            
+
             <div class="feedback" id="feedbackMsg">🌟 Escolha uma opção ou digite a resposta!</div>
-            
+
             <div class="score-area">
                 <div class="pontos">🏆 Pontos: <span id="pontuacao">0</span></div>
-                <div class="pontos">🎯 Palavra: <span id="nivelAtual">1</span> / <span id="totalPerguntas">10</span></div>
+                <div class="pontos">🎯 Palavra: <span id="nivelAtual">1</span> / <span id="totalPerguntas">50</span></div>
+                <div class="pontos">🎨 Próximo prêmio: <span id="faltamPremio">10</span> acertos</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL NOME DA CRIANÇA ===== -->
+    <div id="modal-nome">
+        <div class="caixa-nome">
+            <div class="titulo-nome">🎨 Qual é o seu nome?</div>
+            <input type="text" id="campo-nome" maxlength="20" autocomplete="off" placeholder="Digite seu nome">
+            <div id="nomes-salvos"></div>
+            <button type="button" class="btn-nome" onclick="confirmarNome()">Abrir meu livro</button>
+            <button type="button" class="btn-nome secundario" onclick="fecharNome()">Voltar</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL COMEMORAÇÃO: +2 IMAGENS A5 ===== -->
+    <div id="modal-novas-imagens">
+        <div class="nova-img-titulo">🎉 PARABÉNS! +2 IMAGENS PARA COLORIR! 🎉</div>
+        <div class="novas-imagens-grid" id="novas-imagens-grid"></div>
+        <button class="btn-fechar-nova" onclick="fecharModalNovasImagens()">Guardar no Livro! 🎨</button>
+    </div>
+
+    <!-- ===== MODAL LIVRO BOBBIE GOODS ===== -->
+    <div id="modal-livro">
+        <div class="livro-container">
+            <div class="livro-header">
+                <span>🎨 <span id="livro-dono">Livro Bobbie Goods</span> (<span id="livro-qtd-header">0</span>/40)</span>
+                <button class="btn-fechar-livro" onclick="fecharLivro()">✖ Fechar</button>
+            </div>
+            <div class="livro-body" id="livro-body"></div>
+            <div class="livro-footer">
+                <button class="btn-nav-livro" id="btn-livro-ant" onclick="mudarPaginaLivro(-1)">◀ Anterior</button>
+                <span id="livro-indicador-pagina" style="font-weight:800; color:#6B21A8;">Capa</span>
+                <button class="btn-nav-livro btn-print-simples" id="btn-imprimir-atual" onclick="imprimirFolhaAtual()">🖨️ Imprimir A5</button>
+                <button class="btn-nav-livro btn-print-dupla" id="btn-imprimir-dupla" onclick="imprimirDuplaA4()">🖨️ Imprimir 2 em A4</button>
+                <button class="btn-nav-livro" id="btn-livro-prox" onclick="mudarPaginaLivro(1)">Próxima ▶</button>
             </div>
         </div>
     </div>
 
 <script>
-    // --- CONTROLE DE TEMA (NORMAL / NATALINO) ---
-    // Em dezembro (mês 11 no JavaScript, onde 0 = janeiro) inicia automaticamente no Natalino.
-    // Em janeiro e demais meses, inicia no Normal.
+    // --- CONTROLE DE TEMA (DEZEMBRO = NATALINO AUTOMÁTICO) ---
     let modoNatalino = (new Date().getMonth() === 11);
 
     function criarNeve() {
         document.querySelectorAll('.floco-neve').forEach(el => el.remove());
         const simbolos = ['❄️', '❅', '✨', '⭐'];
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < 20; i++) {
             const floco = document.createElement('div');
             floco.className = 'floco-neve';
             floco.innerText = simbolos[i % simbolos.length];
@@ -455,23 +783,17 @@
             document.body.classList.add('tema-natal');
             btnTema.innerHTML = '☀️ Modo Normal';
             tituloMenu.innerHTML = '🎄 Escola das Consoantes 🎅';
-            subtituloMenu.innerHTML = 'Especial de Natal! Escolha sua diversão!';
-            if (!aventuraAtual) {
-                document.body.style.background = '';
-                bgEsq.innerText = '🎄';
-                bgDir.innerText = '🎅';
-            }
+            subtituloMenu.innerHTML = 'Especial de Natal! Ganhe desenhos Bobbie Goods!';
+            bgEsq.innerText = '🎄';
+            bgDir.innerText = '🎅';
             criarNeve();
         } else {
             document.body.classList.remove('tema-natal');
             btnTema.innerHTML = '🎄 Modo Natalino';
-            tituloMenu.innerHTML = '🎒 Escola das Consoantes ✏️';
-            subtituloMenu.innerHTML = 'Escolha sua diversão ortográfica!';
-            if (!aventuraAtual) {
-                document.body.style.background = 'linear-gradient(145deg, #FFF9C4 0%, #FFCC80 100%)';
-                bgEsq.innerText = '🎒';
-                bgDir.innerText = '🚌';
-            }
+            tituloMenu.innerHTML = '🎨 Escola das Consoantes ✨';
+            subtituloMenu.innerHTML = 'Acerte a grafia correta e ganhe um livro Bobbie Goods para colorir!';
+            bgEsq.innerText = '🎨';
+            bgDir.innerText = '🖍️';
             document.querySelectorAll('.floco-neve').forEach(el => el.remove());
         }
     }
@@ -481,13 +803,238 @@
         aplicarTema();
     }
 
+    // --- LIVRO BOBBIE GOODS (CAPA + 40 IMAGENS: boobie_goods_1.png até boobie_goods_40.png) ---
+    const CAPA_LIVRO = 'bobbie_goods_capa.png';
+    const catalogoImagens = Array.from({ length: 40 }, (_, i) => ({
+        num: i + 1,
+        arquivo: `boobie_goods_${i + 1}.png`
+    }));
+
+    const normalizarTexto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+    const lerJSON = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch (e) { return padrao; } };
+    const perfis = lerJSON('bg_perfis', {});
+    let chaveJogador = null;
+    let acaoAposNome = null;
+    let totalAcertosGlobal = 0;
+    let imagensDesbloqueadas = [];
+    let paginaLivroAtual = 0; // 0 = capa, 1..40 = imagens A5
+
+    function gravarPerfis() {
+        try { localStorage.setItem('bg_perfis', JSON.stringify(perfis)); } catch (e) {}
+    }
+
+    function salvarProgresso() {
+        if (chaveJogador) {
+            Object.assign(perfis[chaveJogador], { acertos: totalAcertosGlobal, imagens: imagensDesbloqueadas });
+            gravarPerfis();
+        }
+        atualizarContadores();
+    }
+
+    function atualizarContadores() {
+        const qtd = imagensDesbloqueadas.length;
+        document.getElementById('cont-img-menu').innerText = qtd;
+        document.getElementById('cont-img-topo').innerText = qtd;
+        document.getElementById('livro-qtd-header').innerText = qtd;
+        const faltam = 10 - (totalAcertosGlobal % 10);
+        document.getElementById('faltamPremio').innerText = faltam;
+    }
+
+    function pedirNome(depois) {
+        acaoAposNome = typeof depois === 'function' ? depois : null;
+        const campo = document.getElementById('campo-nome');
+        campo.value = '';
+        document.getElementById('nomes-salvos').replaceChildren(...Object.values(perfis).map(p => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = `🎨 ${p.nome}`;
+            b.onclick = () => { campo.value = p.nome; confirmarNome(); };
+            return b;
+        }));
+        document.getElementById('modal-nome').classList.add('ativo');
+        campo.focus();
+    }
+
+    function fecharNome() { document.getElementById('modal-nome').classList.remove('ativo'); }
+
+    function confirmarNome() {
+        const campo = document.getElementById('campo-nome');
+        const nome = campo.value.trim().replace(/\s+/g, ' ');
+        if (!nome) { campo.focus(); return; }
+        chaveJogador = normalizarTexto(nome);
+        if (!Object.hasOwn(perfis, chaveJogador)) {
+            perfis[chaveJogador] = { nome, acertos: 0, imagens: [] };
+            gravarPerfis();
+        }
+        const p = perfis[chaveJogador];
+        totalAcertosGlobal = p.acertos || 0;
+        imagensDesbloqueadas = p.imagens || [];
+        document.getElementById('livro-dono').textContent = `Livro de ${p.nome}`;
+        document.getElementById('nome-atual').textContent = `Livro de ${p.nome}`;
+        document.getElementById('jogador-atual').style.display = 'block';
+        atualizarContadores();
+        fecharNome();
+        if (acaoAposNome) acaoAposNome();
+    }
+
+    function entrarNoLivro() {
+        const abrir = () => { paginaLivroAtual = 0; abrirLivro(); };
+        chaveJogador ? abrir() : pedirNome(abrir);
+    }
+
+    function abrirLivro() {
+        document.getElementById('modal-livro').classList.add('ativo');
+        renderizarPaginaLivro();
+    }
+
+    function fecharLivro() {
+        document.getElementById('modal-livro').classList.remove('ativo');
+    }
+
+    function mudarPaginaLivro(delta) {
+        const nova = Math.max(0, Math.min(40, paginaLivroAtual + delta));
+        if (nova === paginaLivroAtual) return;
+        paginaLivroAtual = nova;
+        renderizarPaginaLivro();
+    }
+
+    function renderizarPaginaLivro() {
+        const body = document.getElementById('livro-body');
+        const indicador = document.getElementById('livro-indicador-pagina');
+        const btnAnt = document.getElementById('btn-livro-ant');
+        const btnProx = document.getElementById('btn-livro-prox');
+        const btnImpAtual = document.getElementById('btn-imprimir-atual');
+        const btnImpDupla = document.getElementById('btn-imprimir-dupla');
+
+        btnAnt.disabled = paginaLivroAtual === 0;
+        btnProx.disabled = paginaLivroAtual === 40;
+        body.innerHTML = '';
+
+        if (paginaLivroAtual === 0) {
+            indicador.innerText = 'Capa';
+            const img = document.createElement('img');
+            img.className = 'livro-capa-img';
+            img.src = CAPA_LIVRO;
+            img.alt = 'Capa do Livro Bobbie Goods';
+            body.appendChild(img);
+            btnImpAtual.disabled = false;
+            btnImpDupla.disabled = imagensDesbloqueadas.length === 0;
+            return;
+        }
+
+        const item = catalogoImagens[paginaLivroAtual - 1];
+        const desbloqueada = imagensDesbloqueadas.includes(item.num);
+        indicador.innerText = `Folha A5 #${item.num} de 40`;
+
+        const folha = document.createElement('div');
+        folha.className = 'folha-a5' + (desbloqueada ? '' : ' folha-a5-bloqueada');
+        if (desbloqueada) {
+            folha.innerHTML = `<img src="${item.arquivo}" alt="Desenho Bobbie Goods ${item.num}"><div class="folha-a5-legenda">Desenho #${item.num} · Formato A5 Paisagem</div>`;
+        } else {
+            folha.innerHTML = `<div style="font-size:3rem;">🔒</div><div>Desenho #${item.num} bloqueado</div><div style="font-size:0.9rem;">Acerte mais palavras para ganhar!</div>`;
+        }
+        body.appendChild(folha);
+        btnImpAtual.disabled = !desbloqueada;
+        btnImpDupla.disabled = imagensDesbloqueadas.length === 0;
+    }
+
+    function criarBoxImpressaoA5(item) {
+        const box = document.createElement('div');
+        box.className = 'a5-print-box';
+        box.innerHTML = `<img src="${item.arquivo}" alt="Desenho ${item.num}"><div class="a5-print-label">Bobbie Goods · Desenho #${item.num} (A5 Paisagem)</div>`;
+        return box;
+    }
+
+    function imprimirFolhaAtual() {
+        document.getElementById('area-impressao')?.remove();
+        const area = document.createElement('div');
+        area.id = 'area-impressao';
+        const folhaA4 = document.createElement('div');
+        folhaA4.className = 'a4-sheet';
+
+        if (paginaLivroAtual === 0) {
+            const box = document.createElement('div');
+            box.className = 'a5-print-box';
+            box.innerHTML = `<img src="${CAPA_LIVRO}" alt="Capa"><div class="a5-print-label">${document.getElementById('livro-dono').textContent} · Capa</div>`;
+            folhaA4.appendChild(box);
+        } else {
+            const item = catalogoImagens[paginaLivroAtual - 1];
+            if (!imagensDesbloqueadas.includes(item.num)) return;
+            folhaA4.appendChild(criarBoxImpressaoA5(item));
+        }
+
+        area.appendChild(folhaA4);
+        document.body.appendChild(area);
+        window.print();
+    }
+
+    function imprimirDuplaA4() {
+        const liberadas = catalogoImagens.filter(it => imagensDesbloqueadas.includes(it.num));
+        if (liberadas.length === 0) return;
+        document.getElementById('area-impressao')?.remove();
+        const area = document.createElement('div');
+        area.id = 'area-impressao';
+
+        for (let i = 0; i < liberadas.length; i += 2) {
+            const folhaA4 = document.createElement('div');
+            folhaA4.className = 'a4-sheet';
+            folhaA4.appendChild(criarBoxImpressaoA5(liberadas[i]));
+            if (liberadas[i + 1]) folhaA4.appendChild(criarBoxImpressaoA5(liberadas[i + 1]));
+            area.appendChild(folhaA4);
+        }
+        document.body.appendChild(area);
+        window.print();
+    }
+
+    window.addEventListener('afterprint', () => document.getElementById('area-impressao')?.remove());
+
+    function registrarAcertoEPremiar() {
+        totalAcertosGlobal++;
+        const novas = [];
+        if (totalAcertosGlobal % 10 === 0) {
+            for (let k = 0; k < 2; k++) {
+                const prox = catalogoImagens.find(it => !imagensDesbloqueadas.includes(it.num));
+                if (prox) {
+                    imagensDesbloqueadas.push(prox.num);
+                    novas.push(prox);
+                }
+            }
+        }
+        salvarProgresso();
+        if (novas.length > 0) {
+            mostrarModalNovasImagens(novas);
+            return true;
+        }
+        return false;
+    }
+
+    function mostrarModalNovasImagens(lista) {
+        const grid = document.getElementById('novas-imagens-grid');
+        grid.innerHTML = '';
+        lista.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'nova-img-card';
+            card.innerHTML = `<img src="${item.arquivo}" alt="Desenho ${item.num}"><div class="nova-img-info">Desenho #${item.num} (A5 Paisagem)</div>`;
+            grid.appendChild(card);
+        });
+        document.getElementById('modal-novas-imagens').classList.add('ativo');
+        confetti({ particleCount: 180, spread: 95, origin: { y: 0.55 } });
+    }
+
+    function fecharModalNovasImagens() {
+        document.getElementById('modal-novas-imagens').classList.remove('ativo');
+        if (aventuraAtual && indiceAtual < perguntasDaRodada.length - 1) {
+            indiceAtual++;
+            carregarPergunta();
+        }
+    }
+
+    // --- BANCO DE DADOS DAS AVENTURAS (50 PALAVRAS CADA = 200 PALAVRAS) ---
     const q = (i, p, l, r, o, d) => ({ imagem: i, palavra_completa: p, lacuna: l, resposta: r, opcoes: o, dica: d });
 
-    // --- BANCO DE DADOS DAS AVENTURAS ---
     const bancoAventuras = {
         mn: {
             titulo: "🏴‍☠️ Tesouro do M e N 🦜",
-            corFundo: "linear-gradient(145deg, #A8E6CF 0%, #DCEDC1 100%)",
             emojis: ["🖍️", "🎨", "✏️", "📚", "🦜", "🪙"],
             perguntas: [
                 q("🥁","TAMBOR","TA_BOR","m",["m","n"],"Antes de P e B, usamos a letra..."),
@@ -544,7 +1091,6 @@
         },
         ssc: {
             titulo: "🚀 Espaço Sideral (SS/Ç) 👽",
-            corFundo: "linear-gradient(145deg, #FFD3B6 0%, #FFAAA5 100%)",
             emojis: ["⭐", "🚀", "🛸", "🪐", "👽", "☄️"],
             perguntas: [
                 q("🍎","MAÇÃ","MA_Ã","ç",["ss","ç"],"Tem som de S, mas vem antes de A com til."),
@@ -601,7 +1147,6 @@
         },
         rrr: {
             titulo: "🦁 Safári Animal (R/RR) 🌿",
-            corFundo: "linear-gradient(145deg, #d4fc79 0%, #96e6a1 100%)",
             emojis: ["🦁", "🌿", "🍎", "📏", "🐒", "🐘"],
             perguntas: [
                 q("🚗","CARRO","CA_O","rr",["r","rr"],"Fale alto! Arranha a garganta bem forte!"),
@@ -657,8 +1202,7 @@
             ]
         },
         sz: {
-            titulo: "🐋 Mergulho (S/Z Final) 🌊",
-            corFundo: "linear-gradient(145deg, #81D4FA 0%, #B3E5FC 100%)",
+            titulo: "🐋 Mergulho no S ou Z 🌊",
             emojis: ["🐟", "🌊", "🦈", "🧃", "🍎", "🎒"],
             perguntas: [
                 q("✏️","LÁPIS","LÁPI_","s",["s","z"],"Item de material escolar."),
@@ -715,72 +1259,43 @@
         }
     };
 
-    // --- CONTROLE DE MÚSICA E TELA CHEIA ---
+    // --- ÁUDIO ---
     const musicaFundo = new Audio('musica_fundo.ogg');
     musicaFundo.loop = true;
     musicaFundo.volume = 0.2;
-
     const somErro = new Audio('erro.ogg');
     somErro.volume = 0.8;
 
     function toggleMusica() {
         if (musicaFundo.paused) {
-            musicaFundo.play().catch(e => console.log("Áudio bloqueado pelo navegador até o usuário interagir."));
-            document.querySelectorAll('.btn-musica').forEach(b => {
-                b.innerHTML = '🎵 Música ON';
-                b.style.background = "#E8F5E9";
-                b.style.borderColor = "#4CAF50";
-                b.style.boxShadow = "0 4px 0 #4CAF50";
-                b.style.color = "#2E7D32";
-            });
+            musicaFundo.play().catch(() => {});
+            document.querySelectorAll('.btn-musica').forEach(b => b.innerHTML = '🎵 Música ON');
         } else {
             musicaFundo.pause();
-            document.querySelectorAll('.btn-musica').forEach(b => {
-                b.innerHTML = '🔇 Música OFF';
-                b.style.background = "#FFF3E0";
-                b.style.borderColor = "#FF9800";
-                b.style.boxShadow = "0 4px 0 #FF9800";
-                b.style.color = "#E65100";
-            });
+            document.querySelectorAll('.btn-musica').forEach(b => b.innerHTML = '🔇 Música OFF');
         }
     }
 
     function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(e => console.log("Fullscreen requer interação do usuário."));
-        } else {
-            document.exitFullscreen();
-        }
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen();
     }
 
     document.addEventListener('fullscreenchange', () => {
         const isFull = !!document.fullscreenElement;
-        document.querySelectorAll('.btn-fullscreen').forEach(b => {
-            b.innerHTML = isFull ? '✖ Sair Tela' : '⛶ Tela Cheia';
-            b.style.background = isFull ? "#FFEBEE" : "#E1F5FE";
-            b.style.borderColor = isFull ? "#F44336" : "#03A9F4";
-            b.style.boxShadow = isFull ? "0 4px 0 #F44336" : "0 4px 0 #03A9F4";
-            b.style.color = isFull ? "#C62828" : "#0277BD";
-        });
+        document.querySelectorAll('.btn-fullscreen').forEach(b => b.innerHTML = isFull ? '✖ Sair Tela' : '⛶ Tela Cheia');
     });
 
-    // --- ACESSIBILIDADE TTS ---
     function lerTexto(texto) {
         if (!window.speechSynthesis) return;
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(texto);
-        utterance.lang = 'pt-BR';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'pt-BR'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
     }
+    function pararLeitura() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
 
-    function pararLeitura() {
-        if (window.speechSynthesis) {
-            window.speechSynthesis.cancel();
-        }
-    }
-
-    // --- VARIÁVEIS E DOM ---
+    // --- ESTADO & NAVEGAÇÃO ---
     let aventuraAtual = null;
     let perguntasDaRodada = [];
     let indiceAtual = 0;
@@ -789,6 +1304,7 @@
     let timeoutProximo = null;
 
     const telaMenu = document.getElementById('telaMenu');
+    const telaEscreva = document.getElementById('telaEscreva');
     const telaJogo = document.getElementById('telaJogo');
     const tituloJogo = document.getElementById('tituloJogo');
     const imagemDica = document.getElementById('imagemDica');
@@ -801,206 +1317,155 @@
     const pontuacaoSpan = document.getElementById('pontuacao');
     const nivelSpan = document.getElementById('nivelAtual');
     const totalSpan = document.getElementById('totalPerguntas');
-    const bgEsq = document.getElementById('bg-emoji-esq');
-    const bgDir = document.getElementById('bg-emoji-dir');
     const botoesNavTop = document.getElementById('botoesNavTop');
-    const btnVoltarMenu = document.getElementById('btnVoltarMenu');
+    const btnVoltarExercicios = document.getElementById('btnVoltarExercicios');
+    const btnVoltarInicio = document.getElementById('btnVoltarInicio');
 
-    // --- NAVEGAÇÃO ---
-    function voltarParaVogais() {
-        window.location.href = 'https://letramento-vogais.vercel.app/';
+    function voltarParaVogais() { window.location.href = 'https://letramento-vogais.vercel.app/'; }
+
+    function mostrarTela(qual) {
+        [telaMenu, telaEscreva, telaJogo].forEach(t => t.classList.remove('ativa'));
+        qual.classList.add('ativa');
+    }
+
+    function abrirMenuEscreva() {
+        pararLeitura();
+        botoesNavTop.style.display = 'none';
+        btnVoltarExercicios.style.display = 'none';
+        btnVoltarInicio.style.display = 'inline-flex';
+        mostrarTela(telaEscreva);
+    }
+
+    function voltarAoMenuPrincipal() {
+        if (timeoutProximo) clearTimeout(timeoutProximo);
+        aventuraAtual = null;
+        botoesNavTop.style.display = 'flex';
+        btnVoltarExercicios.style.display = 'none';
+        btnVoltarInicio.style.display = 'none';
+        mostrarTela(telaMenu);
+        aplicarTema();
+    }
+
+    function voltarParaEscreva() {
+        if (timeoutProximo) clearTimeout(timeoutProximo);
+        aventuraAtual = null;
+        botoesNavTop.style.display = 'none';
+        btnVoltarExercicios.style.display = 'none';
+        btnVoltarInicio.style.display = 'inline-flex';
+        mostrarTela(telaEscreva);
     }
 
     function iniciarAventura(chave) {
         pararLeitura();
-        
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
-        }
-        if (musicaFundo.paused) {
-            toggleMusica();
-        }
+        if (!chaveJogador) { pedirNome(() => iniciarAventura(chave)); return; }
 
         botoesNavTop.style.display = 'none';
-        btnVoltarMenu.style.display = 'inline-flex';
+        btnVoltarInicio.style.display = 'none';
+        btnVoltarExercicios.style.display = 'inline-flex';
 
         aventuraAtual = bancoAventuras[chave];
-        
-        if (!aventuraAtual.naoJogadas || aventuraAtual.naoJogadas.length < 10) {
-            aventuraAtual.naoJogadas = [...aventuraAtual.perguntas];
-        }
-
-        aventuraAtual.naoJogadas.sort(() => Math.random() - 0.5);
-        perguntasDaRodada = aventuraAtual.naoJogadas.splice(0, 10);
+        perguntasDaRodada = [...aventuraAtual.perguntas];
+        perguntasDaRodada.sort(() => Math.random() - 0.5);
 
         indiceAtual = 0;
         pontuacao = 0;
         pontuacaoSpan.innerText = pontuacao;
         totalSpan.innerText = perguntasDaRodada.length;
-        
         tituloJogo.innerHTML = aventuraAtual.titulo;
-        if (!modoNatalino) {
-            document.body.style.background = aventuraAtual.corFundo;
-        }
-        bgEsq.innerText = modoNatalino ? '🎄' : aventuraAtual.emojis[0];
-        bgDir.innerText = modoNatalino ? '🎁' : aventuraAtual.emojis[1];
-        
-        telaMenu.classList.remove('ativa');
-        telaJogo.classList.add('ativa');
-        
+
+        mostrarTela(telaJogo);
         carregarPergunta();
-        criarFlutuantesDinâmicos();
+        atualizarContadores();
     }
 
-    function voltarAoMenu() {
-        if (timeoutProximo) clearTimeout(timeoutProximo);
-        aventuraAtual = null;
-        
-        botoesNavTop.style.display = 'flex';
-        btnVoltarMenu.style.display = 'none';
-        
-        telaJogo.classList.remove('ativa');
-        telaMenu.classList.add('ativa');
-        
-        aplicarTema();
-    }
-
-    // --- LÓGICA DO JOGO ---
     function carregarPergunta() {
         if (indiceAtual >= perguntasDaRodada.length) {
-            feedbackMsg.innerHTML = "🎉 PARABÉNS! Você completou esta rodada! 🎉";
+            feedbackMsg.innerHTML = "🎉 PARABÉNS! Você completou as 50 palavras desta aventura! 🎉";
             palavraDisplay.innerText = "FIM!";
             imagemDica.innerText = "🏆";
-            dicaTexto.innerText = "Volte ao menu para jogar de novo com outras palavras!";
+            dicaTexto.innerText = "Escolha outra aventura em Escreva Corretamente!";
             opcoesContainer.innerHTML = "";
             manualInput.disabled = true;
-            confetti({ particleCount: 300, spread: 110, origin: { y: 0.6 } });
+            confetti({ particleCount: 250, spread: 100, origin: { y: 0.6 } });
             return;
         }
 
         aguardandoTransicao = false;
-        const q = perguntasDaRodada[indiceAtual];
-        
-        imagemDica.innerText = q.imagem;
-        dicaTexto.innerText = "✨ " + q.dica + " ✨";
-        palavraDisplay.innerText = q.lacuna.split('').join(' ');
+        const item = perguntasDaRodada[indiceAtual];
+        imagemDica.innerText = item.imagem;
+        dicaTexto.innerText = "✨ " + item.dica + " ✨";
+        palavraDisplay.innerText = item.lacuna.split('').join(' ');
         palavraDisplay.classList.remove('acertou-glow');
-        
-        gerarBotoesOpcoes(q);
-        
-        nivelSpan.innerText = indiceAtual + 1;
-        feedbackMsg.innerHTML = "🌟 Qual bloquinho completa a palavra corretamente?";
-        
-        manualInput.disabled = false;
-        manualInput.value = "";
-        
-        if (!('ontouchstart' in window) && navigator.maxTouchPoints === 0) {
-            manualInput.focus();
-        }
-    }
 
-    function gerarBotoesOpcoes(pergunta) {
         opcoesContainer.innerHTML = "";
-        pergunta.opcoes.forEach(opcao => {
+        item.opcoes.forEach(op => {
             const btn = document.createElement('button');
-            btn.innerText = opcao;
+            btn.innerText = op;
             btn.className = 'btn-opcao';
-            btn.onclick = () => verificarResposta(opcao);
+            btn.onclick = () => verificarResposta(op);
             opcoesContainer.appendChild(btn);
         });
+
+        nivelSpan.innerText = indiceAtual + 1;
+        feedbackMsg.innerHTML = "🌟 Qual bloquinho completa a palavra corretamente?";
+        manualInput.disabled = false;
+        manualInput.value = "";
+        if (!('ontouchstart' in window) && navigator.maxTouchPoints === 0) manualInput.focus();
     }
 
     function verificarResposta(tentativa) {
         if (aguardandoTransicao || indiceAtual >= perguntasDaRodada.length) return;
-        
-        const q = perguntasDaRodada[indiceAtual];
-        const normalizada = tentativa.toLowerCase().trim();
-        if (normalizada === "") return;
+        const item = perguntasDaRodada[indiceAtual];
+        const norm = tentativa.toLowerCase().trim();
+        if (!norm) return;
 
         aguardandoTransicao = true;
         manualInput.disabled = true;
         document.querySelectorAll('.btn-opcao').forEach(b => b.disabled = true);
 
-        if (normalizada === q.resposta) {
+        if (norm === item.resposta) {
             pontuacao += 10;
             pontuacaoSpan.innerText = pontuacao;
-            palavraDisplay.innerText = q.palavra_completa.split('').join(' ');
-            feedbackMsg.innerHTML = `✨ Excelente! É escrito com "${q.resposta.toUpperCase()}"! ✨`;
+            palavraDisplay.innerText = item.palavra_completa.split('').join(' ');
+            feedbackMsg.innerHTML = `✨ Excelente! É escrito com "${item.resposta.toUpperCase()}"! ✨`;
             palavraDisplay.classList.add('acertou-glow');
-            confetti({ particleCount: 80, spread: 60, origin: { y: 0.5 } });
-            falarPalavra(q.palavra_completa);
+            confetti({ particleCount: 70, spread: 60, origin: { y: 0.55 } });
+            lerTexto(item.palavra_completa.toLowerCase());
 
-            timeoutProximo = setTimeout(() => {
-                indiceAtual++;
-                carregarPergunta();
-            }, 2500);
-
+            const ganhouPremio = registrarAcertoEPremiar();
+            if (!ganhouPremio) {
+                timeoutProximo = setTimeout(() => {
+                    indiceAtual++;
+                    carregarPergunta();
+                }, 2200);
+            }
         } else {
-            somErro.currentTime = 0; 
-            somErro.play().catch(() => console.log("Erro ao reproduzir som."));
-            
+            somErro.currentTime = 0;
+            somErro.play().catch(() => {});
             areaPergunta.classList.add('erro-shake');
             feedbackMsg.innerHTML = `❌ Ops! Tente de novo!`;
-
             setTimeout(() => {
                 areaPergunta.classList.remove('erro-shake');
                 aguardandoTransicao = false;
                 manualInput.disabled = false;
                 manualInput.value = "";
                 document.querySelectorAll('.btn-opcao').forEach(b => b.disabled = false);
-                
-                if (!('ontouchstart' in window) && navigator.maxTouchPoints === 0) {
-                    manualInput.focus();
-                }
-            }, 1500);
+                if (!('ontouchstart' in window) && navigator.maxTouchPoints === 0) manualInput.focus();
+            }, 1300);
         }
     }
 
-    manualInput.addEventListener('input', (e) => {
-        let val = e.target.value.toLowerCase().trim();
-        if (indiceAtual < perguntasDaRodada.length) {
-            const q = perguntasDaRodada[indiceAtual];
-            if (val.length === q.resposta.length) {
-                verificarResposta(val);
-            }
+    manualInput.addEventListener('input', e => {
+        const val = e.target.value.toLowerCase().trim();
+        if (indiceAtual < perguntasDaRodada.length && val.length === perguntasDaRodada[indiceAtual].resposta.length) {
+            verificarResposta(val);
         }
     });
-    
-    manualInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') verificarResposta(manualInput.value);
-    });
+    manualInput.addEventListener('keypress', e => { if (e.key === 'Enter') verificarResposta(manualInput.value); });
+    document.getElementById('campo-nome').addEventListener('keydown', e => { if (e.key === 'Enter') confirmarNome(); });
 
-    function falarPalavra(palavra) {
-        if (!window.speechSynthesis) return;
-        const utterance = new SpeechSynthesisUtterance(palavra.toLowerCase());
-        utterance.lang = 'pt-BR';
-        utterance.rate = 0.85;
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utterance);
-    }
-
-    let intervaloFlutuantes;
-    function criarFlutuantesDinâmicos() {
-        if (intervaloFlutuantes) clearInterval(intervaloFlutuantes);
-        document.querySelectorAll('.flutuante').forEach(el => el.remove());
-
-        intervaloFlutuantes = setInterval(() => {
-            if (!aventuraAtual) return;
-            const simbs = modoNatalino ? ['🎄', '🎅', '🎁', '⭐', '❄️', '🔔'] : aventuraAtual.emojis;
-            const el = document.createElement('div');
-            el.className = 'flutuante';
-            el.innerText = simbs[Math.floor(Math.random() * simbs.length)];
-            el.style.fontSize = (Math.random() * 25 + 25) + 'px';
-            el.style.left = Math.random() * 90 + 5 + '%';
-            el.style.top = '110%';
-            el.style.animationDuration = (Math.random() * 8 + 8) + 's';
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 12000);
-        }, 2500);
-    }
-
-    // Aplica o tema inicial automaticamente conforme o mês (Dezembro = Natalino)
     aplicarTema();
+    atualizarContadores();
 </script>
 </body>
 </html>
