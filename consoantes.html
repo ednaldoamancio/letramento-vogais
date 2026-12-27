@@ -346,6 +346,39 @@
             font-weight: 700;
         }
 
+        .fim-aventura-acoes {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 18px 0 14px;
+        }
+        .fim-aventura-acoes.ativo { display: flex; }
+        .btn-fim-menu {
+            background: linear-gradient(180deg, #E0F2FE, #BAE6FD);
+            border: 3px solid #0284C7;
+            box-shadow: 0 5px 0 #0369A1;
+            color: #075985;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px 20px;
+            border-radius: 18px;
+            cursor: pointer;
+        }
+        .btn-fim-proximo {
+            background: linear-gradient(180deg, #FCE7F3, #FBCFE8);
+            border: 3px solid #DB2777;
+            box-shadow: 0 5px 0 #9D174D;
+            color: #831843;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px 22px;
+            border-radius: 18px;
+            cursor: pointer;
+        }
+
         .score-area { display: flex; justify-content: space-around; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
         .pontos {
             background: linear-gradient(180deg, #9333EA, #7E22CE);
@@ -702,12 +735,17 @@
 
             <div class="opcoes" id="opcoesContainer"></div>
 
-            <div class="manual-area">
+            <div class="manual-area" id="manualArea">
                 <div class="manual-label">✍️ Ou digite a resposta aqui no caderno:</div>
                 <input type="text" class="manual-input" id="manualInput" maxlength="2" placeholder="?" autocomplete="off" spellcheck="false" inputmode="none">
             </div>
 
             <div class="feedback" id="feedbackMsg">🌟 Escolha uma opção ou digite a resposta!</div>
+
+            <div class="fim-aventura-acoes" id="fimAventuraAcoes">
+                <button type="button" class="btn-fim-menu" onclick="voltarAoMenuPrincipal()">🏠 Voltar para o Menu</button>
+                <button type="button" class="btn-fim-proximo" id="btnProximoExercicio" onclick="irParaProximoExercicio()">➡️ Próximo Exercício</button>
+            </div>
 
             <div class="score-area">
                 <div class="pontos">🏆 Pontos: <span id="pontuacao">0</span></div>
@@ -1024,8 +1062,12 @@
 
     function fecharModalNovasImagens() {
         document.getElementById('modal-novas-imagens').classList.remove('ativo');
-        if (aventuraAtual && indiceAtual < perguntasDaRodada.length - 1) {
-            indiceAtual++;
+        if (aventuraAtual && indiceAtual <= perguntasDaRodada.length - 1) {
+            if (indiceAtual === perguntasDaRodada.length - 1) {
+                indiceAtual++;
+            } else {
+                indiceAtual++;
+            }
             carregarPergunta();
         }
     }
@@ -1260,6 +1302,14 @@
         }
     };
 
+    const ORDEM_AVENTURAS = ['mn', 'ssc', 'rrr', 'sz'];
+    const NOMES_AVENTURAS = {
+        mn: 'Tesouro do M e N',
+        ssc: 'Espaço Sideral',
+        rrr: 'Safári Animal',
+        sz: 'Mergulho no S ou Z'
+    };
+
     // --- ÁUDIO ---
     const musicaFundo = new Audio('musica_fundo.ogg');
     musicaFundo.loop = true;
@@ -1297,6 +1347,7 @@
     function pararLeitura() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
 
     // --- ESTADO & NAVEGAÇÃO ---
+    let chaveAventuraAtual = null;
     let aventuraAtual = null;
     let perguntasDaRodada = [];
     let indiceAtual = 0;
@@ -1313,8 +1364,11 @@
     const areaPergunta = document.getElementById('areaPergunta');
     const dicaTexto = document.getElementById('dicaTexto');
     const opcoesContainer = document.getElementById('opcoesContainer');
+    const manualArea = document.getElementById('manualArea');
     const manualInput = document.getElementById('manualInput');
     const feedbackMsg = document.getElementById('feedbackMsg');
+    const fimAventuraAcoes = document.getElementById('fimAventuraAcoes');
+    const btnProximoExercicio = document.getElementById('btnProximoExercicio');
     const pontuacaoSpan = document.getElementById('pontuacao');
     const nivelSpan = document.getElementById('nivelAtual');
     const totalSpan = document.getElementById('totalPerguntas');
@@ -1339,7 +1393,9 @@
 
     function voltarAoMenuPrincipal() {
         if (timeoutProximo) clearTimeout(timeoutProximo);
+        chaveAventuraAtual = null;
         aventuraAtual = null;
+        fimAventuraAcoes.classList.remove('ativo');
         botoesNavTop.style.display = 'flex';
         btnVoltarExercicios.style.display = 'none';
         btnVoltarInicio.style.display = 'none';
@@ -1349,11 +1405,28 @@
 
     function voltarParaEscreva() {
         if (timeoutProximo) clearTimeout(timeoutProximo);
+        chaveAventuraAtual = null;
         aventuraAtual = null;
+        fimAventuraAcoes.classList.remove('ativo');
         botoesNavTop.style.display = 'none';
         btnVoltarExercicios.style.display = 'none';
         btnVoltarInicio.style.display = 'inline-flex';
         mostrarTela(telaEscreva);
+    }
+
+    function obterProximoExercicio() {
+        const idx = ORDEM_AVENTURAS.indexOf(chaveAventuraAtual);
+        if (idx >= 0 && idx < ORDEM_AVENTURAS.length - 1) return ORDEM_AVENTURAS[idx + 1];
+        return null;
+    }
+
+    function irParaProximoExercicio() {
+        const prox = obterProximoExercicio();
+        if (prox) {
+            iniciarAventura(prox);
+        } else {
+            entrarNoLivro();
+        }
     }
 
     function iniciarAventura(chave) {
@@ -1363,7 +1436,10 @@
         botoesNavTop.style.display = 'none';
         btnVoltarInicio.style.display = 'none';
         btnVoltarExercicios.style.display = 'inline-flex';
+        fimAventuraAcoes.classList.remove('ativo');
+        manualArea.style.display = 'block';
 
+        chaveAventuraAtual = chave;
         aventuraAtual = bancoAventuras[chave];
         perguntasDaRodada = [...aventuraAtual.perguntas];
         perguntasDaRodada.sort(() => Math.random() - 0.5);
@@ -1381,17 +1457,28 @@
 
     function carregarPergunta() {
         if (indiceAtual >= perguntasDaRodada.length) {
-            feedbackMsg.innerHTML = "🎉 PARABÉNS! Você completou as 50 palavras desta aventura! 🎉";
+            const prox = obterProximoExercicio();
+            feedbackMsg.innerHTML = prox
+                ? `🎉 Parabéns! Você concluiu ${NOMES_AVENTURAS[chaveAventuraAtual]}. Quer voltar para o menu ou ir para o próximo exercício (${NOMES_AVENTURAS[prox]}) para completar o livro de colorir?`
+                : "🎉 Parabéns! Você concluiu todas as 4 aventuras. Quer voltar para o menu ou abrir o livro de colorir para completar suas páginas?";
             palavraDisplay.innerText = "FIM!";
+            palavraDisplay.classList.remove('acertou-glow');
             imagemDica.innerText = "🏆";
-            dicaTexto.innerText = "Escolha outra aventura em Escreva Corretamente!";
+            dicaTexto.innerText = "🎨 Escolha como continuar sua coleção Bobbie Goods!";
             opcoesContainer.innerHTML = "";
             manualInput.disabled = true;
+            manualArea.style.display = "none";
+            btnProximoExercicio.textContent = prox
+                ? `➡️ Próximo: ${NOMES_AVENTURAS[prox]}`
+                : "🎨 Abrir Livro de Colorir";
+            fimAventuraAcoes.classList.add('ativo');
             confetti({ particleCount: 250, spread: 100, origin: { y: 0.6 } });
             return;
         }
 
         aguardandoTransicao = false;
+        fimAventuraAcoes.classList.remove('ativo');
+        manualArea.style.display = 'block';
         const item = perguntasDaRodada[indiceAtual];
         imagemDica.innerText = item.imagem;
         dicaTexto.innerText = "✨ " + item.dica + " ✨";
