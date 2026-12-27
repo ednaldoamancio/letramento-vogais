@@ -36,7 +36,6 @@
             transition: background 0.8s ease;
         }
 
-        /* ===== TEMA NATALINO ===== */
         body.tema-natal {
             background: linear-gradient(145deg, #0D3B26 0%, #1B5E20 50%, #7F1D1D 100%);
         }
@@ -82,15 +81,6 @@
         .bg-emoji { position: fixed; font-size: 70px; opacity: 0.3; pointer-events: none; z-index: 0; transition: all 0.5s; }
         #bg-emoji-esq { bottom: 15px; left: 15px; }
         #bg-emoji-dir { top: 25px; right: 25px; }
-
-        .flutuante { position: fixed; pointer-events: none; z-index: 1; font-size: 32px; animation: flutuarBrinquedo 10s infinite ease-in-out; }
-        @keyframes flutuarBrinquedo {
-            0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
-            10% { opacity: 0.8; }
-            50% { transform: translateY(-40px) rotate(15deg) scale(1.1); }
-            90% { opacity: 0.8; }
-            100% { transform: translateY(-80px) rotate(-10deg) scale(0.9); opacity: 0; }
-        }
 
         .container-principal {
             max-width: 920px;
@@ -156,7 +146,6 @@
             margin-bottom: 18px;
         }
 
-        /* ===== DESTAQUE DA CAPA DO LIVRO BOBBIE GOODS ===== */
         #capa-livro-destaque {
             background: none;
             border: 0;
@@ -205,7 +194,6 @@
             margin-left: 6px;
         }
 
-        /* ===== GRIDS DOS MENUS ===== */
         .menu-grid-principal {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -264,7 +252,6 @@
         .card-sz { background: linear-gradient(180deg, #DBEAFE, #C7D2FE); border-color: #4F46E5; box-shadow: 0 8px 0 #4F46E5; }
         .card-sz .card-titulo { color: #312E81; } .card-sz .card-desc { color: #3730A3; }
 
-        /* ===== ÁREA DO JOGO ===== */
         .header-magico { text-align: center; margin-bottom: 16px; }
         .titulo { font-family: 'Fredoka', sans-serif; font-size: 1.95rem; color: var(--roxo-escuro); font-weight: 700; }
 
@@ -402,7 +389,6 @@
             75% { transform: translateX(-10px) rotate(-2deg); }
         }
 
-        /* ===== MODAL PERFIL / NOME ===== */
         #modal-nome {
             display: none;
             position: fixed;
@@ -432,7 +418,6 @@
         .btn-nome { background: var(--rosa-escuro); color: #FFF; border: 0; border-radius: 12px; padding: 12px; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
         .btn-nome.secundario { background: var(--azul-claro); color: #075985; font-size: 0.95rem; padding: 8px; }
 
-        /* ===== MODAL COMEMORAÇÃO / NOVAS IMAGENS ===== */
         #modal-novas-imagens {
             display: none;
             position: fixed;
@@ -474,7 +459,6 @@
             cursor: pointer;
         }
 
-        /* ===== MODAL LIVRO BOBBIE GOODS (A5 PAISAGEM) ===== */
         #modal-livro {
             display: none;
             position: fixed;
@@ -518,7 +502,6 @@
             overflow: auto;
             background: radial-gradient(circle, #FFFFFF 0%, #F3E8FF 100%);
         }
-        /* Folha A5 Paisagem (210mm x 148mm) */
         .folha-a5 {
             width: min(100%, 720px);
             aspect-ratio: 210 / 148;
@@ -584,7 +567,6 @@
         .btn-nav-livro.btn-print-simples { background: var(--rosa-escuro); }
         .btn-nav-livro:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        /* ===== IMPRESSÃO: 2 IMAGENS A5 POR FOLHA A4 ===== */
         #area-impressao { display: none; }
         @media print {
             @page { size: A4 portrait; margin: 8mm; }
@@ -616,17 +598,8 @@
                 page-break-inside: avoid;
                 overflow: hidden;
             }
-            .a5-print-box img {
-                max-width: 100%;
-                max-height: 122mm;
-                object-fit: contain;
-            }
-            .a5-print-label {
-                margin-top: 2mm;
-                font-family: 'Fredoka', sans-serif;
-                font-size: 10pt;
-                color: #4C1D95;
-            }
+            .a5-print-box img { max-width: 100%; max-height: 122mm; object-fit: contain; }
+            .a5-print-label { margin-top: 2mm; font-family: 'Fredoka', sans-serif; font-size: 10pt; color: #4C1D95; }
         }
 
         @media (max-width: 600px) {
@@ -656,7 +629,6 @@
             </div>
         </div>
 
-        <!-- ===== MENU INICIAL (APENAS 2 CARDS) ===== -->
         <div id="telaMenu" class="tela ativa">
             <h1 class="menu-titulo" id="tituloMenuPrincipal">🎨 Escola das Consoantes ✨</h1>
             <p class="menu-subtitulo" id="subtituloMenuPrincipal">Acerte a grafia correta e ganhe um livro Bobbie Goods para colorir!</p>
@@ -678,15 +650,14 @@
                     <div class="card-icone">🖍️</div>
                     <div class="card-titulo">Escreva corretamente</div>
                     <div class="card-desc">Acerte a grafia correta e ganhe um livro Bobbie Goods para colorir</div>
-                    <div class="card-badge">✨ 200 palavras · 40 desenhos</div>
+                    <div class="card-badge">✨ 400 palavras · 40 desenhos</div>
                 </div>
             </div>
         </div>
 
-        <!-- ===== SUBMENU: ESCREVA CORRETAMENTE (CAPA + 4 CARDS, SEM ALFABETO MÁGICO) ===== -->
         <div id="telaEscreva" class="tela">
             <h1 class="menu-titulo">✍️ Escreva Corretamente</h1>
-            <p class="menu-subtitulo">A cada 10 acertos você ganha 2 imagens A5 para colorir e imprimir!</p>
+            <p class="menu-subtitulo">A cada 10 acertos você ganha 1 imagem A5 para colorir e imprimir!</p>
 
             <button type="button" id="capa-livro-destaque" onclick="entrarNoLivro()">
                 <img src="boobie_goods_capa.png" alt="Capa do livro Bobbie Goods para colorir">
@@ -698,30 +669,29 @@
                     <div class="card-icone">🏴‍☠️</div>
                     <div class="card-titulo">Tesouro do M e N</div>
                     <div class="card-desc">Quando uso M ou N?</div>
-                    <div class="card-badge">50 palavras</div>
+                    <div class="card-badge" id="badge-mn">100 palavras</div>
                 </div>
                 <div class="card-aventura card-ssc" onclick="iniciarAventura('ssc')" onmouseenter="lerTexto('Espaço Sideral. Quando usar SS ou C cedilha.')" onmouseleave="pararLeitura()">
                     <div class="card-icone">🚀</div>
                     <div class="card-titulo">Espaço Sideral</div>
                     <div class="card-desc">Quando usar SS ou Ç?</div>
-                    <div class="card-badge">50 palavras</div>
+                    <div class="card-badge" id="badge-ssc">100 palavras</div>
                 </div>
                 <div class="card-aventura card-rrr" onclick="iniciarAventura('rrr')" onmouseenter="lerTexto('Safári Animal. Diferença entre R fraco e RR forte.')" onmouseleave="pararLeitura()">
                     <div class="card-icone">🦁</div>
                     <div class="card-titulo">Safári Animal</div>
                     <div class="card-desc">O R fraco e o RR forte</div>
-                    <div class="card-badge">50 palavras</div>
+                    <div class="card-badge" id="badge-rrr">100 palavras</div>
                 </div>
                 <div class="card-aventura card-sz" onclick="iniciarAventura('sz')" onmouseenter="lerTexto('Mergulho no S ou Z. Palavras terminadas com S ou Z.')" onmouseleave="pararLeitura()">
                     <div class="card-icone">🐋</div>
                     <div class="card-titulo">Mergulho no S ou Z</div>
                     <div class="card-desc">Termina com S ou Z?</div>
-                    <div class="card-badge">50 palavras</div>
+                    <div class="card-badge" id="badge-sz">100 palavras</div>
                 </div>
             </div>
         </div>
 
-        <!-- ===== TELA DE JOGO ===== -->
         <div id="telaJogo" class="tela">
             <div class="header-magico">
                 <div class="titulo" id="tituloJogo">🎒 Atividade ✨</div>
@@ -749,13 +719,12 @@
 
             <div class="score-area">
                 <div class="pontos">🏆 Pontos: <span id="pontuacao">0</span></div>
-                <div class="pontos">🎯 Palavra: <span id="nivelAtual">1</span> / <span id="totalPerguntas">50</span></div>
+                <div class="pontos">🎯 Palavra: <span id="nivelAtual">1</span> / <span id="totalPerguntas">100</span></div>
                 <div class="pontos">🎨 Próximo prêmio: <span id="faltamPremio">10</span> acertos</div>
             </div>
         </div>
     </div>
 
-    <!-- ===== MODAL NOME DA CRIANÇA ===== -->
     <div id="modal-nome">
         <div class="caixa-nome">
             <div class="titulo-nome">🎨 Qual é o seu nome?</div>
@@ -766,14 +735,12 @@
         </div>
     </div>
 
-    <!-- ===== MODAL COMEMORAÇÃO: +2 IMAGENS A5 ===== -->
     <div id="modal-novas-imagens">
-        <div class="nova-img-titulo">🎉 PARABÉNS! +2 IMAGENS PARA COLORIR! 🎉</div>
+        <div class="nova-img-titulo">🎉 PARABÉNS! +1 IMAGEM PARA COLORIR! 🎉</div>
         <div class="novas-imagens-grid" id="novas-imagens-grid"></div>
         <button class="btn-fechar-nova" onclick="fecharModalNovasImagens()">Guardar no Livro! 🎨</button>
     </div>
 
-    <!-- ===== MODAL LIVRO BOBBIE GOODS ===== -->
     <div id="modal-livro">
         <div class="livro-container">
             <div class="livro-header">
@@ -792,7 +759,6 @@
     </div>
 
 <script>
-    // --- CONTROLE DE TEMA (DEZEMBRO = NATALINO AUTOMÁTICO) ---
     let modoNatalino = (new Date().getMonth() === 11);
 
     function criarNeve() {
@@ -841,12 +807,19 @@
         aplicarTema();
     }
 
-    // --- LIVRO BOBBIE GOODS (CAPA + 40 IMAGENS: boobie_goods_1.png até boobie_goods_40.png) ---
     const CAPA_LIVRO = 'boobie_goods_capa.png';
     const catalogoImagens = Array.from({ length: 40 }, (_, i) => ({
         num: i + 1,
         arquivo: `boobie_goods_${i + 1}.png`
     }));
+
+    const ORDEM_AVENTURAS = ['mn', 'ssc', 'rrr', 'sz'];
+    const NOMES_AVENTURAS = {
+        mn: 'Tesouro do M e N',
+        ssc: 'Espaço Sideral',
+        rrr: 'Safári Animal',
+        sz: 'Mergulho no S ou Z'
+    };
 
     const normalizarTexto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
     const lerJSON = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch (e) { return padrao; } };
@@ -855,7 +828,8 @@
     let acaoAposNome = null;
     let totalAcertosGlobal = 0;
     let imagensDesbloqueadas = [];
-    let paginaLivroAtual = 0; // 0 = capa, 1..40 = imagens A5
+    let progressoAventuras = {};
+    let paginaLivroAtual = 0;
 
     function gravarPerfis() {
         try { localStorage.setItem('bg_perfis', JSON.stringify(perfis)); } catch (e) {}
@@ -863,10 +837,30 @@
 
     function salvarProgresso() {
         if (chaveJogador) {
-            Object.assign(perfis[chaveJogador], { acertos: totalAcertosGlobal, imagens: imagensDesbloqueadas });
+            Object.assign(perfis[chaveJogador], {
+                acertos: totalAcertosGlobal,
+                imagens: imagensDesbloqueadas,
+                progressoAventuras
+            });
             gravarPerfis();
         }
         atualizarContadores();
+    }
+
+    function atualizarBadgesAventuras() {
+        ORDEM_AVENTURAS.forEach(chave => {
+            const badge = document.getElementById(`badge-${chave}`);
+            if (!badge) return;
+            const total = bancoAventuras[chave].perguntas.length;
+            const prog = progressoAventuras[chave];
+            if (!prog) {
+                badge.textContent = `${total} palavras`;
+            } else if (prog.concluida || prog.indice >= total) {
+                badge.textContent = `✓ Concluído (${total}/${total})`;
+            } else {
+                badge.textContent = `Continuar (${prog.indice}/${total})`;
+            }
+        });
     }
 
     function atualizarContadores() {
@@ -877,6 +871,7 @@
         document.getElementById('livro-qtd-header').innerText = qtd;
         const faltam = 10 - (totalAcertosGlobal % 10);
         document.getElementById('faltamPremio').innerText = faltam;
+        atualizarBadgesAventuras();
     }
 
     function pedirNome(depois) {
@@ -902,12 +897,13 @@
         if (!nome) { campo.focus(); return; }
         chaveJogador = normalizarTexto(nome);
         if (!Object.hasOwn(perfis, chaveJogador)) {
-            perfis[chaveJogador] = { nome, acertos: 0, imagens: [] };
+            perfis[chaveJogador] = { nome, acertos: 0, imagens: [], progressoAventuras: {} };
             gravarPerfis();
         }
         const p = perfis[chaveJogador];
         totalAcertosGlobal = p.acertos || 0;
         imagensDesbloqueadas = p.imagens || [];
+        progressoAventuras = p.progressoAventuras || {};
         document.getElementById('livro-dono').textContent = `Livro de ${p.nome}`;
         document.getElementById('nome-atual').textContent = `Livro de ${p.nome}`;
         document.getElementById('jogador-atual').style.display = 'block';
@@ -1031,12 +1027,10 @@
         totalAcertosGlobal++;
         const novas = [];
         if (totalAcertosGlobal % 10 === 0) {
-            for (let k = 0; k < 2; k++) {
-                const prox = catalogoImagens.find(it => !imagensDesbloqueadas.includes(it.num));
-                if (prox) {
-                    imagensDesbloqueadas.push(prox.num);
-                    novas.push(prox);
-                }
+            const prox = catalogoImagens.find(it => !imagensDesbloqueadas.includes(it.num));
+            if (prox) {
+                imagensDesbloqueadas.push(prox.num);
+                novas.push(prox);
             }
         }
         salvarProgresso();
@@ -1057,29 +1051,28 @@
             grid.appendChild(card);
         });
         document.getElementById('modal-novas-imagens').classList.add('ativo');
-        confetti({ particleCount: 180, spread: 95, origin: { y: 0.55 } });
+        confetti({ particleCount: 150, spread: 85, origin: { y: 0.55 } });
     }
 
     function fecharModalNovasImagens() {
         document.getElementById('modal-novas-imagens').classList.remove('ativo');
         if (aventuraAtual && indiceAtual <= perguntasDaRodada.length - 1) {
-            if (indiceAtual === perguntasDaRodada.length - 1) {
-                indiceAtual++;
-            } else {
-                indiceAtual++;
-            }
+            indiceAtual++;
+            salvarEstadoAventuraAtual();
             carregarPergunta();
         }
     }
 
-    // --- BANCO DE DADOS DAS AVENTURAS (50 PALAVRAS CADA = 200 PALAVRAS) ---
     const q = (i, p, l, r, o, d) => ({ imagem: i, palavra_completa: p, lacuna: l, resposta: r, opcoes: o, dica: d });
+
+    function expandirPara100(base, extras) {
+        return [...base, ...extras].slice(0, 100);
+    }
 
     const bancoAventuras = {
         mn: {
             titulo: "🏴‍☠️ Tesouro do M e N 🦜",
-            emojis: ["🖍️", "🎨", "✏️", "📚", "🦜", "🪙"],
-            perguntas: [
+            perguntas: expandirPara100([
                 q("🥁","TAMBOR","TA_BOR","m",["m","n"],"Antes de P e B, usamos a letra..."),
                 q("🪑","BANCO","BA_CO","n",["m","n"],"Antes de C, não usamos o M!"),
                 q("🕊️","POMBA","PO_BA","m",["m","n"],"Olha a letra B ali! Quem vem antes?"),
@@ -1130,12 +1123,62 @@
                 q("👼","ANJO","A_JO","n",["m","n"],"Antes do J."),
                 q("🎸","BANDA","BA_DA","n",["m","n"],"Antes de D."),
                 q("🐼","PANDA","PA_DA","n",["m","n"],"Antes de D usamos N.")
-            ]
+            ], [
+                q("⛺","CAMPING","CA_PING","m",["m","n"],"Antes de P usamos M."),
+                q("🧮","CONTA","CO_TA","n",["m","n"],"Antes de T usamos N."),
+                q("🩺","AMBULÂNCIA","A_BULÂNCIA","m",["m","n"],"Antes de B usamos M."),
+                q("🧭","BUSSOLA","BU_SOLA","n",["m","n"],"Antes de S usamos N."),
+                q("🏖️","TAMPA","TA_PA","m",["m","n"],"Antes de P usamos M."),
+                q("🧱","CIMENTO","CIME_TO","n",["m","n"],"Antes de T usamos N."),
+                q("🔔","SINO","SI_O","n",["m","n"],"Antes de O? Não, é N antes de O."),
+                q("🧸","BRINQUEDO","BRI_QUEDO","n",["m","n"],"Antes de Q usamos N."),
+                q("⚓","ÂNCORA","Â_CORA","n",["m","n"],"Antes de C usamos N."),
+                q("🍋","LIMÃO","LI_ÃO","m",["m","n"],"M entre vogais."),
+                q("🧲","ÍMÃ","Í_Ã","m",["m","n"],"M entre vogais."),
+                q("🏔️","MONTANHA","MO_TANHA","n",["m","n"],"Antes de T usamos N."),
+                q("🕰️","TEMPORADA","TE_PORADA","m",["m","n"],"Antes de P usamos M."),
+                q("🧺","CESTO","CE_TO","n",["m","n"],"Antes de T usamos N."),
+                q("📦","EMBALAGEM","E_BALAGEM","m",["m","n"],"Antes de B usamos M."),
+                q("🪴","PLANTA","PLA_TA","n",["m","n"],"Antes de T usamos N."),
+                q("🧤","LUVA","LU_A","m",["m","n"],"M antes de A."),
+                q("🎭","FANTASIA","FA_TASIA","n",["m","n"],"Antes de T usamos N."),
+                q("🚂","TREM","TRE_","m",["m","n"],"Final de palavra com M."),
+                q("🧃","SUCO","SU_O","n",["m","n"],"Antes de O."),
+                q("🏹","CAÇAMBEIRO","CAÇA_BEIRO","m",["m","n"],"Antes de B usamos M."),
+                q("📐","COMPASSO","CO_PASSO","m",["m","n"],"Antes de P usamos M."),
+                q("🎯","PONTO","PO_TO","n",["m","n"],"Antes de T usamos N."),
+                q("🧩","MONTAGEM","MO_TAGEM","n",["m","n"],"Antes de T usamos N."),
+                q("🎹","TAMBORIM","TA_BORIM","m",["m","n"],"Antes de B usamos M."),
+                q("🪙","MOEDA","MO_DA","m",["m","n"],"Entre vogais."),
+                q("🧵","LINHA","LI_HA","n",["m","n"],"Antes de H."),
+                q("🧊","GELO","GE_O","m",["m","n"],"Entre vogais."),
+                q("🎢","MONTANHA-RUSSA","MO_TANHA-RUSSA","n",["m","n"],"Antes de T usamos N."),
+                q("🏮","LANTERNA","LA_TERNA","n",["m","n"],"Antes de T usamos N."),
+                q("🧱","LOMBO","LO_BO","m",["m","n"],"Antes de B usamos M."),
+                q("🧯","BOMBASTICO","BO_BASTICO","m",["m","n"],"Antes de B usamos M."),
+                q("💼","EMPREGO","E_PREGO","m",["m","n"],"Antes de P usamos M."),
+                q("🌂","SOMBRINHA","SO_BRINHA","m",["m","n"],"Antes de B usamos M."),
+                q("🧭","ORIENTE","ORIE_TE","n",["m","n"],"Antes de T usamos N."),
+                q("🎒","MOCHILA","MO_HILA","n",["m","n"],"Antes de H."),
+                q("🍬","BOMBOM","BO_BOM","m",["m","n"],"Antes de B usamos M."),
+                q("🪵","TRONCO","TRO_CO","n",["m","n"],"Antes de C usamos N."),
+                q("🪙","CENTAVO","CE_TAVO","n",["m","n"],"Antes de T usamos N."),
+                q("🧱","COMBOIO","CO_BOIO","m",["m","n"],"Antes de B usamos M."),
+                q("🧊","GENTALHA","GE_TALHA","n",["m","n"],"Antes de T usamos N."),
+                q("🪴","SAMAMBAIA","SAMA_BAIA","m",["m","n"],"Antes de B usamos M."),
+                q("🎯","CONTADOR","CO_TADOR","n",["m","n"],"Antes de T usamos N."),
+                q("🧭","RUMBO","RU_BO","m",["m","n"],"Antes de B usamos M."),
+                q("🎹","CIMBALO","CI_BALO","m",["m","n"],"Antes de B usamos M."),
+                q("📦","EMPILHADO","E_PILHADO","m",["m","n"],"Antes de P usamos M."),
+                q("🎒","BANDOLEIRA","BA_DOLEIRA","n",["m","n"],"Antes de D usamos N."),
+                q("🧵","ENTRANÇADO","E_TRANÇADO","n",["m","n"],"Antes de T usamos N."),
+                q("💡","LÂMPADINHA","LÂ_PADINHA","m",["m","n"],"Antes de P usamos M."),
+                q("🪙","MOMENTO","MOME_TO","n",["m","n"],"Antes de T usamos N.")
+            ])
         },
         ssc: {
             titulo: "🚀 Espaço Sideral (SS/Ç) 👽",
-            emojis: ["⭐", "🚀", "🛸", "🪐", "👽", "☄️"],
-            perguntas: [
+            perguntas: expandirPara100([
                 q("🍎","MAÇÃ","MA_Ã","ç",["ss","ç"],"Tem som de S, mas vem antes de A com til."),
                 q("🦴","OSSO","O_O","ss",["ss","ç"],"No meio de vogais, para ter som forte."),
                 q("🤡","PALHAÇO","PALHA_O","ç",["ss","ç"],"Termina com O, qual usar?"),
@@ -1186,12 +1229,62 @@
                 q("🤧","TOSSE","TO_E","ss",["ss","ç"],"Entre vogais."),
                 q("🛌","TRAVESSEIRO","TRAVE_EIRO","ss",["ss","ç"],"Entre vogais."),
                 q("😙","ASSOBIO","A_OBIO","ss",["ss","ç"],"Entre vogais.")
-            ]
+            ], [
+                q("🍬","AÇUCARADO","A_UCARADO","ç",["ss","ç"],"Antes de U com som de S."),
+                q("📚","ASSEMBLEIA","A_EMBLEIA","ss",["ss","ç"],"Entre vogais."),
+                q("🧪","ESSÊNCIA","E_ÊNCIA","ss",["ss","ç"],"Entre vogais."),
+                q("🎒","MOÇA","MO_A","ç",["ss","ç"],"Antes de A."),
+                q("🍯","DOÇURA","DO_URA","ç",["ss","ç"],"Antes de U."),
+                q("🧺","CASSAR","CA_AR","ss",["ss","ç"],"Entre vogais."),
+                q("🎯","ALMOÇO","ALMO_O","ç",["ss","ç"],"Antes de O."),
+                q("🧱","MASSIVO","MA_IVO","ss",["ss","ç"],"Entre vogais."),
+                q("🔭","PASSARELA","PA_ARELA","ss",["ss","ç"],"Entre vogais."),
+                q("🎨","COLORAÇÃO","COLORA_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🧭","DIREÇÃO","DIRE_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🧩","MISSÃO","MI_ÃO","ss",["ss","ç"],"Entre vogais."),
+                q("🧳","MALAÇO","MALA_O","ç",["ss","ç"],"Antes de O."),
+                q("🚀","ASTRONAUTA","A_TRONAUTA","ss",["ss","ç"],"Som forte."),
+                q("🥛","COALHADA","COALHA_A","ç",["ss","ç"],"Antes de A."),
+                q("🍕","MASSINHA","MA_INHA","ss",["ss","ç"],"Entre vogais."),
+                q("🪄","FEITIÇO","FEITI_O","ç",["ss","ç"],"Antes de O."),
+                q("🔔","SINOSSO","SINO_O","ss",["ss","ç"],"Entre vogais."),
+                q("📌","AÇUDE","A_UDE","ç",["ss","ç"],"Antes de U."),
+                q("🧊","GELAÇO","GELA_O","ç",["ss","ç"],"Antes de O."),
+                q("🪁","PESSOAL","PE_OAL","ss",["ss","ç"],"Entre vogais."),
+                q("🧤","CALÇA","CAL_A","ç",["ss","ç"],"Depois de L."),
+                q("🎼","COMPASSO","COMPA_O","ss",["ss","ç"],"Entre vogais."),
+                q("🎁","PRESENÇA","PRESEN_A","ç",["ss","ç"],"Depois de N."),
+                q("🧁","AÇUCAREIRO","A_UCAREIRO","ç",["ss","ç"],"Antes de U."),
+                q("🪞","REFLEXOSSO","REFLEXO_O","ss",["ss","ç"],"Entre vogais."),
+                q("🧲","ATRAÇÃO","ATRA_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🧼","SABONETEIRA","SABONETEIR_","ç",["ss","ç"],"Antes de A."),
+                q("🌿","ESSENCIAL","E_ENCIAL","ss",["ss","ç"],"Entre vogais."),
+                q("🕰️","DURAÇÃO","DURA_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🗺️","NAVEGAÇÃO","NAVEGA_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🧸","PASSATEMPO","PA_ATEMPO","ss",["ss","ç"],"Entre vogais."),
+                q("🍓","MORANGAÇO","MORANGA_O","ç",["ss","ç"],"Antes de O."),
+                q("🎉","FESTAÇO","FESTA_O","ç",["ss","ç"],"Antes de O."),
+                q("🪵","TRÔMBOSSO","TRÔMBO_O","ss",["ss","ç"],"Entre vogais."),
+                q("🪙","MOEDAÇO","MOEDA_O","ç",["ss","ç"],"Antes de O."),
+                q("🔬","POSSÍVEL","PO_ÍVEL","ss",["ss","ç"],"Entre vogais."),
+                q("🛡️","PROTEÇÃO","PROTE_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("📻","TRANSMISSÃO","TRANSMI_ÃO","ss",["ss","ç"],"Entre vogais."),
+                q("💡","ILUMINAÇÃO","ILUMINA_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🪴","PASSIFLORA","PA_IFLORA","ss",["ss","ç"],"Entre vogais."),
+                q("🏔️","ESCARPAÇO","ESCARPA_O","ç",["ss","ç"],"Antes de O."),
+                q("🎈","BEXIGAÇO","BEXIGA_O","ç",["ss","ç"],"Antes de O."),
+                q("🍽️","REFEIÇÃO","REFEI_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🧵","COSTURAÇO","COSTURA_O","ç",["ss","ç"],"Antes de O."),
+                q("📝","REDAÇÃO","REDA_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🎭","EXPOSIÇÃO","EXPOSI_ÃO","ç",["ss","ç"],"Terminação -ÇÃO."),
+                q("🚗","PASSAGEIRO","PA_AGEIRO","ss",["ss","ç"],"Entre vogais."),
+                q("🌟","ESTRELADOSSO","ESTRELA_O","ss",["ss","ç"],"Entre vogais."),
+                q("📖","LIÇÃO","LI_ÃO","ç",["ss","ç"],"Terminação -ÇÃO.")
+            ])
         },
         rrr: {
             titulo: "🦁 Safári Animal (R/RR) 🌿",
-            emojis: ["🦁", "🌿", "🍎", "📏", "🐒", "🐘"],
-            perguntas: [
+            perguntas: expandirPara100([
                 q("🚗","CARRO","CA_O","rr",["r","rr"],"Fale alto! Arranha a garganta bem forte!"),
                 q("🕷️","ARANHA","A_ANHA","r",["r","rr"],"Fale alto! A língua tremeu no céu da boca?"),
                 q("🐶","CACHORRO","CACHO_O","rr",["r","rr"],"Som forte no meio de duas vogais."),
@@ -1242,12 +1335,62 @@
                 q("🪑","CADEIRA","CADEI_A","r",["r","rr"],"Treme no final."),
                 q("🪵","MADEIRA","MADEI_A","r",["r","rr"],"Treme no final."),
                 q("🐂","TOURO","TOU_O","r",["r","rr"],"Treme a língua.")
-            ]
+            ], [
+                q("🦊","RAPOSINHA","RAPOSI_A","r",["r","rr"],"Língua treme."),
+                q("🚂","FERROVIA","FE_OVIA","rr",["r","rr"],"Som forte."),
+                q("🎒","CARREGAR","CA_EGAR","rr",["r","rr"],"Som forte."),
+                q("🧲","FERREIRO","FE_EIRO","rr",["r","rr"],"Som forte."),
+                q("🧭","NORTE","NO_E","r",["r","rr"],"Língua treme."),
+                q("🪁","TERRENO","TE_ENO","rr",["r","rr"],"Som forte."),
+                q("🍯","FERMENTO","FE_MENTO","r",["r","rr"],"Depois de E."),
+                q("🚲","CORREDOR","CO_EDOR","rr",["r","rr"],"Som forte."),
+                q("🏔️","SERRA","SE_A","rr",["r","rr"],"Som forte."),
+                q("🔔","SORRISO","SO_ISO","rr",["r","rr"],"Som forte."),
+                q("🌿","MARÉ","MA_É","r",["r","rr"],"Língua treme."),
+                q("🧸","URSO","U_SO","r",["r","rr"],"Antes de S."),
+                q("🎯","MIRRA","MI_A","rr",["r","rr"],"Som forte."),
+                q("🪙","TESOURO","TESOU_O","r",["r","rr"],"Língua treme."),
+                q("🧱","BARREIRA","BA_EIRA","rr",["r","rr"],"Som forte."),
+                q("🐢","TARTARUGA","TARTA_UGA","r",["r","rr"],"Língua treme."),
+                q("🦋","BORBOLETA","BO_BOLETA","r",["r","rr"],"Antes de B."),
+                q("🍇","PARREIRA","PA_EIRA","rr",["r","rr"],"Som forte."),
+                q("🎼","GUITARRA","GUITA_A","rr",["r","rr"],"Som forte."),
+                q("🏡","MORADA","MO_ADA","r",["r","rr"],"Língua treme."),
+                q("🌋","ERUPÇÃO","E_UPÇÃO","r",["r","rr"],"Língua treme."),
+                q("🛶","BARREIRO","BA_EIRO","rr",["r","rr"],"Som forte."),
+                q("🧩","SURPRESA","SU_PRESA","r",["r","rr"],"Antes de P."),
+                q("🖍️","MARCADOR","MA_CADOR","r",["r","rr"],"Antes de C."),
+                q("🕯️","FAROL","FA_OL","r",["r","rr"],"Língua treme."),
+                q("🐾","GARRA","GA_A","rr",["r","rr"],"Som forte."),
+                q("🏹","FLECHA","FLE_A","r",["r","rr"],"Som de CH."),
+                q("🧊","TORRÃO","TO_ÃO","rr",["r","rr"],"Som forte."),
+                q("🎭","TEATRO","TEAT_O","r",["r","rr"],"Língua treme."),
+                q("🌻","GIRASSOL","GI_ASSOL","r",["r","rr"],"Língua treme."),
+                q("🧱","PAREDE","PA_EDE","r",["r","rr"],"Língua treme."),
+                q("🛤️","CARRIL","CA_IL","rr",["r","rr"],"Som forte."),
+                q("🦅","ÁGUIA","ÁGUI_","r",["r","rr"],"Língua treme."),
+                q("🍽️","JARRO","JA_O","rr",["r","rr"],"Som forte."),
+                q("🧵","CARRETEL","CA_ETEL","rr",["r","rr"],"Som forte."),
+                q("🌊","CORRENTE","CO_ENTE","rr",["r","rr"],"Som forte."),
+                q("🧤","FORRO","FO_O","rr",["r","rr"],"Som forte."),
+                q("🗺️","MAPA","MA_A","r",["r","rr"],"Língua treme."),
+                q("💎","VERRUGA","VE_UGA","rr",["r","rr"],"Som forte."),
+                q("🪵","MARCENARIA","MA_CENARIA","r",["r","rr"],"Antes de C."),
+                q("🚀","FOGUETE","FOGUET_","r",["r","rr"],"Língua treme."),
+                q("🎉","FERRADO","FE_ADO","rr",["r","rr"],"Som forte."),
+                q("🍇","PARRA","PA_A","rr",["r","rr"],"Som forte."),
+                q("🦁","FARO","FA_O","r",["r","rr"],"Língua treme."),
+                q("🪜","ESCADA","ESCAD_","r",["r","rr"],"Língua treme."),
+                q("🔔","TORRADA","TO_ADA","rr",["r","rr"],"Som forte."),
+                q("🧩","BORRADO","BO_ADO","rr",["r","rr"],"Som forte."),
+                q("🌿","FLORESTA","FLO_ESTA","r",["r","rr"],"Língua treme."),
+                q("🎨","QUADRO","QUAD_O","r",["r","rr"],"Língua treme."),
+                q("🧭","ROTEIRO","ROTEI_O","r",["r","rr"],"Língua treme.")
+            ])
         },
         sz: {
             titulo: "🐋 Mergulho no S ou Z 🌊",
-            emojis: ["🐟", "🌊", "🦈", "🧃", "🍎", "🎒"],
-            perguntas: [
+            perguntas: expandirPara100([
                 q("✏️","LÁPIS","LÁPI_","s",["s","z"],"Item de material escolar."),
                 q("😊","FELIZ","FELI_","z",["s","z"],"Quando estamos muito contentes."),
                 q("🚌","ÔNIBUS","ÔNIBU_","s",["s","z"],"Veículo grande de passageiros."),
@@ -1298,19 +1441,61 @@
                 q("💨","GÁS","GÁ_","s",["s","z"],"Usamos para cozinhar no fogão."),
                 q("⛩️","CHINÊS","CHINÊ_","s",["s","z"],"Quem nasce na China."),
                 q("🇫🇷","FRANCÊS","FRANCÊ_","s",["s","z"],"Quem nasce na França.")
-            ]
+            ], [
+                q("👑","NOBREZA","NOBRE_","z",["s","z"],"Termina com Z."),
+                q("🧸","MEIGUICEZ","MEIGUICE_","z",["s","z"],"Termina com Z."),
+                q("🌊","MARÉS","MARÉ_","s",["s","z"],"Plural termina com S."),
+                q("🧭","BUSSOLAS","BUSSOLA_","s",["s","z"],"Plural termina com S."),
+                q("🪄","CAPACIDADEZ","CAPACIDADE_","z",["s","z"],"Termina com Z."),
+                q("🎯","ALVOS","ALVO_","s",["s","z"],"Plural termina com S."),
+                q("📚","LIVROS","LIVRO_","s",["s","z"],"Plural termina com S."),
+                q("🌿","FLORES","FLORE_","s",["s","z"],"Plural termina com S."),
+                q("🧁","DOCEZ","DOCE_","z",["s","z"],"Termina com Z."),
+                q("🏃","RAPIDEZ","RAPIDE_","z",["s","z"],"Termina com Z."),
+                q("🛡️","SOLIDEZ","SOLIDE_","z",["s","z"],"Termina com Z."),
+                q("🎈","BALÕES","BALÕE_","s",["s","z"],"Plural termina com S."),
+                q("🧊","FRIEZ","FRIE_","z",["s","z"],"Termina com Z."),
+                q("🪙","MOEDAS","MOEDA_","s",["s","z"],"Plural termina com S."),
+                q("🕰️","HORAS","HORA_","s",["s","z"],"Plural termina com S."),
+                q("🍎","MAÇÃS","MAÇÃ_","s",["s","z"],"Plural termina com S."),
+                q("🌈","CORES","CORE_","s",["s","z"],"Plural termina com S."),
+                q("🏆","TROFÉUS","TROFÉU_","s",["s","z"],"Plural termina com S."),
+                q("🎶","NOTAS","NOTA_","s",["s","z"],"Plural termina com S."),
+                q("🌌","ESTRELAS","ESTRELA_","s",["s","z"],"Plural termina com S."),
+                q("🧩","JOGOS","JOGO_","s",["s","z"],"Plural termina com S."),
+                q("🎒","MOCHILAS","MOCHILA_","s",["s","z"],"Plural termina com S."),
+                q("📝","CARTAS","CARTA_","s",["s","z"],"Plural termina com S."),
+                q("🚲","BICICLETAS","BICICLETA_","s",["s","z"],"Plural termina com S."),
+                q("🦁","LEÕES","LEÕE_","s",["s","z"],"Plural termina com S."),
+                q("🐋","BALEIAS","BALEIA_","s",["s","z"],"Plural termina com S."),
+                q("🦜","ARARAS","ARARA_","s",["s","z"],"Plural termina com S."),
+                q("📐","RÉGUAS","RÉGUA_","s",["s","z"],"Plural termina com S."),
+                q("🧲","ÍMÃS","ÍMÃ_","s",["s","z"],"Plural termina com S."),
+                q("🧤","LUVAS","LUVA_","s",["s","z"],"Plural termina com S."),
+                q("👟","BOTAS","BOTA_","s",["s","z"],"Plural termina com S."),
+                q("🍯","POTEZ","POTE_","z",["s","z"],"Termina com Z."),
+                q("🪴","PLANTAS","PLANTA_","s",["s","z"],"Plural termina com S."),
+                q("🔥","FAÍSCAS","FAÍSCA_","s",["s","z"],"Plural termina com S."),
+                q("💎","JOIAS","JOIA_","s",["s","z"],"Plural termina com S."),
+                q("🎁","PRESENTES","PRESENTE_","s",["s","z"],"Plural termina com S."),
+                q("🥖","PÃES","PÃE_","s",["s","z"],"Plural termina com S."),
+                q("🧀","QUEIJOS","QUEIJO_","s",["s","z"],"Plural termina com S."),
+                q("🍓","MORANGOS","MORANGO_","s",["s","z"],"Plural termina com S."),
+                q("🍍","ABACAXIS","ABACAXI_","s",["s","z"],"Plural termina com S."),
+                q("🍋","LIMÕES","LIMÕE_","s",["s","z"],"Plural termina com S."),
+                q("🌙","LUAS","LUA_","s",["s","z"],"Plural termina com S."),
+                q("☀️","SÓIS","SÓI_","s",["s","z"],"Plural termina com S."),
+                q("☁️","NUVENS","NUVEN_","s",["s","z"],"Plural termina com S."),
+                q("🌧️","CHUVAS","CHUVA_","s",["s","z"],"Plural termina com S."),
+                q("❄️","NEVES","NEVE_","s",["s","z"],"Plural termina com S."),
+                q("🗺️","MAPAS","MAPA_","s",["s","z"],"Plural termina com S."),
+                q("📌","PINOS","PINO_","s",["s","z"],"Plural termina com S."),
+                q("🔑","CHAVES","CHAVE_","s",["s","z"],"Plural termina com S."),
+                q("🚪","PORTAS","PORTA_","s",["s","z"],"Plural termina com S.")
+            ])
         }
     };
 
-    const ORDEM_AVENTURAS = ['mn', 'ssc', 'rrr', 'sz'];
-    const NOMES_AVENTURAS = {
-        mn: 'Tesouro do M e N',
-        ssc: 'Espaço Sideral',
-        rrr: 'Safári Animal',
-        sz: 'Mergulho no S ou Z'
-    };
-
-    // --- ÁUDIO ---
     const musicaFundo = new Audio('musica_fundo.ogg');
     musicaFundo.loop = true;
     musicaFundo.volume = 0.2;
@@ -1346,7 +1531,6 @@
     }
     function pararLeitura() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
 
-    // --- ESTADO & NAVEGAÇÃO ---
     let chaveAventuraAtual = null;
     let aventuraAtual = null;
     let perguntasDaRodada = [];
@@ -1388,6 +1572,7 @@
         botoesNavTop.style.display = 'none';
         btnVoltarExercicios.style.display = 'none';
         btnVoltarInicio.style.display = 'inline-flex';
+        atualizarBadgesAventuras();
         mostrarTela(telaEscreva);
     }
 
@@ -1411,6 +1596,7 @@
         botoesNavTop.style.display = 'none';
         btnVoltarExercicios.style.display = 'none';
         btnVoltarInicio.style.display = 'inline-flex';
+        atualizarBadgesAventuras();
         mostrarTela(telaEscreva);
     }
 
@@ -1422,11 +1608,21 @@
 
     function irParaProximoExercicio() {
         const prox = obterProximoExercicio();
-        if (prox) {
-            iniciarAventura(prox);
-        } else {
-            entrarNoLivro();
-        }
+        if (prox) iniciarAventura(prox);
+        else entrarNoLivro();
+    }
+
+    function salvarEstadoAventuraAtual() {
+        if (!chaveJogador || !chaveAventuraAtual || !aventuraAtual) return;
+        const total = aventuraAtual.perguntas.length;
+        const ordemIndices = perguntasDaRodada.map(item => aventuraAtual.perguntas.indexOf(item));
+        progressoAventuras[chaveAventuraAtual] = {
+            ordem: ordemIndices,
+            indice: Math.min(indiceAtual, total),
+            pontuacao,
+            concluida: indiceAtual >= total
+        };
+        salvarProgresso();
     }
 
     function iniciarAventura(chave) {
@@ -1441,13 +1637,25 @@
 
         chaveAventuraAtual = chave;
         aventuraAtual = bancoAventuras[chave];
-        perguntasDaRodada = [...aventuraAtual.perguntas];
-        perguntasDaRodada.sort(() => Math.random() - 0.5);
+        const total = aventuraAtual.perguntas.length;
+        const salvo = progressoAventuras[chave];
 
-        indiceAtual = 0;
-        pontuacao = 0;
+        if (salvo && Array.isArray(salvo.ordem) && salvo.ordem.length === total) {
+            perguntasDaRodada = salvo.ordem.map(idx => aventuraAtual.perguntas[idx] || aventuraAtual.perguntas[0]);
+            indiceAtual = Math.min(salvo.indice || 0, total);
+            pontuacao = salvo.pontuacao || 0;
+        } else {
+            const indices = Array.from({ length: total }, (_, i) => i);
+            indices.sort(() => Math.random() - 0.5);
+            perguntasDaRodada = indices.map(idx => aventuraAtual.perguntas[idx]);
+            indiceAtual = 0;
+            pontuacao = 0;
+            progressoAventuras[chave] = { ordem: indices, indice: 0, pontuacao: 0, concluida: false };
+            salvarProgresso();
+        }
+
         pontuacaoSpan.innerText = pontuacao;
-        totalSpan.innerText = perguntasDaRodada.length;
+        totalSpan.innerText = total;
         tituloJogo.innerHTML = aventuraAtual.titulo;
 
         mostrarTela(telaJogo);
@@ -1457,6 +1665,14 @@
 
     function carregarPergunta() {
         if (indiceAtual >= perguntasDaRodada.length) {
+            progressoAventuras[chaveAventuraAtual] = {
+                ...(progressoAventuras[chaveAventuraAtual] || {}),
+                indice: perguntasDaRodada.length,
+                pontuacao,
+                concluida: true
+            };
+            salvarProgresso();
+
             const prox = obterProximoExercicio();
             feedbackMsg.innerHTML = prox
                 ? `🎉 Parabéns! Você concluiu ${NOMES_AVENTURAS[chaveAventuraAtual]}. Quer voltar para o menu ou ir para o próximo exercício (${NOMES_AVENTURAS[prox]}) para completar o livro de colorir?`
@@ -1472,7 +1688,7 @@
                 ? `➡️ Próximo: ${NOMES_AVENTURAS[prox]}`
                 : "🎨 Abrir Livro de Colorir";
             fimAventuraAcoes.classList.add('ativo');
-            confetti({ particleCount: 250, spread: 100, origin: { y: 0.6 } });
+            confetti({ particleCount: 220, spread: 95, origin: { y: 0.6 } });
             return;
         }
 
@@ -1524,6 +1740,7 @@
             if (!ganhouPremio) {
                 timeoutProximo = setTimeout(() => {
                     indiceAtual++;
+                    salvarEstadoAventuraAtual();
                     carregarPergunta();
                 }, 2200);
             }
@@ -1557,3 +1774,4 @@
 </script>
 </body>
 </html>
+```[cite: 1]
