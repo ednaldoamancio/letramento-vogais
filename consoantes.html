@@ -1766,6 +1766,10 @@
 .barra{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:900px;color:#fff}
 .barra button{min-width:44px;height:44px;border:3px solid #fff;border-radius:12px;font:700 1rem 'Fredoka',sans-serif;cursor:pointer;padding:0 10px}
 .barra button.sel{border-color:#FDE047;transform:scale(1.15);box-shadow:0 0 10px #FDE047}
+#cores{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:3px;max-width:96vw;overflow-x:auto;flex:none;padding:4px}
+#cores button{width:30px;height:30px;border:2px solid #fff;border-radius:6px;cursor:pointer}
+#cores button.sel{border-color:#FDE047;box-shadow:0 0 0 3px #FDE047}
+#aviso[hidden]{display:none}
 #palco{position:relative;background:#fff;line-height:0;border-radius:8px;overflow:hidden;flex:none}
 #desenho{max-width:94vw;max-height:62vh}
 #tinta{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;touch-action:none;cursor:crosshair}
@@ -1773,11 +1777,13 @@
 .pintado img+img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
 </style>
 <div id="modal-pintar">
-  <div class="barra" id="paleta"></div>
+  <div id="cores"></div>
+  <label class="barra">Outra cor: <input type="color" id="livre" value="#ff69b4"></label>
+  <label id="aviso" class="barra" hidden>Para usar o balde, selecione todas as imagens dos desenhos (uma vez por sessão): <input type="file" id="arquivos" accept="image/*" multiple></label>
   <div id="palco"><img id="desenho" alt="Desenho para colorir"><canvas id="tinta"></canvas></div>
   <div class="barra">
     <button data-t="10" title="Pincel fino">• Fino</button><button data-t="24" class="sel">● Médio</button><button data-t="50">⬤ Grosso</button>
-    <button id="p-borracha">🧽 Borracha</button><button id="p-voltar">↩ Desfazer</button><button id="p-limpar">🗑️ Limpar</button>
+    <button id="p-balde">🪣 Balde</button><button id="p-borracha">🧽 Borracha</button><button id="p-voltar">↩ Desfazer</button><button id="p-limpar">🗑️ Limpar</button>
     <button id="p-imprimir">🖨️ Imprimir</button><button id="p-fechar">✔ Pronto</button>
   </div>
 </div>
@@ -1785,7 +1791,9 @@
 (() => {
   const $ = id => document.getElementById(id);
   const modal = $('modal-pintar'), img = $('desenho'), tela = $('tinta'), ctx = tela.getContext('2d');
-  const cores = ['#e53935','#fb8c00','#fdd835','#c0ca33','#43a047','#00897b','#4fc3f7','#1e88e5','#3949ab','#8e24aa','#ec407a','#f8bbd0','#ffcc99','#d7a178','#8d5524','#5d4037','#9e9e9e','#212121'];
+  const cores = [];
+  [0,15,30,45,55,80,120,170,200,220,270,330].forEach(h => [85,70,52,34].forEach(l => cores.push(`hsl(${h},85%,${l}%)`)));
+  cores.push('#ffe0c4','#f5c9a0','#e0a878','#c68642','#8d5524','#5c3317','#ffffff','#d9d9d9','#a6a6a6','#737373','#404040','#111111');
   let cor = cores[0], grossura = 24, borracha = false, ultimo = null, historico = [], chave = '';
   const chaveDe = n => `bg_pintura_${chaveJogador || 'livre'}_${n}`;
   const ler = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -1796,9 +1804,11 @@
     const b = document.createElement('button');
     b.style.background = c; b.setAttribute('aria-label', 'Cor ' + (i + 1));
     if (!i) b.className = 'sel';
-    b.onclick = () => { cor = c; borracha = false; $('p-borracha').classList.remove('sel'); marcar([...$('paleta').children], b); };
-    $('paleta').appendChild(b);
+    b.onclick = () => { cor = c; borracha = false; $('p-borracha').classList.remove('sel'); marcar(amostras(), b); };
+    $('cores').appendChild(b);
   });
+  const amostras = () => [...$('cores').children];
+  $('livre').oninput = e => { cor = e.target.value; borracha = false; $('p-borracha').classList.remove('sel'); amostras().forEach(x => x.classList.remove('sel')); };
   const tamanhos = [...modal.querySelectorAll('[data-t]')];
   tamanhos.forEach(b => b.onclick = () => { grossura = +b.dataset.t; marcar(tamanhos, b); });
   $('p-borracha').onclick = () => { borracha = !borracha; $('p-borracha').classList.toggle('sel', borracha); };
@@ -1813,12 +1823,69 @@
   }
   const guardar = () => { historico.push(tela.toDataURL()); if (historico.length > 15) historico.shift(); };
   const ponto = e => { const r = tela.getBoundingClientRect(); return [(e.clientX - r.left) * tela.width / r.width, (e.clientY - r.top) * tela.height / r.height]; };
+  let balde = false, paredes = null;
+  const locais = new Map();
+  $('p-balde').onclick = () => { balde = !balde; $('p-balde').classList.toggle('sel', balde); if (balde) prepararBalde(); };
+
+  // Mapa do contorno: 1 = linha escura
+  function prepararBalde() {
+    if (paredes) return true;
+    if (!tela.width) return false;
+    const c = document.createElement('canvas'); c.width = tela.width; c.height = tela.height;
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    try {
+      const d = x.getImageData(0, 0, c.width, c.height).data;
+      paredes = new Uint8Array(c.width * c.height);
+      for (let i = 0; i < paredes.length; i++) paredes[i] = (d[i*4]*.3 + d[i*4+1]*.59 + d[i*4+2]*.11) < 150 ? 1 : 0;
+      return true;
+    } catch (e) { $('aviso').hidden = false; return false; }
+  }
+
+  function preencher([px, py]) {
+    const W = tela.width, H = tela.height, inicio = Math.floor(py) * W + Math.floor(px);
+    if (paredes[inicio] !== 0) return;
+    const area = new Uint8Array(W * H), fila = [inicio];
+    area[inicio] = 1;
+    const visitar = n => { if (!area[n] && !paredes[n]) { area[n] = 1; fila.push(n); } };
+    while (fila.length) {
+      const n = fila.pop(), x = n % W;
+      if (x > 0) visitar(n - 1);
+      if (x < W - 1) visitar(n + 1);
+      if (n >= W) visitar(n - W);
+      if (n < W * (H - 1)) visitar(n + W);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = cor;
+    const hex = ctx.fillStyle, rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const dados = ctx.getImageData(0, 0, W, H), d = dados.data;
+    const pintar = n => { const i = n * 4; if (borracha) d[i+3] = 0; else { d[i] = rgb[0]; d[i+1] = rgb[1]; d[i+2] = rgb[2]; d[i+3] = 255; } };
+    for (let n = 0; n < area.length; n++) {
+      if (!area[n]) continue;
+      pintar(n);
+      // avanca 2 px sobre a linha para nao sobrar borda branca
+      for (const passo of [-1, 1, -W, W]) for (let k = 1; k <= 2; k++) {
+        const v = n + passo * k;
+        if (paredes[v]) pintar(v);
+      }
+    }
+    ctx.putImageData(dados, 0, 0);
+  }
+
+  $('arquivos').onchange = e => {
+    for (const f of e.target.files) locais.set(f.name, URL.createObjectURL(f));
+    const atual = locais.get(catalogoImagens[paginaLivroAtual - 1].arquivo.split('/').pop());
+    if (atual) { $('aviso').hidden = true; colorir(catalogoImagens[paginaLivroAtual - 1]); }
+  };
+
   function riscar(a, b) {
     ctx.globalCompositeOperation = borracha ? 'destination-out' : 'source-over';
     ctx.strokeStyle = cor; ctx.lineWidth = grossura; ctx.lineCap = ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(b[0] + .1, b[1]); ctx.stroke();
   }
-  tela.onpointerdown = e => { tela.setPointerCapture(e.pointerId); guardar(); ultimo = ponto(e); riscar(ultimo, ultimo); };
+  tela.onpointerdown = e => {
+    if (balde) { if (prepararBalde()) { guardar(); preencher(ponto(e)); salvar(); } return; }
+    tela.setPointerCapture(e.pointerId); guardar(); ultimo = ponto(e); riscar(ultimo, ultimo); };
   tela.onpointermove = e => { if (!ultimo) return; const p = ponto(e); riscar(ultimo, p); ultimo = p; };
   tela.onpointerup = tela.onpointercancel = () => { if (ultimo) { ultimo = null; salvar(); } };
   $('p-voltar').onclick = () => { if (historico.length) { const u = historico.pop(); restaurar(u); try { localStorage.setItem(chave, u); } catch (e) {} } };
@@ -1826,14 +1893,15 @@
   $('p-fechar').onclick = () => modal.classList.remove('ativo');
 
   function colorir(item) {
-    chave = chaveDe(item.num); historico = []; tela.width = tela.height = 0;
+    chave = chaveDe(item.num); historico = []; tela.width = tela.height = 0; paredes = null; $('aviso').hidden = true;
     img.onload = () => {
       const w = Math.min(img.naturalWidth, 1200);
       tela.width = w; tela.height = Math.round(w * img.naturalHeight / img.naturalWidth);
       restaurar(ler(chave));
+      if (balde) prepararBalde();
     };
     img.onerror = () => { modal.classList.remove('ativo'); alert('Não encontrei a imagem ' + item.arquivo); };
-    img.src = item.arquivo;
+    img.src = locais.get(item.arquivo.split('/').pop()) || item.arquivo;
     modal.classList.add('ativo');
   }
 
